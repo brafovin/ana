@@ -5,16 +5,24 @@ const CONFIG={
   // Hier einen Stripe-Payment-Link (oder anderen Checkout-Link) eintragen, z. B. 'https://buy.stripe.com/…'.
   // Solange das leer ist, läuft Pro nur als Testmodus (30 Tage, keine echte Zahlung).
   checkoutUrl:'',
-  priceText:'1,50 € / Monat',
-  dev:true // Entwicklungsphase: zeigt den „+500 Coins“-Button im Menü. Vor dem Livegang auf false setzen!
+  priceText:'1,50 € / Monat'
 };
+/* Entwicklermodus: nur für den Entwickler. Aktivieren: Logo im Menü 7× antippen oder die Seite mit #dev öffnen.
+   Nur im Entwicklermodus gibt es „Pro gratis“ und Dev-Coins. Normale Nutzer sehen das nicht. */
+const devOn=()=>{try{return localStorage.getItem('lernlauf.dev')==='1'}catch(e){return false}};
+function setDev(v){try{localStorage.setItem('lernlauf.dev',v?'1':'0')}catch(e){}}
+if(location.hash==='#dev')setDev(true);
 const FREE_RUNS=3,FREE_TOPICS=3,MAXQ_FREE=30,MAXQ_PRO=45;
 const LEVELS=['Kindergarten','1. Klasse','2. Klasse','3. Klasse','4. Klasse','5. Klasse','6. Klasse','7. Klasse','8. Klasse','9. Klasse','10. Klasse','11. Klasse','12. Klasse','13. Klasse','Berufsschule / Ausbildung','Uni / Hochschule'];
 
 function loadProfile(){
-  const d={coins:0,skins:['classic'],skin:'classic',maps:['city'],map:'city',level:'5. Klasse',diff:'normal',pro:0,usage:{day:'',runs:0,topics:[]}};
+  const d={coins:0,skins:['max','mia'],skin:'max',maps:['city'],map:'city',level:'5. Klasse',diff:'normal',pro:0,proDev:false,usage:{day:'',runs:0,topics:[]}};
   try{const j=JSON.parse(localStorage.getItem('lernlauf.profile.v1')||'null');if(j&&typeof j==='object')Object.assign(d,j)}catch(e){}
-  if(!d.skins.includes('classic'))d.skins.push('classic');if(!d.maps.includes('city'))d.maps.push('city');
+  const mig={classic:'max',ocean:'kai',neon:'neongirl',gold:'king'};
+  d.skins=[...new Set(d.skins.map(i=>mig[i]||i).concat(['max','mia']))].filter(i=>SKINS.some(k=>k.id===i));
+  d.skin=mig[d.skin]||d.skin;if(!d.skins.includes(d.skin))d.skin='max';
+  if(!d.maps.includes('city'))d.maps.push('city');
+  if(d.proDev&&!devOn()){d.pro=0;d.proDev=false} // Gratis-Pro gilt nur im Entwicklermodus
   return d;
 }
 let P=loadProfile();
@@ -48,16 +56,11 @@ function openPro(reason){
     r.forEach((t,j)=>tbl.append(el('div','c'+(i===0?' h':'')+(j===2?' pro':''),t)));
   });
   const wrap=el('div');wrap.append(tbl);
-  let btns,note='';
-  if(isPro()){
-    note='Pro ist aktiv bis '+new Date(P.pro).toLocaleDateString('de-DE')+'.';
-    btns=[{b:'Schließen'},{b:'Pro beenden (Demo)',ghost:true,on:()=>{P.pro=0;saveProfile();refreshTop();applyCaps()}}];
-  }else if(CONFIG.checkoutUrl){
-    btns=[{b:'⭐ Abonnieren – '+CONFIG.priceText,href:CONFIG.checkoutUrl},{b:'Später',ghost:true}];
-  }else{
-    note='Testmodus: Es wird nichts abgebucht. Für echte Zahlungen muss ein Checkout-Link in shop.js eingetragen werden.';
-    btns=[{b:'⭐ Pro 30 Tage testen',on:()=>{P.pro=Date.now()+30*864e5;saveProfile();refreshTop();applyCaps();modal({e:'🎉',t:'Pro ist aktiv!',p:'Keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.',btns:[{b:'Los!'}]})}},{b:'Später',ghost:true}];
-  }
+  let btns=[{b:'Schließen'}],note='';
+  if(isPro()){note='Pro ist aktiv'+(P.proDev?' (Entwickler)':' bis '+new Date(P.pro).toLocaleDateString('de-DE'))+'.'}
+  else if(CONFIG.checkoutUrl){btns=[{b:'⭐ Abonnieren – '+CONFIG.priceText,href:CONFIG.checkoutUrl},{b:'Später',ghost:true}]}
+  else{note='Die Bezahlung wird gerade eingerichtet – Pro ist bald verfügbar.'}
+  if(devOn())btns.unshift({b:isPro()?'🛠️ Pro beenden (Dev)':'🛠️ Pro gratis (Dev)',on:()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.now()+365*864e5;P.proDev=true}saveProfile();refreshTop();applyCaps();devSync()}});
   if(note)wrap.append(el('p','fine',note));
   modal({e:'⭐',t:'Lernläufer Pro – '+CONFIG.priceText,p:reason||'Lerne ohne Limits und ohne Werbung.',node:wrap,btns});
 }
@@ -79,8 +82,8 @@ function showAd(cb){
 
 /* ---------- Zugang zum Lauf prüfen ---------- */
 function gate(key,cb){
-  if(P.map==='moon'&&P.skin!=='astro'){
-    modal({e:'🌙',t:'Mond-Map',p:'Die Mond-Map ist nur mit dem Astronauten-Skin spielbar. Rüste ihn im Shop aus oder wähle eine andere Map.',btns:[{b:'Zum Shop',on:()=>openShop('skins')},{b:'Abbrechen',ghost:true}]});
+  if(P.map==='moon'&&!skinById(P.skin).space){
+    modal({e:'🌙',t:'Mond-Map',p:'Die Mond-Map ist nur mit einem Astronaut- oder Astronautin-Skin spielbar. Rüste ihn im Shop aus oder wähle eine andere Map.',btns:[{b:'Zum Shop',on:()=>openShop('skins')},{b:'Abbrechen',ghost:true}]});
     return;
   }
   if(!isPro()&&key!=='demo'){
@@ -121,7 +124,7 @@ function renderShop(){
     SKINS.forEach(sk=>{
       const card=el('div','scard'+(P.skin===sk.id?' on':''));
       const cv=document.createElement('canvas');cv.width=160;cv.height=200;cv.className='prev';
-      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,90);paintRunner(c,66,sk,{ph:.9});
+      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,95);paintRunner(c,58,sk,{ph:.9,t:1});
       const owned=P.skins.includes(sk.id);
       card.append(cv,el('div','nm',sk.name));
       const b=el('button','btn'+(owned?' ghost':''),P.skin===sk.id?'✓ Ausgerüstet':owned?'Ausrüsten':'🪙 '+sk.price);
@@ -141,7 +144,7 @@ function renderShop(){
       const b=el('button','btn'+(owned?' ghost':''),P.map===id?'✓ Aktiv':owned?'Auswählen':'🪙 '+m.price);
       b.onclick=()=>{
         if(owned){P.map=id;saveProfile();renderShop();
-          if(id==='moon'&&P.skin!=='astro')modal({e:'🌙',t:'Hinweis',p:P.skins.includes('astro')?'Rüste den Astronauten-Skin aus, um auf dem Mond zu rennen.':'Für den Mond brauchst du den Astronauten-Skin (🪙 '+skinById('astro').price+').',btns:[{b:'OK'}]})}
+          if(id==='moon'&&!skinById(P.skin).space)modal({e:'🌙',t:'Hinweis',p:(P.skins.includes('astro')||P.skins.includes('astrof'))?'Rüste einen Astronaut(in)-Skin aus, um auf dem Mond zu rennen.':'Für den Mond brauchst du den Astronauten- oder Astronautin-Skin (🪙 '+skinById('astro').price+').',btns:[{b:'OK'}]})}
         else if(P.coins>=m.price){P.coins-=m.price;P.maps.push(id);P.map=id;saveProfile();renderShop()}
         else needCoins(m.price);
       };
@@ -162,6 +165,13 @@ lv.onchange=()=>{P.level=lv.value;saveProfile()};
 $('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
 
-const devBtn=$('#btnDev');
-if(CONFIG.dev){devBtn.classList.remove('hidden');devBtn.onclick=()=>{P.coins+=500;saveProfile();refreshTop()}}
-refreshTop();applyCaps();
+function devSync(){
+  const on=devOn();$('#devBar').classList.toggle('hidden',!on);
+  $('#btnDevPro').textContent=isPro()?'🛠️ Pro: AN':'🛠️ Pro: aus';
+}
+$('#btnDev').onclick=()=>{P.coins+=500;saveProfile();refreshTop()};
+$('#btnDevPro').onclick=()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.now()+365*864e5;P.proDev=true}saveProfile();refreshTop();applyCaps();devSync()};
+$('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;saveProfile()}refreshTop();applyCaps();devSync()};
+let logoTaps=0,logoT=0;
+document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;setDev(!devOn());devSync();refreshTop()}};
+refreshTop();applyCaps();devSync();
