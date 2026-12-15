@@ -32,7 +32,7 @@ button{font-family:inherit}
 .cp{border:2px solid #4a3a9c;background:#2c1f66;color:#fff;border-radius:999px;padding:6px 12px;font:600 13px 'Fredoka',sans-serif;cursor:pointer}
 .cp:active{background:#4a3a9c}
 .card h2 small{font-weight:400;color:var(--mut);font-size:14px}
-.ib.wide{width:auto;border-radius:999px;padding:0 14px;font:600 14px 'Fredoka',sans-serif}
+.ib.wide{width:42px;height:42px;background:var(--acc);color:#3a2600;border-color:#fff;font-size:20px;box-shadow:0 3px 0 #0007}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .thumb{position:relative;width:74px;height:74px;border-radius:12px;overflow:hidden;border:2px solid #4a3a9c;background:#000}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -140,6 +140,32 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
 .grade b{font-size:56px;display:block;line-height:1.1}
 .grade span{font-size:14px;opacity:.9}
 @media (max-width:380px){.pill{font-size:12px;padding:4px 9px}}
+#topbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:2px}
+#topbar .pill{font-size:16px}
+.btn.sm{font-size:15px;padding:9px 14px;border-radius:14px}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:14px;color:var(--mut)}
+select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff;padding:10px;font:600 15px 'Fredoka',sans-serif}
+#hCoins{color:var(--acc)}
+.shophead{display:flex;justify-content:space-between;align-items:center}
+.shoph{margin:10px 0;font-size:32px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;border:2px solid #4a3a9c;background:#2c1f66;color:#fff;border-radius:14px;padding:10px;font:700 16px 'Fredoka',sans-serif;cursor:pointer}
+.tab.on{background:var(--acc);color:#3a2600;border-color:var(--acc)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.scard{background:var(--card);border:3px solid #3a2a7c;border-radius:18px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.scard.on{border-color:var(--ok)}
+.scard .nm{font-weight:700;font-size:17px}.scard .sub{color:var(--mut);font-size:12px;margin-top:-4px}
+.scard .btn{width:100%;padding:9px;font-size:15px;border-radius:14px}
+.prev{width:80px;height:100px;background:radial-gradient(#4a2a9a,#1f1448);border-radius:14px}
+.swatch{width:100%;height:84px;border-radius:14px;display:grid;place-items:center;font-size:40px;border:2px solid #ffffff33}
+#modal,#ad{position:fixed;inset:0;background:#0b0620dd;display:grid;place-items:center;padding:20px;z-index:60}
+#ad{z-index:55}
+.cmp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:4px;margin:6px 0 10px;text-align:center;font-size:14px}
+.cmp .c{background:#ffffff10;border-radius:8px;padding:7px 4px}.cmp .h{font-weight:700;background:none}.cmp .pro{background:#ffd23f33;color:var(--acc);font-weight:700}
+.fine{font-size:12px!important;color:var(--mut)!important;margin:6px 0!important}
+.adtag{display:inline-block;background:#ffffff22;border-radius:6px;padding:2px 8px;font-size:12px;margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -147,6 +173,8 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
 <!-- ============ MENÜ ============ -->
 <section id="menu" class="screen">
  <div class="wrap">
+  <div id="topbar"><button id="btnShop" class="btn ghost sm">🛍️ Shop</button><span class="pill" id="coinPill">🪙 0</span><button id="btnPro" class="btn blue sm">⭐ Pro holen</button></div>
+  <div id="planLine" class="note"></div>
   <div class="logo">
    <div class="emo">🏃‍♂️💨</div>
    <h1>Lern<span>läufer</span></h1>
@@ -156,12 +184,22 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
   <div class="card">
    <h2>1 · Thema eingeben</h2>
    <p class="hint">Schreib einfach, was du lernen willst – das Spiel erstellt die Fragen selbst.</p>
-   <input id="topic" class="tin" type="text" maxlength="120" placeholder="z. B. Deutsch 5. Klasse – Wortarten &amp; Rechtschreibung" autocomplete="off">
+   <input id="topic" class="tin" type="text" maxlength="120" placeholder="z. B. Deutsch – Wortarten &amp; Rechtschreibung" autocomplete="off">
    <div class="chips">
-    <button class="cp" data-t="Deutsch 5. Klasse: Wortarten, Satzglieder, Rechtschreibung">Deutsch 5. Kl.</button>
-    <button class="cp" data-t="Mathe 5. Klasse: Brüche, Dezimalzahlen, Geometrie">Mathe 5. Kl.</button>
-    <button class="cp" data-t="Englisch 5. Klasse: Vocabulary, Simple Present, Past Simple">Englisch 5. Kl.</button>
-    <button class="cp" data-t="Biologie 5. Klasse: Wirbeltiere, Pflanzen, Ökosystem">Bio 5. Kl.</button>
+    <button class="cp" data-t="Deutsch: Wortarten, Satzglieder, Rechtschreibung">Deutsch</button>
+    <button class="cp" data-t="Mathe: Brüche, Dezimalzahlen, Geometrie">Mathe</button>
+    <button class="cp" data-t="Biologie: Wirbeltiere, Pflanzen, Ökosystem">Biologie</button>
+    <button class="cp" data-t="Erdkunde: Karten, Länder, Klimazonen">Erdkunde</button>
+    <button class="cp" data-t="Geschichte: wichtige Epochen und Ereignisse">Geschichte</button>
+    <button class="cp" data-t="Physik: Kräfte, Energie, Elektrizität">Physik</button>
+   </div>
+   <p class="hint" style="margin:12px 0 0">🗣️ Sprachen lernen</p>
+   <div class="chips">
+    <button class="cp" data-t="Spanisch lernen: Vokabeln und Grammatik">Spanisch</button>
+    <button class="cp" data-t="Englisch lernen: Vokabeln und Grammatik">Englisch</button>
+    <button class="cp" data-t="Französisch lernen: Vokabeln und Grammatik">Französisch</button>
+    <button class="cp" data-t="Russisch lernen: Vokabeln und Grammatik">Russisch</button>
+    <button class="cp" data-t="Portugiesisch lernen: Vokabeln und Grammatik">Portugiesisch</button>
    </div>
   </div>
 
@@ -174,7 +212,16 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
   </div>
 
   <div class="card">
-   <h2>3 · Wie viele Fragen?</h2>
+   <h2>3 · Niveau &amp; Schwierigkeit</h2>
+   <div class="two">
+    <label>Niveau<select id="level"></select></label>
+    <label>Aufgaben<select id="diff"><option value="normal">Normal</option><option value="hard">Schwerer</option><option value="expert">Sehr schwer (Profi)</option></select></label>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>4 · Wie viele Fragen?</h2>
+   <p class="hint" id="capNote"></p>
    <div class="slider"><label for="nA">📚 Fragen aus deinen Blättern</label><b id="nAv">12</b><input type="range" id="nA" min="4" max="30" value="12"></div>
    <div class="slider"><label for="nB">📝 Prüfungsrunde (was im Test drankommen könnte)</label><b id="nBv">6</b><input type="range" id="nB" min="0" max="15" value="6"></div>
   </div>
@@ -209,6 +256,13 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
 </section>
 
 <!-- ============ REVIEW ============ -->
+<section id="shop" class="screen hidden"><div class="wrap">
+ <div class="shophead"><button id="shopBack" class="btn ghost sm">← Zurück</button><span class="pill" id="shopCoins">🪙 0</span></div>
+ <h1 class="shoph">🛍️ Shop</h1>
+ <div class="tabs"><button id="tabSkins" class="tab on">🧑‍🚀 Skins</button><button id="tabMaps" class="tab">🗺️ Maps</button></div>
+ <div id="shopBody" class="shopgrid"></div>
+</div></section>
+
 <section id="review" class="screen hidden">
  <div class="wrap">
   <div class="logo"><div class="emo">✅</div><h1 id="rvTitle">Bereit!</h1><p id="rvSub"></p></div>
@@ -228,7 +282,7 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
    <div id="trow"><div id="tnum" class="idle">–</div><div id="tbarw"><div id="tbar"></div></div></div>
    <div id="irow">
     <div><span class="pill" id="hPhase">–</span></div>
-    <div id="hudR"><span class="pill" id="hScore">⭐ 0</span><button class="ib" id="btnMute" title="Ton">🔊</button><button class="ib wide" id="btnPause" title="Pause (P oder Esc)">⏸ Pause</button></div>
+    <div id="hudR"><span class="pill" id="hCoins">🪙 0</span><span class="pill" id="hScore">⭐ 0</span><button class="ib" id="btnMute" title="Ton">🔊</button><button class="ib wide" id="btnPause" title="Pause (P oder Esc)" aria-label="Pause">⏸</button></div>
    </div>
   </div>
   <div id="toast"></div>
@@ -240,10 +294,14 @@ code{background:#0004;padding:1px 6px;border-radius:6px}
 <!-- ============ ENDE ============ -->
 <section id="end" class="screen hidden"><div class="wrap" id="endBody"></div></section>
 
+<div id="ad" class="hidden"></div>
+<div id="modal" class="hidden"></div>
 <div id="busy" class="hidden">
  <div class="ocard"><div class="spin"></div><h2 id="busyT">Claude liest deine Blätter …</h2><p id="busyP">Das dauert etwa 20–60 Sekunden.</p><button id="busyX" class="btn ghost">Abbrechen</button></div>
 </div>
 
+<script src="themes.js"></script>
+<script src="bank.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -254,7 +312,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){['menu','review','game','end'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id))}
+function show(id){['menu','shop','review','game','end'].forEach(s=>$('#'+s).classList.toggle('hidden',s!==id))}
 const hsh=n=>{n=Math.imul(n^(n>>>15),2246822519);n^=n>>>13;n=Math.imul(n,3266489917);return((n^(n>>>16))>>>0)/4294967296};
 
 /* =========================================================
@@ -294,8 +352,8 @@ const DEMO=[
  {kind:'exam',q:'Wie nennt man Stoffe, die nur aus einer Atomsorte bestehen?',options:['Elemente','Verbindungen','Gemische','Lösungen'],answer:0,difficulty:'hard',explanation:'Reine Stoffe aus einer Atomsorte sind chemische Elemente.'},
  {kind:'exam',q:'Durch welche Hauptstadt fließt die Donau NICHT?',options:['Wien','Budapest','Bratislava','Paris'],answer:3,difficulty:'easy',explanation:'Paris liegt an der Seine.'}
 ];
-function saveSet(){try{localStorage.setItem('lernlauf.set.v1',JSON.stringify({topic:SET.topic,q:[...SET.sheet,...SET.exam].map(q=>({kind:q.kind,q:q.q,options:[q.correct,...q.wrong],answer:0,difficulty:q.diff,explanation:q.expl}))}))}catch(e){}}
-function loadSaved(){try{const j=JSON.parse(localStorage.getItem('lernlauf.set.v1')||'null');if(j&&Array.isArray(j.q)&&j.q.length)return setFromRaw(j.topic,j.q)}catch(e){}return null}
+function saveSet(){try{localStorage.setItem('lernlauf.set.v1',JSON.stringify({topic:SET.topic,key:SET.key,q:[...SET.sheet,...SET.exam].map(q=>({kind:q.kind,q:q.q,options:[q.correct,...q.wrong],answer:0,difficulty:q.diff,explanation:q.expl}))}))}catch(e){}}
+function loadSaved(){try{const j=JSON.parse(localStorage.getItem('lernlauf.set.v1')||'null');if(j&&Array.isArray(j.q)&&j.q.length){const st=setFromRaw(j.topic,j.q);st.key=j.key||'gespeichert';return st}}catch(e){}return null}
 
 /* =========================================================
    Menü: Bilder, KI-Erzeugung
@@ -350,8 +408,8 @@ getSample().then(s=>{
   else n.textContent='Fragen werden per KI-Server erzeugt. Falls der nicht läuft, nutze ich den eingebauten Pool (Deutsch, Mathe, Englisch, Bio, Erdkunde).';
 });
 
-function buildPrompt(nA,nB,notes,hasImgs,topic){
-return `Du bist ein erfahrener Lehrer und Prüfungsvorbereiter. ${topic?'Thema/Fach/Klassenstufe des Schülers: """'+topic+'"""\n':''}${hasImgs?'Die angehängten Bilder zeigen Arbeitsblätter, Heftseiten oder alte Tests eines Schülers. Lies sie sehr genau (auch Handschrift, Tabellen, Formeln, eingetragene Lösungen/Korrekturen).':'Es gibt keine Bilder: Erstelle die Fragen passend zum Lehrplan der genannten Klassenstufe und zum genannten Thema.'}
+function buildPrompt(nA,nB,notes,hasImgs,topic,x){x=x||{};
+return `Du bist ein erfahrener Lehrer und Prüfungsvorbereiter. ${topic?'Thema/Fach des Schülers: """'+topic+'"""\n':''}Niveau: ${x.level||'5. Klasse'}.${x.lang?'\nDas ist ein Sprachlern-Thema: Stelle die Fragen auf Deutsch, die Antworten stehen in der Zielsprache bzw. sind Übersetzungen. Mische Vokabeln, Grammatik (Konjugation, Artikel, Zeiten), Alltagssätze und Lückensätze. Passe die Schwierigkeit dem GER-Niveau '+cefrFor(x.level||'')+' an. Schreibe Fremdsprachen korrekt (Russisch in kyrillischer Schrift).':''}\n${hasImgs?'Die angehängten Bilder zeigen Arbeitsblätter, Heftseiten oder alte Tests eines Schülers. Lies sie sehr genau (auch Handschrift, Tabellen, Formeln, eingetragene Lösungen/Korrekturen).':'Es gibt keine Bilder: Erstelle die Fragen passend zum Lehrplan der genannten Klassenstufe und zum genannten Thema.'}
 ${notes?'Angaben des Schülers: """'+notes+'"""\n':''}
 Erstelle daraus Multiple-Choice-Fragen für ein Lernspiel, in derselben Sprache wie das Material (meist Deutsch).
 
@@ -361,7 +419,7 @@ TEIL 2 – kind "exam": genau ${nB} Fragen als Probetest. Überlege, was im echt
 Regeln:
 - Jede Frage muss ohne die Bilder verständlich sein (kein „siehe Abbildung“; beschreibe nötige Skizzen/Tabellen kurz im Fragetext oder lass die Frage weg).
 - "options": 4 kurze, plausible Antworten (max. 70 Zeichen), genau eine ist richtig; falsche Antworten = typische Schülerfehler. Bei Wahr/Falsch-Fragen genau 2 Optionen. "answer" = Index (0–3) der richtigen Option; die richtige Antwort steht an wechselnden Positionen.
-- "difficulty": "easy" (Wissen/Einschritt-Aufgabe, in 30 Sekunden lösbar) oder "hard" (mehrere Schritte, Rechnen, Anwenden; bis 60 Sekunden). Etwa 60 % easy, 40 % hard.
+- "difficulty": "easy" (Wissen/Einschritt-Aufgabe, in 30 Sekunden lösbar) oder "hard" (mehrere Schritte, Rechnen, Anwenden; bis 60 Sekunden). ${x.mix||'Etwa 60 % easy, 40 % hard.'}
 - "explanation": ein kurzer Satz (max. 140 Zeichen) mit Lösungsweg oder Begründung.
 - Fragen max. 200 Zeichen. Kein LaTeX, nutze Unicode (², ³, √, ½, π, ·, →).
 - Erfinde nichts, was dem Material widerspricht. Sind die Bilder unlesbar oder ohne lernbaren Inhalt: {"error":"kurze Erklärung"}.
@@ -377,177 +435,6 @@ function parseJSON(t){
     for(const tail of [']}','}]}']){try{return JSON.parse(body.slice(0,idx+1)+tail)}catch(_){}}}
   throw new Error('Die Antwort war nicht lesbar. Bitte nochmal versuchen (eventuell weniger Fragen wählen).');
 }
-/* =========================================================
-   Eingebauter Fragenpool (5. Klasse) – Fallback ohne KI-Server
-========================================================= */
-const R=(q,c,a,b,d,df,e)=>[q,c,a,b,d,df,e];
-const BANK=[
-{re:/deutsch|grammatik|rechtschreib|wortart|aufsatz|lesen/i,topic:'Deutsch · 5. Klasse',
-S:[
-R("Welche Wortart ist „laufen“?","Verb","Nomen","Adjektiv","Artikel","easy","Verben nennen Tätigkeiten."),
-R("Wie nennt man Wörter wie „schnell“, „blau“ und „freundlich“?","Adjektive","Verben","Nomen","Pronomen","easy","Adjektive beschreiben Eigenschaften."),
-R("Welcher Satz ist richtig geschrieben?","Der Hund bellt laut.","der Hund bellt laut.","Der hund bellt laut.","Der Hund Bellt laut.","easy","Satzanfang und Nomen schreibt man groß."),
-R("Wie viele Fälle (Kasus) gibt es im Deutschen?","4","3","5","2","easy","Nominativ, Genitiv, Dativ, Akkusativ."),
-R("Mit welcher Frage erfragt man den Dativ?","Wem?","Wen?","Wessen?","Wer?","easy","Dativ = Wem?"),
-R("Wie lautet der Plural von „das Kind“?","die Kinder","die Kinds","die Kinden","die Kindere","easy","Kind → Kinder."),
-R("Was ist das Subjekt im Satz „Die Katze fängt eine Maus.“?","Die Katze","eine Maus","fängt","Die Maus","easy","Wer fängt eine Maus? Die Katze."),
-R("Was ist das Prädikat im Satz „Lena liest ein Buch.“?","liest","Lena","ein Buch","Buch","easy","Das Prädikat ist das Verb des Satzes."),
-R("In welcher Zeitform steht „Er ging nach Hause.“?","Präteritum","Perfekt","Präsens","Futur I","easy","ging = einfache Vergangenheit (Präteritum)."),
-R("Wie lautet das Perfekt von „ich laufe“?","ich bin gelaufen","ich habe gelaufen","ich lief","ich werde laufen","hard","Bewegungsverben bilden das Perfekt mit „sein“."),
-R("Welche Wörter schreibt man groß?","Nomen und Satzanfänge","Verben und Adjektive","Nur Satzanfänge","Alle Wörter mit mehr als 4 Buchstaben","easy","Nomen und das erste Wort im Satz werden großgeschrieben."),
-R("Setze ein: „Ich weiß, ___ du recht hast.“","dass","das","daß","dasß","hard","„dass“ ist eine Konjunktion; man kann es nicht durch „dieses“ ersetzen."),
-R("Setze ein: „Das Auto, ___ dort steht, ist rot.“","das","dass","des","dasss","hard","Hier lässt sich „welches“ einsetzen: Relativpronomen „das“."),
-R("Was ist ein Synonym für „schnell“?","rasch","langsam","laut","groß","easy","Synonyme haben eine ähnliche Bedeutung."),
-R("Was ist das Gegenteil (Antonym) von „hell“?","dunkel","leuchtend","klar","grell","easy","hell ↔ dunkel."),
-R("Welches Satzzeichen steht am Ende einer Frage?","Fragezeichen","Punkt","Ausrufezeichen","Komma","easy","Fragesätze enden mit „?“."),
-R("Was versteht man unter einer Alliteration?","Gleicher Anfangslaut mehrerer Wörter","Reim am Zeilenende","Ein Vergleich mit „wie“","Eine Übertreibung","hard","Z. B. „Milch macht müde Männer munter“."),
-R("Welcher Satz mit wörtlicher Rede ist richtig?","Anna sagte: „Ich komme gleich.“","Anna sagte: Ich komme gleich.","Anna sagte „Ich komme gleich“.","Anna sagte, „Ich komme gleich.“","hard","Nach dem Begleitsatz steht ein Doppelpunkt, die Rede in Anführungszeichen.")
-],
-X:[
-R("Was steht im Satz „Ich gebe dem Hund einen Knochen.“ im Dativ?","dem Hund","einen Knochen","Ich","gebe","hard","Wem gebe ich etwas? Dem Hund."),
-R("Wie lautet die Steigerung von „gut“?","gut – besser – am besten","gut – guter – am gutesten","gut – besser – am bessersten","gut – mehr – am meisten","hard","„gut“ hat unregelmäßige Steigerungsformen."),
-R("Wie nennt man die Zeitform in „Ich werde morgen kommen.“?","Futur I","Präsens","Perfekt","Plusquamperfekt","easy","werden + Infinitiv = Futur I."),
-R("Welcher Satz enthält ein Akkusativobjekt?","Tom isst einen Apfel.","Tom schläft tief.","Tom hilft seiner Mutter.","Tom ist müde.","hard","Wen oder was isst Tom? Einen Apfel."),
-R("Wie viele Silben hat „Schokolade“?","4","3","5","2","easy","Scho-ko-la-de."),
-R("Was kennzeichnet einen Nebensatz?","Das Verb steht am Ende; er kann nicht allein stehen","Das Verb steht an erster Stelle","Er enthält kein Verb","Er endet immer mit Fragezeichen","hard","Nebensätze werden mit einer Konjunktion eingeleitet."),
-R("Welches Wort ist richtig geschrieben?","Rhythmus","Rhytmus","Rythmus","Rytmus","hard","Merkwort: Rhythmus."),
-R("Welches dieser Wörter ist ein Nomen?","Freiheit","freundlich","laufen","schnell","easy","Die Endung „-heit“ zeigt ein Nomen an.")
-]},
-{re:/mathe|rechnen|bruch|brüche|geometrie|algebra|zahlen/i,topic:'Mathe · 5. Klasse',
-S:[
-R("345 + 278 = ?","623","613","633","523","easy","345 + 278 = 623."),
-R("1000 − 487 = ?","513","523","413","517","easy","1000 − 487 = 513."),
-R("12 · 15 = ?","180","170","160","190","easy","12 · 15 = 10 · 15 + 2 · 15 = 150 + 30."),
-R("144 : 12 = ?","12","14","11","10","easy","12 · 12 = 144."),
-R("Welche Zahl ist eine Primzahl?","17","15","21","27","easy","17 ist nur durch 1 und 17 teilbar."),
-R("Was ist 3/4 als Dezimalzahl?","0,75","0,34","0,25","3,4","easy","3 : 4 = 0,75."),
-R("Kürze den Bruch 6/8 vollständig.","3/4","2/3","1/2","6/4","easy","Durch 2 teilen: 3/4."),
-R("1/2 + 1/4 = ?","3/4","2/6","1/6","2/4","easy","1/2 = 2/4, also 2/4 + 1/4 = 3/4."),
-R("Wie groß ist der Umfang eines Rechtecks mit 8 cm × 5 cm?","26 cm","40 cm","13 cm","18 cm","easy","U = 2 · (8 + 5) = 26 cm."),
-R("Wie groß ist der Flächeninhalt eines Quadrats mit der Seitenlänge 6 cm?","36 cm²","24 cm²","12 cm²","36 cm","easy","A = a · a = 36 cm²."),
-R("Wie viel Grad hat ein rechter Winkel?","90°","45°","180°","100°","easy","Ein rechter Winkel misst 90°."),
-R("2,5 + 3,75 = ?","6,25","5,25","6,125","5,75","hard","Stellenweise addieren: 2,50 + 3,75 = 6,25."),
-R("Berechne: 3 + 4 · 5","23","35","27","60","hard","Punkt vor Strich: 4 · 5 = 20, dann + 3."),
-R("Wie viele Meter sind 1 km?","1000 m","100 m","10 000 m","10 m","easy","1 km = 1000 m."),
-R("Ein Buch kostet 12 €. Was kosten 7 Bücher?","84 €","74 €","94 €","19 €","easy","7 · 12 = 84."),
-R("0,5 · 8 = ?","4","40","0,4","13","hard","Die Hälfte von 8 ist 4."),
-R("Wie viele Kanten hat ein Würfel?","12","8","6","10","easy","Würfel: 6 Flächen, 12 Kanten, 8 Ecken."),
-R("Welche Zahl ist durch 3 teilbar?","123","124","125","128","hard","Quersumme 1 + 2 + 3 = 6 ist durch 3 teilbar.")
-],
-X:[
-R("Ein Rechteck hat den Flächeninhalt 48 cm² und eine Seite von 6 cm. Wie lang ist die andere Seite?","8 cm","7 cm","9 cm","42 cm","hard","48 : 6 = 8."),
-R("Wie viel sind 3/5 von 40?","24","8","12","20","hard","40 : 5 = 8, mal 3 = 24."),
-R("Welche Zahl ist die größte?","0,6","0,45","0,059","0,5","easy","Vergleiche die Zehntel: 0,6 ist am größten."),
-R("Runde 3 476 auf Hunderter.","3 500","3 400","3 480","3 000","easy","Die Zehnerstelle 7 ≥ 5 → aufrunden."),
-R("7 · 9 − 3 · 4 = ?","51","75","24","63","hard","63 − 12 = 51 (Punkt vor Strich)."),
-R("Wie viele Minuten sind 2 ¼ Stunden?","135","125","145","225","hard","2 · 60 + 15 = 135."),
-R("Welche Zahl ist ein Vielfaches von 6 und liegt zwischen 50 und 55?","54","52","55","51","easy","6 · 9 = 54."),
-R("Welcher Bruch hat den Wert 0,5?","1/2","1/5","2/5","1/4","easy","0,5 = 5/10 = 1/2.")
-]},
-{re:/englisch|english|vokabel|vocab/i,topic:'Englisch · 5. Klasse',
-S:[
-R("Wie heißt „Hund“ auf Englisch?","dog","cat","horse","bird","easy","dog = Hund."),
-R("She ___ a student.","is","are","am","be","easy","he/she/it → is."),
-R("Wie lautet der Plural von „child“?","children","childs","childrens","childes","easy","Unregelmäßiger Plural: children."),
-R("He ___ football every day.","plays","play","playing","is play","easy","3. Person Singular bekommt im Simple Present ein -s."),
-R("Was bedeutet „Thursday“?","Donnerstag","Dienstag","Freitag","Mittwoch","easy","Thursday = Donnerstag."),
-R("Was antwortest du auf „What’s your name?“","My name is Tom.","I am fine.","I am eleven.","It is red.","easy","Nach dem Namen gefragt, nennt man seinen Namen."),
-R("Was ist die Past-Simple-Form von „go“?","went","goed","gone","going","easy","go – went – gone."),
-R("There ___ two books on the table.","are","is","am","be","easy","Plural → there are."),
-R("Was ist das Gegenteil von „big“?","small","tall","long","old","easy","big ↔ small."),
-R("Wie fragt man nach der Uhrzeit?","What time is it?","How old are you?","Where are you?","What is it?","easy","What time is it? = Wie spät ist es?"),
-R("Wie sagt man „Ich habe einen Bruder“?","I have a brother.","I am a brother.","I has a brother.","I have brother a.","easy","I have + Objekt."),
-R("He ___ like fish.","doesn’t","don’t","isn’t","not","hard","Verneinung der 3. Person: doesn’t + Grundform."),
-R("___ you speak English?","Do","Does","Are","Is","easy","Fragen im Simple Present mit do/does."),
-R("I ___ to school yesterday. (walk)","walked","walk","walking","walkt","easy","Regelmäßige Verben: Past Simple mit -ed."),
-R("How ___ apples do you have?","many","much","any","lot","hard","Zählbare Dinge → many."),
-R("I have ___ orange.","an","a","some","any","easy","Vor Vokalen: an."),
-R("Was bedeutet „He is taller than me“?","Er ist größer als ich.","Er ist kleiner als ich.","Er ist so groß wie ich.","Er ist der Größte.","easy","taller than = größer als.")
-],
-X:[
-R("Yesterday I ___ a film. (see)","saw","seen","see","sawed","hard","see – saw – seen."),
-R("She ___ TV right now.","is watching","watches","watch","watched","hard","Handlung in diesem Moment: Present Progressive."),
-R("Wie übersetzt man „Ich mag keine Spinnen“?","I don’t like spiders.","I not like spiders.","I doesn’t like spiders.","I no like spiders.","easy","Verneinung mit don’t."),
-R("Wie lautet der Plural von „box“?","boxes","boxs","boxies","boxen","easy","Nach -x kommt -es."),
-R("Where ___ you yesterday?","were","was","are","did","easy","you → were (Past von „be“)."),
-R("Wie sagt man „Ich habe Hunger“?","I am hungry.","I have hungry.","I am hunger.","I have a hunger.","easy","Mit „be“ + hungry."),
-R("Welcher Satz ist richtig?","He has got two sisters.","He have got two sisters.","He has get two sisters.","He haves two sisters.","easy","he/she/it → has got."),
-R("Wie lautet der Komparativ von „good“?","better","gooder","more good","best","hard","good – better – best.")
-]},
-{re:/bio|tier|pflanze|natur|wirbel|ökosystem|oekosystem/i,topic:'Biologie · 5. Klasse',
-S:[
-R("Welche Tiergruppe gehört NICHT zu den Wirbeltieren?","Insekten","Fische","Vögel","Reptilien","easy","Insekten haben kein Innenskelett mit Wirbelsäule."),
-R("Womit atmen Fische?","Kiemen","Lungen","Tracheen","Luftsäcken","easy","Fische nehmen Sauerstoff mit den Kiemen aus dem Wasser."),
-R("Welche Tiergruppe ist wechselwarm?","Reptilien","Vögel","Säugetiere","Eisbären","easy","Reptilien passen ihre Körpertemperatur der Umgebung an."),
-R("Was haben alle Säugetiere gemeinsam?","Sie säugen ihre Jungen mit Milch.","Sie legen Eier.","Sie haben Federn.","Sie leben im Wasser.","easy","Säugetiere ernähren ihre Jungen mit Muttermilch."),
-R("Wie nennt man Tiere, die nur Pflanzen fressen?","Pflanzenfresser","Fleischfresser","Allesfresser","Aasfresser","easy","Pflanzenfresser = Herbivoren."),
-R("Welcher Pflanzenteil nimmt Wasser aus dem Boden auf?","Wurzel","Blatt","Blüte","Stängel","easy","Wurzeln nehmen Wasser und Mineralstoffe auf."),
-R("Was findet vor allem in den Blättern statt?","Fotosynthese","Befruchtung","Keimung","Verdauung","easy","In den Blättern wird Zucker hergestellt."),
-R("Welches Gas geben Pflanzen bei der Fotosynthese ab?","Sauerstoff","Kohlenstoffdioxid","Stickstoff","Wasserstoff","easy","Fotosynthese setzt Sauerstoff frei."),
-R("Wer bestäubt viele Blüten?","Bienen","Regenwürmer","Schnecken","Forellen","easy","Insekten übertragen Pollen von Blüte zu Blüte."),
-R("Was entwickelt sich aus einer befruchteten Blüte?","Frucht mit Samen","Wurzel","Blatt","Knospe","easy","Aus dem Fruchtknoten wird die Frucht."),
-R("Welcher Knochen schützt das Gehirn?","Schädel","Brustkorb","Wirbelsäule","Becken","easy","Der Schädel umschließt das Gehirn."),
-R("Welche Aufgabe hat das Herz?","Blut durch den Körper pumpen","Nahrung verdauen","Luft aufnehmen","Gifte filtern","easy","Das Herz ist die Pumpe des Blutkreislaufs."),
-R("Welche Anpassung hilft Vögeln beim Fliegen?","Hohle Knochen und Federn","Schwere Knochen","Flossen","Schuppen","easy","Leichter Körperbau und Federn ermöglichen den Flug."),
-R("Was ist typisch für Amphibien?","Entwicklung vom Ei über die Larve zum Landtier","Eier mit harter Kalkschale","Lebendgeburt","Federn","hard","Z. B. Frosch: Laich → Kaulquappe → Frosch."),
-R("Gras → Hase → ?","Fuchs","Kuh","Maus","Raupe","easy","Der Fuchs frisst den Hasen."),
-R("Wer ist in einer Nahrungskette der Produzent?","Die Pflanze","Der Hase","Der Fuchs","Der Adler","hard","Pflanzen stellen mit Fotosynthese selbst Nährstoffe her."),
-R("Vögel und Säugetiere sind …","gleichwarm","wechselwarm","zweiwarm","kaltwarm","easy","Sie halten ihre Körpertemperatur konstant."),
-R("Womit schwimmen Fische vor allem?","Flossen","Beinen","Flügeln","Federn","easy","Flossen steuern und treiben an.")
-],
-X:[
-R("Warum hält der Igel im Winter Winterschlaf?","Es gibt kaum Nahrung; er spart Energie.","Er ist vom Sommer müde.","Er hat zu viel gefressen.","Er braucht den Schnee.","hard","Im Winterschlaf sinkt der Energieverbrauch stark."),
-R("Welche Öffnungen sorgen im Blatt für den Gasaustausch?","Spaltöffnungen","Wurzelhaare","Staubblätter","Fruchtknoten","hard","Über Spaltöffnungen nimmt das Blatt CO₂ auf und gibt O₂ ab."),
-R("Welche Gleichung beschreibt die Fotosynthese in Worten?","Kohlenstoffdioxid + Wasser + Licht → Traubenzucker + Sauerstoff","Sauerstoff + Zucker → Kohlenstoffdioxid + Wasser","Wasser + Erde → Zucker","Kohlenstoffdioxid + Zucker → Wasser","hard","Mit Lichtenergie entsteht aus CO₂ und Wasser Zucker."),
-R("Wie nennt man Tiere mit Wirbelsäule?","Wirbeltiere","Wirbellose","Gliederfüßer","Weichtiere","easy","Wirbeltiere besitzen eine Wirbelsäule."),
-R("Zu welcher Gruppe gehört der Delfin?","Säugetiere","Fische","Amphibien","Reptilien","easy","Delfine atmen Luft und säugen ihre Jungen."),
-R("Welcher Teil der Blüte entwickelt sich zur Frucht?","Fruchtknoten","Staubbeutel","Pollen","Blütenblatt","hard","Im Fruchtknoten liegen die Samenanlagen."),
-R("Wie vermehren sich Reptilien meistens?","Durch Eier mit pergamentartiger Schale an Land","Durch Laich im Wasser","Durch Lebendgeburt","Durch Sporen","easy","Die meisten Reptilien legen Eier an Land."),
-R("Welches Beispiel zeigt eine Räuber-Beute-Beziehung?","Fuchs frisst Hase","Hase frisst Gras","Biene sammelt Pollen","Baum wirft Blätter ab","easy","Ein Räuber fängt und frisst ein Beutetier.")
-]},
-{re:/erdkunde|geo|geograf|länder|laender|karte|europa|atlas/i,topic:'Erdkunde · 5. Klasse',
-S:[
-R("Wie heißt der größte Ozean der Erde?","Pazifik","Atlantik","Indischer Ozean","Arktischer Ozean","easy","Der Pazifische Ozean ist der größte."),
-R("Auf welchem Kontinent leben die meisten Menschen?","Asien","Afrika","Europa","Südamerika","easy","Mehr als die Hälfte der Weltbevölkerung lebt in Asien."),
-R("Wie heißt die Hauptstadt von Deutschland?","Berlin","München","Hamburg","Bonn","easy","Berlin ist die Hauptstadt."),
-R("Durch welche Stadt fließt der Rhein?","Köln","München","Dresden","Hamburg","easy","Köln liegt am Rhein."),
-R("Wie heißt der höchste Berg Deutschlands?","Zugspitze","Brocken","Feldberg","Watzmann","easy","Die Zugspitze ist 2962 m hoch."),
-R("Welche Himmelsrichtung liegt gegenüber von Norden?","Süden","Osten","Westen","Nordosten","easy","Norden ↔ Süden."),
-R("Wie heißt der Breitenkreis mit 0°?","Äquator","Nullmeridian","Wendekreis","Polarkreis","easy","Der Äquator teilt die Erde in Nord- und Südhalbkugel."),
-R("Wie viele Bundesländer hat Deutschland?","16","14","12","18","easy","Deutschland hat 16 Bundesländer."),
-R("Welcher Kontinent ist der kälteste?","Antarktis","Asien","Europa","Afrika","easy","Die Antarktis ist von Eis bedeckt."),
-R("Welches Meer liegt im Norden Deutschlands?","Nordsee","Mittelmeer","Schwarzes Meer","Adria","easy","Nord- und Ostsee grenzen an Deutschland."),
-R("Maßstab 1 : 100 000 – wie viel sind 1 cm auf der Karte in der Wirklichkeit?","1 km","100 m","10 km","100 km","hard","100 000 cm = 1000 m = 1 km."),
-R("Wofür ist die Legende einer Karte da?","Sie erklärt die Kartenzeichen.","Sie zeigt den Maßstab.","Sie zeigt Norden.","Sie nennt den Zeichner.","easy","Die Legende erklärt Farben und Symbole."),
-R("Wie heißt die Hauptstadt von Frankreich?","Paris","Lyon","Madrid","Rom","easy","Paris liegt an der Seine."),
-R("Welcher Berg ist der höchste der Erde?","Mount Everest","K2","Mont Blanc","Kilimandscharo","easy","Der Mount Everest ist 8849 m hoch."),
-R("Welche Wüste ist die größte Wüste Afrikas?","Sahara","Gobi","Atacama","Mojave","easy","Die Sahara liegt in Nordafrika."),
-R("Wie heißen die Linien, die von Pol zu Pol verlaufen?","Längenkreise (Meridiane)","Breitenkreise","Wendekreise","Äquatoren","hard","Meridiane verlaufen von Nord- nach Südpol."),
-R("Wenn in Australien Sommer ist (Dezember), welche Jahreszeit ist dann in Deutschland?","Winter","Sommer","Frühling","Herbst","hard","Die Jahreszeiten sind auf der Südhalbkugel umgekehrt."),
-R("Welches Gebirge liegt in Süddeutschland und Österreich?","Alpen","Anden","Rocky Mountains","Himalaya","easy","Die Alpen sind das höchste Gebirge Mitteleuropas.")
-],
-X:[
-R("Auf der Karte sind es 4 cm, Maßstab 1 : 50 000. Wie weit ist es in Wirklichkeit?","2 km","4 km","200 m","20 km","hard","4 · 50 000 = 200 000 cm = 2 km."),
-R("Welche Stadt liegt an der Elbe?","Hamburg","Stuttgart","Frankfurt","Nürnberg","easy","Hamburg ist ein großer Elbhafen."),
-R("Wie nennt man das Gebiet zwischen den Wendekreisen?","Tropen","Polarzone","Gemäßigte Zone","Subpolarzone","hard","Die Tropen liegen um den Äquator."),
-R("Wie heißt die Hauptstadt von Österreich?","Wien","Salzburg","Graz","Bern","easy","Wien an der Donau."),
-R("Welches Land grenzt an Deutschland?","Polen","Spanien","Italien","Norwegen","easy","Polen ist ein östlicher Nachbar."),
-R("Wie nennt man den Ursprung eines Flusses?","Quelle","Mündung","Delta","Wasserfall","easy","Dort tritt das Wasser aus der Erde."),
-R("In welcher Klimazone liegt Deutschland?","Gemäßigte Zone","Tropen","Polarzone","Subtropen","easy","Mit vier Jahreszeiten."),
-R("Welcher Ozean liegt zwischen Europa und Amerika?","Atlantik","Pazifik","Indischer Ozean","Südpolarmeer","easy","Der Atlantik trennt die beiden Kontinente.")
-]}];
-function bankFor(topic,notes){
-  const t=(topic+' '+notes).toLowerCase();
-  let best=null,bi=1e9;
-  BANK.forEach(b=>{const m=t.search(b.re);if(m>=0&&m<bi){bi=m;best=b}});
-  return best;
-}
-function bankSet(b,nA,nB){
-  const tr=(rows,k)=>rows.map(r=>({kind:k,q:r[0],options:[r[1],r[2],r[3],r[4]],answer:0,difficulty:r[5],explanation:r[6]}));
-  const set=setFromRaw(b.topic,[...shuffle(tr(b.S,'sheet')).slice(0,nA),...shuffle(tr(b.X,'exam')).slice(0,nB)]);
-  set.note='Eingebauter Fragenpool (ohne KI)';return set;
-}
-
 let ctrl=null;
 async function callAI(prompt,blobs,opts){
   const sample=await getSample();
@@ -562,6 +449,8 @@ async function callAI(prompt,blobs,opts){
   if(!r.ok){let m='';try{m=(await r.json()).error}catch(e){}throw new Error(m||'Server-Fehler '+r.status+'. Ist die Funktion /api/generate mit ANTHROPIC_API_KEY auf Vercel eingerichtet?')}
   return(await r.json()).text||'';
 }
+const LANGRE=/spanisch|englisch|französ|franzoes|russisch|portugies|sprache|latein|italienisch|türkisch/i;
+const keyOf=(t,n)=>((t||n||'fotos')+'').toLowerCase().trim().replace(/\s+/g,' ').slice(0,60)||'fotos';
 async function generate(){
   const err=$('#menuErr');err.replaceChildren();
   const notes=$('#notes').value.trim(),topic=$('#topic').value.trim();
@@ -572,18 +461,20 @@ async function generate(){
     const nA=+$('#nA').value,nB=+$('#nB').value;
     const useImgs=IMGS.length>0;
     $('#busyT').textContent=useImgs?'Claude liest deine Blätter …':'Claude schreibt deine Fragen …';$('#busyP').textContent='Das dauert etwa 30–90 Sekunden.';
-    const text=await callAI(buildPrompt(nA,nB,notes,useImgs,topic),useImgs?IMGS.map(i=>i.blob):[],
+    const level=$('#level').value,diff=$('#diff').value;
+    const xx={level,lang:LANGRE.test(topic),mix:diff==='expert'?'Fast alle Fragen "hard" (ca. 90 %): anspruchsvolle Anwendungs- und Transferaufgaben auf Prüfungsniveau.':diff==='hard'?'Deutlich anspruchsvoller als üblich: ca. 30 % easy und 70 % hard, mehr Anwendungs- und Transferaufgaben.':'Etwa 60 % easy, 40 % hard.'};
+    const text=await callAI(buildPrompt(nA,nB,notes,useImgs,topic,xx),useImgs?IMGS.map(i=>i.blob):[],
       {modelTier:'default',cache:false,signal:ctrl.signal,onText:({text})=>{$('#busyP').textContent='Fragen entstehen … ('+Math.round(text.length/100)/10+'k Zeichen)'}});
     const res={text};
     const j=parseJSON(res.text||'');
     if(j.error)throw new Error('Claude meldet: '+j.error);
     const set=setFromRaw(j.topic,j.questions);
     if(!set.sheet.length&&!set.exam.length)throw new Error('Es konnten keine brauchbaren Fragen erzeugt werden. Versuche es mit besser lesbaren Fotos.');
-    SET=set;saveSet();showReview();
+    set.key=keyOf(topic,notes);SET=set;saveSet();showReview();
   }catch(e){
     if(e&&e.name==='AbortError'||(e&&e.code==='aborted'))return;
     const fb=!IMGS.length?bankFor(topic,notes):null;
-    if(fb){SET=bankSet(fb,+$('#nA').value,+$('#nB').value);showReview();return}
+    if(fb){SET=bankSet(fb,+$('#nA').value,+$('#nB').value,{level:$('#level').value,diff:$('#diff').value});SET.key=keyOf(topic,notes);showReview();return}
     let m=e&&e.message?e.message:String(e);
     if(e&&e.code==='not_granted')m='Du hast die Nutzung von Claude nicht erlaubt.';
     if(e&&e.code==='rate_limited')m='Gerade zu viele Anfragen – bitte kurz warten und nochmal versuchen.';
@@ -592,7 +483,7 @@ async function generate(){
 }
 $('#busyX').onclick=()=>{if(ctrl)ctrl.abort();$('#busy').classList.add('hidden')};
 $('#btnGen').onclick=generate;
-$('#btnDemo').onclick=()=>{SET=setFromRaw('Demo',DEMO);showReview()};
+$('#btnDemo').onclick=()=>{SET=setFromRaw('Demo',DEMO);SET.key='demo';showReview()};
 $('#btnLast').onclick=()=>{const s=loadSaved();if(s){SET=s;showReview()}};
 $('#btnManual').onclick=()=>{
   const err=$('#menuErr');err.replaceChildren();
@@ -600,7 +491,7 @@ $('#btnManual').onclick=()=>{
   const raw=rows.map(r=>({kind:'sheet',q:r[0],options:r.slice(1,5),answer:0,difficulty:r[0].length>90?'hard':'easy',explanation:''}));
   const set=setFromRaw('Eigene Fragen',raw);
   if(!set.sheet.length){err.append(el('div','err','Keine gültigen Zeilen gefunden. Format: Frage | richtig | falsch | falsch'));err.scrollIntoView();return}
-  SET=set;saveSet();showReview();
+  set.key='eigene';SET=set;saveSet();showReview();
 };
 if(loadSaved())$('#btnLast').classList.remove('hidden');
 
@@ -618,7 +509,7 @@ function showReview(){
   });
 }
 $('#rvBack').onclick=()=>show('menu');
-$('#rvGo').onclick=()=>{ac();startGame()};
+$('#rvGo').onclick=()=>{ac();gate(SET.key||'gespeichert',startGame)};
 
 /* =========================================================
    Sound
@@ -641,6 +532,8 @@ const sfx={
   tick(){beep(1100,.05,'square',.05)},
   crash(){beep(140,.45,'square',.2,0,-90);beep(90,.3,'sawtooth',.15,.05)},
   slow(){beep(500,.35,'sine',.1,0,-260)},
+  coin(){beep(988,.07,'square',.06);beep(1319,.12,'square',.06,.06)},
+  swish(){beep(400,.12,'sine',.05,0,220)},
   win(){[523,659,784,1047].forEach((f,i)=>beep(f,.22,'triangle',.2,i*.12))}
 };
 $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'🔊'};
@@ -648,7 +541,8 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
 /* =========================================================
    Spiel-Zustand
 ========================================================= */
-const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,VBASE=13;
+const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,VBASE=13,LOCK=26;
+const GAP_MIN=8,GAP_MAX=13; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
 let G=null;
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),panel=$('#panel');
@@ -661,7 +555,8 @@ function startGame(){
   if(SET.exam.length)phases.push({name:'Prüfungsrunde',icon:'📝',qs:SET.exam,exam:true});
   G={phases,pi:-1,pending:[],total:0,solved:0,state:'idle',D:0,speed:VBASE*.4,lane:1,laneX:1,obs:[],cur:null,curQ:null,
      run:0,jumpT:-1,slideT:-1,crashT:-1,shake:0,flash:0,flashCol:'255,77,109',score:0,streak:0,best:0,
-     tPlay:0,timeLeft:0,limit:30,lastSec:-1,part:[],paused:false,lastExpl:'',lastType:'',shuffled:[],correctIdx:0,fog:0};
+     tPlay:0,timeLeft:0,limit:30,lastSec:-1,part:[],paused:false,lastExpl:'',lastType:'',shuffled:[],correctIdx:0,fog:0,coins:[],coinN:0,skinId:P.skin};
+  setMap(P.map);
   show('game');resize();$('#overlay').classList.add('hidden');panel.classList.remove('paused');
   nextPhase();
 }
@@ -684,17 +579,38 @@ function showOverlay(o){
   c.append(row);ov.append(c);ov.classList.remove('hidden');
 }
 function spawnObstacle(){
-  let type,tries=0;
-  do{
-    const t=['jump','slide','move'][Math.floor(Math.random()*3)];type=t;
-    if(t==='move'){type=G.lane===0?'right':G.lane===2?'left':(Math.random()<.5?'left':'right')}
-    tries++;
-  }while(type===G.lastType&&tries<4&&Math.random()<.7);
-  G.lastType=type;
-  const target=type==='left'?G.lane-1:type==='right'?G.lane+1:G.lane;
-  const o={type,target,pos:G.D+rnd(2,5)*VBASE+ASK_DIST,depth:(type==='jump'||type==='slide')?.5:4.5,state:'approach',smashed:0,acted:false,hit:false,q:null};
+  let t,tries=0;
+  do{t=['jump','slide','move'][Math.floor(Math.random()*3)];tries++}while(t===G.lastType&&tries<4&&Math.random()<.7);
+  G.lastType=t;
+  const move=t==='move';
+  const o={type:t,target:G.lane,final:!move,vis:move?0:1,pos:G.D+rnd(GAP_MIN,GAP_MAX)*VBASE+ASK_DIST,depth:move?4.5:.5,state:'approach',smashed:0,acted:false,hit:false,q:null};
   G.obs.push(o);G.cur=o;
+  genCoins(G.D+18,o.pos-ASK_DIST-10);
 }
+/* Bewegungs-Hindernisse werden erst kurz vorher festgelegt, damit sie zur aktuellen Spur passen */
+function finalizeObstacle(o){
+  if(o.type==='move'){
+    o.type=G.lane===0?'right':G.lane===2?'left':(Math.random()<.5?'left':'right');
+    o.target=o.type==='left'?G.lane-1:G.lane+1;
+  }else o.target=G.lane;
+  o.final=true;
+}
+function genCoins(from,to){
+  let pos=from,lane=G.lane;
+  while(pos<to-10){
+    if(Math.random()<.55)lane=clamp(lane+(Math.random()<.5?-1:1),0,2);
+    const n=5+Math.floor(Math.random()*5);
+    for(let i=0;i<n&&pos+i*1.8<to;i++)G.coins.push({pos:pos+i*1.8,lane,t:false});
+    pos+=n*1.8+rnd(9,20);
+  }
+}
+function steer(d){
+  if(!G||G.paused||G.state!=='run')return;
+  if(G.cur&&G.cur.pos-G.D<=LOCK)return;
+  const n=clamp(G.lane+d,0,2);
+  if(n!==G.lane){G.lane=n;sfx.swish()}
+}
+function exitGame(){if(G&&G.coinN){P.coins+=G.coinN;saveProfile()}G=null;show('menu');refreshTop()}
 function startAsk(){
   const o=G.cur,q=G.pending.shift();
   G.curQ=q;G.state='ask';G.limit=q.diff==='hard'?60:30;G.timeLeft=G.limit;G.lastSec=-1;
@@ -746,7 +662,10 @@ function update(dt){
   if(st==='intro'||st==='between'){target=VBASE*.45}
   else if(st==='run'){
     if(!o){if(G.pending.length===0){phaseDone();return}spawnObstacle()}
-    else if(o.state==='approach'&&o.pos-G.D<=ASK_DIST){o.state='ask';startAsk()}
+    else{
+      if(!o.final&&o.pos-G.D<=LOCK)finalizeObstacle(o);
+      if(o.state==='approach'&&o.final&&o.pos-G.D<=ASK_DIST){o.state='ask';startAsk()}
+    }
   }else if(st==='ask'){
     G.timeLeft-=dt;
     const dz=o.pos-G.D;target=Math.max(0,dz-STOPD)/Math.max(G.timeLeft,.05);rate=5;
@@ -758,12 +677,14 @@ function update(dt){
   else if(st==='crashing'){target=o&&o.hit?VBASE*.3:VBASE*.8}
   G.speed+=(target-G.speed)*Math.min(1,dt*rate);
   G.D+=G.speed*dt;
+  if(st!=='crashing'||!o||!o.hit){for(const c of G.coins){const d=c.pos-G.D;if(!c.t&&d<.7&&d>-.7&&Math.abs(c.lane-G.laneX)<.6){c.t=true;G.coinN++;sfx.coin();confetti(5,['#ffd23f','#fff1a8'])}}}
+  G.coins=G.coins.filter(c=>!c.t&&c.pos-G.D>-3);
   G.run+=dt*(2+14*clamp(G.speed/VBASE,.12,1));
 
   if(o){
     const dz=o.pos-G.D;
     if(st==='resolve'&&!o.acted){
-      const lead=o.type==='jump'?.34:o.type==='slide'?.36:0;
+      const lead=o.type==='jump'?JD()*.42:o.type==='slide'?.36:0;
       if(o.type==='left'||o.type==='right'||dz<=G.speed*lead+.05)doAction();
     }
     if(st==='crashing'&&!o.hit&&dz<=.05){
@@ -774,12 +695,12 @@ function update(dt){
       if(st==='crashing'){G.crashT=-1}
     }
   }
-  if(G.jumpT>=0){G.jumpT+=dt;if(G.jumpT>.8)G.jumpT=-1}
+  if(G.jumpT>=0){G.jumpT+=dt;if(G.jumpT>JD())G.jumpT=-1}
   if(G.slideT>=0){G.slideT+=dt;if(G.slideT>.85)G.slideT=-1}
   if(G.crashT>=0){G.crashT+=dt;if(G.crashT>1.3&&G.state!=='crashing')G.crashT=-1}
   G.laneX+=(G.lane-G.laneX)*Math.min(1,dt*11);
   camX=((G.laneX-1)*LANE)*.45;
-  G.obs.forEach(ob=>{if(ob.hit)ob.smashed+=dt});
+  G.obs.forEach(ob=>{if(ob.hit)ob.smashed+=dt;if(ob.final&&ob.vis<1)ob.vis=Math.min(1,ob.vis+dt*3)});
   G.obs=G.obs.filter(ob=>ob===G.cur||PZ+ob.pos-G.D+ob.depth>.3);
   G.shake=Math.max(0,G.shake-dt*1.4);G.flash=Math.max(0,G.flash-dt*1.6);
   G.part.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.life-=dt});G.part=G.part.filter(p=>p.life>0);
@@ -799,16 +720,17 @@ function updateHUD(force){
     tn.textContent=Math.ceil(t);tn.classList.remove('idle');tn.classList.toggle('warn',G.state==='ask'&&t<=5);
     tb.style.width=(r*100)+'%';tb.className=r<.2?'low':r<.5?'mid':'';
   }else{tn.textContent='–';tn.className='idle';tb.style.width='0%'}
-  const key=G.state+'|'+G.solved+'|'+G.score+'|'+G.streak+'|'+G.pi;
+  const key=G.state+'|'+G.solved+'|'+G.score+'|'+G.streak+'|'+G.pi+'|'+G.coinN;
   if(key!==hudKey||force){hudKey=key;
-    $('#hPhase').textContent=ph?ph.icon+' '+ph.name+' · ✓ '+G.solved+'/'+G.total:'';
+    $('#hPhase').textContent=ph?ph.icon+' ✓ '+G.solved+'/'+G.total:'';$('#hPhase').title=ph?ph.name:'';
+    $('#hCoins').textContent='🪙 '+G.coinN;
     $('#hScore').textContent=(G.streak>=2?'🔥'+G.streak+' · ':'')+'⭐ '+G.score;}
 }
 function renderRun(){
   panel.replaceChildren();
   const w=el('div','pin runhint');
   if(G.state==='crashing'){w.append(el('div','big','💥 Aua!'),el('div','sub','Die Frage kommt später nochmal dran.'))}
-  else{w.append(el('div','big','🏃 Lauf!'),el('div','sub','Gleich kommt ein Hindernis. Dann läuft alles in Zeitlupe und du musst eine Frage beantworten, bevor die Zeit abläuft.'))}
+  else{w.append(el('div','big','🏃 Lauf!'),el('div','sub','🪙 Sammle Coins: wische oder tippe links/rechts (oder ← →). Dann kommt ein Hindernis – alles läuft in Zeitlupe, und du beantwortest eine Frage, bevor die Zeit abläuft.'))}
   if(G.lastExpl){const m=el('div','memo');m.append(el('b',null,'💡 Merke: '),document.createTextNode(G.lastExpl));w.append(m)}
   panel.append(w);panel.scrollTop=0;
 }
@@ -847,6 +769,7 @@ document.addEventListener('keydown',e=>{
   if(!G||$('#game').classList.contains('hidden'))return;
   if(e.key==='Escape'||e.key==='p'||e.key==='P'){togglePause();return}
   if(G.paused)return;
+  if(G.state==='run'){if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){steer(-1);return}if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){steer(1);return}}
   if(G.state==='ask'){const k=e.key.toLowerCase();let i=-1;if('1234'.includes(k)&&k.length===1)i=+k-1;else if('abcd'.includes(k)&&k.length===1)i=k.charCodeAt(0)-97;if(i>=0&&i<G.shuffled.length)answer(i)}
   else if(G.state==='reveal'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afterReveal()}
 });
@@ -855,9 +778,16 @@ function togglePause(){
   if(G.paused){G.paused=false;panel.classList.remove('paused');$('#overlay').classList.add('hidden');return}
   if($('#overlay').classList.contains('hidden')===false)return;
   G.paused=true;panel.classList.add('paused');
-  showOverlay({e:'⏸',t:'Pause',p:'Der Timer steht still.',btns:[{b:'▶ Weiter',on:()=>{G.paused=false;panel.classList.remove('paused')}},{b:'Beenden',ghost:true,on:()=>{G=null;show('menu')}}]});
+  showOverlay({e:'⏸',t:'Pause',p:'Der Timer steht still.',btns:[{b:'▶ Weiter',on:()=>{G.paused=false;panel.classList.remove('paused')}},{b:'Beenden',ghost:true,on:exitGame}]});
 }
 $('#btnPause').onclick=togglePause;
+let swX=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swX=e.clientX});
+stage.addEventListener('pointerup',e=>{
+  if(swX==null)return;const dx=e.clientX-swX;swX=null;
+  if(Math.abs(dx)>28)steer(dx>0?1:-1);
+  else{const r=stage.getBoundingClientRect(),x=e.clientX-r.left;if(x<r.width*.33)steer(-1);else if(x>r.width*.67)steer(1)}
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.paused&&G.state==='ask')togglePause()});
 
 /* =========================================================
@@ -872,9 +802,10 @@ function resize(){
 window.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
 
-const FOG=[255,166,190];
-const BCOL=[[84,70,170],[52,120,170],[160,78,140],[70,150,140],[205,120,100],[100,100,190],[60,70,140]];
+let M=MAPS.city,FOG=M.fog;
+function setMap(id){M=MAPS[id]||MAPS.city;FOG=M.fog}
 const TRAIN=[[66,165,245],[102,200,110],[255,128,60]];
+const JD=()=>M.moon?1.5:.8,JH=()=>M.moon?2.4:1.25;
 function fc(c,z,k){k=k||1;const f=clamp((z-8)/58,0,.85);
   return 'rgb('+Math.min(255,(c[0]*k*(1-f)+FOG[0]*f)|0)+','+Math.min(255,(c[1]*k*(1-f)+FOG[1]*f)|0)+','+Math.min(255,(c[2]*k*(1-f)+FOG[2]*f)|0)+')'}
 function poly(pts,fill){
@@ -882,58 +813,79 @@ function poly(pts,fill){
   for(let i=0;i<pts.length;i++){const p=pts[i];const X=W/2+(p[0]-camX)*focal/p[2],Y=hy+(CAMH-p[1])*focal/p[2];i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}
   ctx.closePath();ctx.fillStyle=fill;ctx.fill();
 }
-function box(x0,x1,y0,y1,za,zb,c,win,seed){
+function box(x0,x1,y0,y1,za,zb,c,win,seed,neon){
   if(zb<.4)return;za=Math.max(za,.4);if(zb<=za)return;
   if(x0>camX)poly([[x0,y0,za],[x0,y0,zb],[x0,y1,zb],[x0,y1,za]],fc(c,za,.7));
   else if(x1<camX)poly([[x1,y0,za],[x1,y0,zb],[x1,y1,zb],[x1,y1,za]],fc(c,za,.7));
   if(y1<CAMH)poly([[x0,y1,za],[x1,y1,za],[x1,y1,zb],[x0,y1,zb]],fc(c,za,1.18));
   poly([[x0,y0,za],[x1,y0,za],[x1,y1,za],[x0,y1,za]],fc(c,za,.92));
-  if(win&&za<30){
+  if(win&&M.win&&za<30){
     const cols=3,w=(x1-x0);
     for(let r=0;1.0+r*1.15<y1-.5;r++)for(let k=0;k<cols;k++){
-      const lit=hsh(seed*97+r*7+k)<.55;
+      const h=hsh(seed*97+r*7+k),lit=h<M.lit;
+      const wc=M.win2&&hsh(seed*53+r*11+k)<.4?M.win2:M.win;
       const wx=x0+w*(.14+k*.29),ww=w*.18,wy=.8+r*1.15;
-      poly([[wx,wy,za],[wx+ww,wy,za],[wx+ww,wy+.55,za],[wx,wy+.55,za]],lit?fc([255,226,140],za,1):fc(c,za,.55));
+      poly([[wx,wy,za],[wx+ww,wy,za],[wx+ww,wy+.55,za],[wx,wy+.55,za]],lit?fc(wc,za,1):fc(c,za,.55));
     }
+  }
+  if(neon&&za<45){
+    const s=focal/za,X0=W/2+(x0-camX)*s,X1=W/2+(x1-camX)*s,Y0=hy+(CAMH-y0)*s,Y1=hy+(CAMH-y1)*s;
+    ctx.globalAlpha=1-clamp((za-8)/58,0,.85);ctx.strokeStyle=neon;ctx.lineWidth=Math.max(1,s*.03);ctx.strokeRect(X0,Y1,X1-X0,Y0-Y1);ctx.globalAlpha=1;
   }
 }
 function drawSky(){
-  const g=ctx.createLinearGradient(0,0,0,hy+4);g.addColorStop(0,'#1d2a72');g.addColorStop(.55,'#7b4fb5');g.addColorStop(1,'rgb('+FOG+')');
+  const g=ctx.createLinearGradient(0,0,0,hy+4);g.addColorStop(0,M.sky[0]);g.addColorStop(.55,M.sky[1]);g.addColorStop(1,M.sky[2]);
   ctx.fillStyle=g;ctx.fillRect(-30,-30,W+60,hy+34);
-  const rg=ctx.createRadialGradient(W/2,hy,0,W/2,hy,W*.55);rg.addColorStop(0,'rgba(255,230,160,.85)');rg.addColorStop(.25,'rgba(255,180,160,.35)');rg.addColorStop(1,'rgba(255,160,190,0)');
+  if(M.stars){for(let i=0;i<80;i++){ctx.fillStyle='rgba(255,255,255,'+(.35+.55*hsh(i+9))+')';const r=.5+hsh(i)*1.4;ctx.fillRect(hsh(i*3+1)*W,hsh(i*7+2)*hy*.95,r,r)}}
+  if(M.earth){const ex=W*.76,ey=hy*.34,er=Math.max(16,hy*.16);const eg=ctx.createRadialGradient(ex-er*.3,ey-er*.3,er*.1,ex,ey,er);eg.addColorStop(0,'#8ad0ff');eg.addColorStop(1,'#1d4f9a');ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,er,0,7);ctx.fill();
+    ctx.fillStyle='rgba(70,170,90,.8)';ctx.beginPath();ctx.ellipse(ex-er*.25,ey,er*.35,er*.22,.5,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(ex+er*.3,ey+er*.35,er*.22,er*.14,0,0,7);ctx.fill()}
+  if(M.sun){const cx=W/2,cy=hy*.78,r=hy*.5;const sg=ctx.createLinearGradient(0,cy-r,0,cy+r);sg.addColorStop(0,'#ffe66d');sg.addColorStop(1,'#ff2e88');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    ctx.fillStyle=M.sky[1];for(let k=0;k<7;k++){const y=cy+r*(.05+k*.13);ctx.fillRect(cx-r,y,r*2,1.5+k*1.6)}}
+  const rg=ctx.createRadialGradient(W/2,hy,0,W/2,hy,W*.55);rg.addColorStop(0,'rgba('+M.glow+',.8)');rg.addColorStop(.25,'rgba('+M.glow+',.3)');rg.addColorStop(1,'rgba('+M.glow+',0)');
   ctx.fillStyle=rg;ctx.fillRect(-30,-30,W+60,hy+34);
-  // Skyline
-  for(let i=0;i<22;i++){const x=(i/22)*(W+40)-20,w=W/22+8,h=hsh(i*5+1)*.1*Hc+.02*Hc;ctx.fillStyle='rgba(120,70,150,'+(.45+hsh(i)*.2)+')';ctx.fillRect(x,hy-h,w,h+2)}
+  M.land.forEach((id,i)=>{ctx.fillStyle=M.lm;LAND[id](ctx,W*(M.land.length>1?.25+.5*i:.7),hy+2,hy*.85,hy*.62)});
+  if(!M.moon)for(let i=0;i<22;i++){const x=(i/22)*(W+40)-20,w=W/22+8,h=hsh(i*5+1)*.1*Hc+.02*Hc;ctx.fillStyle=M.sk+(.45+hsh(i)*.2)+')';ctx.fillRect(x,hy-h,w,h+2)}
+  else{ctx.fillStyle='rgba(70,72,96,.9)';ctx.beginPath();ctx.moveTo(-10,hy+2);for(let i=0;i<=14;i++)ctx.lineTo(i/14*(W+20)-10,hy-hsh(i*5)*hy*.12);ctx.lineTo(W+10,hy+2);ctx.fill()}
 }
 function drawGround(){
-  const g=ctx.createLinearGradient(0,hy,0,Hc);g.addColorStop(0,'rgb(210,130,170)');g.addColorStop(.25,'rgb(70,64,110)');g.addColorStop(1,'rgb(40,38,74)');
+  const g=ctx.createLinearGradient(0,hy,0,Hc);g.addColorStop(0,M.g[0]);g.addColorStop(.25,M.g[1]);g.addColorStop(1,M.g[2]);
   ctx.fillStyle=g;ctx.fillRect(-30,hy,W+60,Hc-hy+30);
   const FAR=85,NEAR=.4,TW=1.62;
-  const tg=ctx.createLinearGradient(0,hy,0,Hc);tg.addColorStop(0,'rgb(225,150,180)');tg.addColorStop(.3,'rgb(92,92,132)');tg.addColorStop(1,'rgb(72,72,108)');
+  if(M.grid){
+    ctx.strokeStyle=M.grid;ctx.lineWidth=1.5;ctx.beginPath();
+    for(let z=PZ-(G.D%3)-3;z<FAR;z+=3){if(z<NEAR)continue;const y=hy+CAMH*focal/z;ctx.moveTo(0,y);ctx.lineTo(W,y)}
+    for(let x=-60;x<=60;x+=3){ctx.moveTo(W/2+(x-camX)*focal/NEAR,hy+CAMH*focal/NEAR);ctx.lineTo(W/2+(x-camX)*focal/FAR,hy+CAMH*focal/FAR)}
+    ctx.stroke();
+  }
+  if(M.craters){
+    ctx.fillStyle='rgba(30,32,52,.35)';
+    for(let i=0;i<26;i++){const z=PZ+(((i*5.3-G.D)%130)+130)%130;if(z<1||z>80)continue;
+      const side=hsh(i*3)<.5?-1:1,x=side*(2.2+hsh(i*7)*7),s=focal/z;
+      ctx.beginPath();ctx.ellipse(W/2+(x-camX)*s,hy+CAMH*s,(.5+hsh(i)*1.2)*s,(.15+hsh(i+5)*.3)*s*.35,0,0,7);ctx.fill()}
+  }
+  const tg=ctx.createLinearGradient(0,hy,0,Hc);tg.addColorStop(0,M.t[0]);tg.addColorStop(.3,M.t[1]);tg.addColorStop(1,M.t[2]);
   poly([[-TW,0,FAR],[TW,0,FAR],[TW,0,NEAR],[-TW,0,NEAR]],tg);
-  // Schwellen
   const sp=1.3,off=G.D%sp;
-  for(let z=PZ-off-sp*2;z<FAR;z+=sp){if(z<NEAR)continue;poly([[-TW,0,z],[TW,0,z],[TW,0,z+.34],[-TW,0,z+.34]],fc([128,100,92],z,1))}
-  // Spurtrenner + Schienen
+  for(let z=PZ-off-sp*2;z<FAR;z+=sp){if(z<NEAR)continue;poly([[-TW,0,z],[TW,0,z],[TW,0,z+.34],[-TW,0,z+.34]],fc(M.sleep,z,1))}
   for(const x of[-.5,.5])poly([[x-.025,0,FAR],[x+.025,0,FAR],[x+.025,0,NEAR],[x-.025,0,NEAR]],'rgba(255,255,255,.28)');
   for(let l=-1;l<=1;l++)for(const d of[-.2,.2])poly([[l*LANE+d-.028,0,FAR],[l*LANE+d+.028,0,FAR],[l*LANE+d+.028,0,NEAR],[l*LANE+d-.028,0,NEAR]],'rgba(215,220,240,.8)');
-  // Bordstein
-  for(const s of[-1,1])poly([[s*TW,0,FAR],[s*(TW+.18),0,FAR],[s*(TW+.18),0,NEAR],[s*TW,0,NEAR]],'rgba(255,210,63,.75)');
+  for(const sd of[-1,1])poly([[sd*TW,0,FAR],[sd*(TW+.18),0,FAR],[sd*(TW+.18),0,NEAR],[sd*TW,0,NEAR]],M.curb);
 }
 function drawBuildings(){
-  const SP=6.5,n0=Math.floor((G.D-8)/SP),n1=Math.floor((G.D+78)/SP);
-  for(let n=n1;n>=n0;n--)for(const s of[-1,1]){
-    const k=s>0?1:2,h1=hsh(n*7+k),h2=hsh(n*13+k*5),h3=hsh(n*31+k*3);
-    const hg=3+h1*9,wd=2.4+h2*2.4,inner=2.15+h3*.9;
-    const x0=s<0?-inner-wd:inner,x1=s<0?-inner:inner+wd;
+  const SP=6.5,n0=Math.floor((G.D-8)/SP),n1=Math.floor((G.D+78)/SP),wmin=M.wmin||2.4,wmax=M.wmax||4.8;
+  for(let n=n1;n>=n0;n--)for(const sd of[-1,1]){
+    const k=sd>0?1:2,h1=hsh(n*7+k),h2=hsh(n*13+k*5),h3=hsh(n*31+k*3);
+    const hg=M.hmin+h1*(M.hmax-M.hmin),wd=wmin+h2*(wmax-wmin),inner=2.15+h3*.9;
+    const x0=sd<0?-inner-wd:inner,x1=sd<0?-inner:inner+wd;
     const za=PZ+n*SP-G.D;
-    box(x0,x1,0,hg,za,za+SP*.84,BCOL[Math.floor(h2*BCOL.length)],true,n*2+(s>0?1:0));
+    box(x0,x1,0,hg,za,za+SP*.84,M.bc[Math.floor(h2*M.bc.length)],!!M.win,n*2+(sd>0?1:0),M.neon);
   }
 }
 function drawObs(o){
+  if(!o.final)return;
   const dz=o.pos-G.D,zf=PZ+dz;if(zf+o.depth<.4)return;
   const sm=o.smashed;if(sm>.7)return;
-  ctx.globalAlpha=sm?clamp(1-sm/.7,0,1):1;
+  ctx.globalAlpha=(sm?clamp(1-sm/.7,0,1):1)*clamp(o.vis,0,1);
   const dy=sm*2.2;
   if(o.type==='jump'){
     box(-1.5,1.5,dy,.5+dy,zf,zf+.5,[255,176,40]);
@@ -965,7 +917,7 @@ function drawObs(o){
 function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function drawPlayer(){
   const s=focal/PZ,wx=(G.laneX-1)*LANE,X=W/2+(wx-camX)*s,gy=hy+CAMH*s;
-  let h=0;if(G.jumpT>=0){const t=G.jumpT/.8;h=1.25*4*t*(1-t)}
+  let h=0;if(G.jumpT>=0){const t=G.jumpT/JD();h=JH()*4*t*(1-t)}
   let sl=0;if(G.slideT>=0){const t=G.slideT;sl=clamp(Math.min(t/.08,(.85-t)/.1),0,1)}
   ctx.fillStyle='rgba(0,0,0,'+(.38/(1+h*1.6))+')';ctx.beginPath();ctx.ellipse(X,gy,.3*s*(1-.2*h),.075*s,0,0,7);ctx.fill();
   let crash=0,vis=1;
@@ -973,28 +925,20 @@ function drawPlayer(){
   ctx.save();ctx.globalAlpha=vis;ctx.translate(X,gy-h*s);
   ctx.rotate(clamp((G.lane-G.laneX)*.35,-.4,.4)+Math.sin((G.crashT||0)*28)*.18*crash);
   ctx.scale(1+.25*crash,(1-.52*sl)*(1-.62*crash));
-  const u=s,ph=G.run,sw=Math.sin(ph),sw2=Math.sin(ph+Math.PI),air=G.jumpT>=0;
-  const l1=air?.2:Math.max(0,sw)*.22,l2=air?.1:Math.max(0,sw2)*.22,bob=air?0:Math.abs(Math.cos(ph))*.035;
-  ctx.lineCap='round';
-  for(const[dx,l]of[[-.1,l1],[.1,l2]]){
-    ctx.strokeStyle='#2d3a8c';ctx.lineWidth=.15*u;ctx.beginPath();ctx.moveTo(dx*u,-(.5+bob)*u);ctx.lineTo(dx*1.1*u,-(.04+l)*u);ctx.stroke();
-    ctx.fillStyle='#ff4d6d';ctx.beginPath();ctx.ellipse(dx*1.1*u,-(.04+l)*u,.095*u,.055*u,0,0,7);ctx.fill();
-  }
-  // Arme (hinter dem Torso)
-  const arm=(sx,sv)=>{const hx=sx*.34,hyv=.55+bob+sv*.1+(air?.3:0);
-    ctx.strokeStyle='#e89a00';ctx.lineWidth=.11*u;ctx.beginPath();ctx.moveTo(sx*.2*u,-(.84+bob)*u);ctx.lineTo(hx*u,-hyv*u);ctx.stroke();
-    ctx.fillStyle='#f1c27d';ctx.beginPath();ctx.arc(hx*u,-hyv*u,.06*u,0,7);ctx.fill()};
-  arm(-1,sw);arm(1,sw2);
-  ctx.fillStyle='#ffb703';rr(-.22*u,-(.92+bob)*u,.44*u,.47*u,.1*u);ctx.fill();
-  ctx.fillStyle='#12c2a5';rr(-.15*u,-(.88+bob)*u,.3*u,.36*u,.06*u);ctx.fill();
-  ctx.fillStyle='#0b8d78';ctx.fillRect(-.15*u,-(.7+bob)*u,.3*u,.03*u);
-  // Kopf
-  const hyc=-(1.06+bob)*u;
-  ctx.fillStyle='#f1c27d';ctx.beginPath();ctx.arc(0,hyc,.15*u,0,7);ctx.fill();
-  ctx.fillStyle='#3b2a20';ctx.beginPath();ctx.arc(0,hyc,.15*u,0,Math.PI);ctx.fill();
-  ctx.fillStyle='#e63946';ctx.beginPath();ctx.arc(0,hyc-.01*u,.168*u,Math.PI,0);ctx.fill();
-  ctx.fillRect(-.168*u,hyc-.012*u,.336*u,.03*u);
+  paintRunner(ctx,s,skinById(G.skinId),{ph:G.run,air:G.jumpT>=0});
   ctx.restore();
+}
+function drawCoins(farSide){
+  for(let i=G.coins.length-1;i>=0;i--){
+    const c=G.coins[i],z=PZ+c.pos-G.D;
+    if(z<.6||z>70||(z>PZ)!==farSide)continue;
+    const s=focal/z,X=W/2+((c.lane-1)*LANE-camX)*s,Y=hy+(CAMH-.55)*s,r=.2*s,sp=Math.max(.22,Math.abs(Math.cos(G.run*.7+c.pos)));
+    ctx.globalAlpha=clamp(1-(z-35)/40,.15,1);
+    ctx.fillStyle='#c98a00';ctx.beginPath();ctx.ellipse(X,Y,r*sp,r,0,0,7);ctx.fill();
+    ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.ellipse(X,Y,r*sp*.82,r*.82,0,0,7);ctx.fill();
+    ctx.fillStyle='#fff1a8';ctx.beginPath();ctx.ellipse(X-r*sp*.2,Y-r*.2,r*sp*.2,r*.35,0,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
 }
 function drawParticles(){G.part.forEach(p=>{ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s*.6)});ctx.globalAlpha=1}
 function confetti(n,cols){
@@ -1020,7 +964,9 @@ function render(){
   const far=[],near=[];
   G.obs.forEach(o=>(PZ+o.pos-G.D>PZ?far:near).push(o));
   far.sort((a,b)=>b.pos-a.pos).forEach(drawObs);
+  drawCoins(true);
   drawPlayer();
+  drawCoins(false);
   near.sort((a,b)=>b.pos-a.pos).forEach(drawObs);
   drawParticles();
   ctx.restore();
@@ -1043,13 +989,14 @@ function finish(){
   const ph=g.phases.filter(p=>p.exam).pop()||g.phases[g.phases.length-1];
   const tot=g.phases.reduce((a,p)=>a+p.n,0),ok=g.phases.reduce((a,p)=>a+p.firstOK,0);
   const pct=tot?ok/tot:0,gp=ph&&ph.n?ph.firstOK/ph.n:pct;
+  const earned=g.coinN+20;P.coins+=earned;saveProfile();refreshTop();
   const mins=Math.floor(g.tPlay/60),secs=Math.round(g.tPlay%60);
   const B=$('#endBody');B.replaceChildren();
   const logo=el('div','logo');logo.append(el('div','emo','🏆'),el('h1',null,'Geschafft!'),el('p',null,'Du hast alle '+all.length+' Fragen richtig beantwortet.'));B.append(logo);
   const gr=el('div','grade');gr.append(el('span',null,ph&&ph.exam?'Geschätzte Note für den Test':'Geschätzte Note'),el('b',null,String(grade(gp))),
     el('span',null,Math.round(gp*100)+' % beim 1. Versuch'+(ph&&ph.exam?' in der Prüfungsrunde':'')+' – nur ein grober Anhaltspunkt'));B.append(gr);
   const st=el('div','stats');
-  [[Math.round(pct*100)+' %','beim 1. Versuch richtig'],[g.score.toLocaleString('de-DE'),'Punkte'],[mins+':'+String(secs).padStart(2,'0'),'Spielzeit'],['🔥 '+g.best,'beste Serie']].forEach(([a,b])=>{const d=el('div','stat');d.append(el('b',null,a),el('span',null,b));st.append(d)});
+  [[Math.round(pct*100)+' %','beim 1. Versuch richtig'],[g.score.toLocaleString('de-DE'),'Punkte'],[mins+':'+String(secs).padStart(2,'0'),'Spielzeit'],['🔥 '+g.best,'beste Serie'],['🪙 +'+earned,g.coinN+' gesammelt + 20 Bonus'],['🪙 '+P.coins,'Coins gesamt']].forEach(([a,b])=>{const d=el('div','stat');d.append(el('b',null,a),el('span',null,b));st.append(d)});
   B.append(st);
   const missed=all.filter(q=>q.missed);
   const c=el('div','card');
@@ -1063,12 +1010,14 @@ function finish(){
   }else c.append(el('h2',null,'🌟 Fehlerfrei! Keine einzige Frage falsch.'));
   B.append(c);
   const row=el('div','row');
-  const b1=el('button','btn','↻ Nochmal spielen');b1.onclick=()=>{ac();startGame()};
-  const b2=el('button','btn ghost','📷 Neue Blätter');b2.onclick=()=>{G=null;show('menu')};
-  row.append(b1,b2);B.append(row);
+  const b1=el('button','btn','↻ Nochmal spielen');b1.onclick=()=>{ac();gate(SET.key||'gespeichert',startGame)};
+  const b2=el('button','btn ghost','📷 Neue Blätter');b2.onclick=()=>{G=null;show('menu');refreshTop()};
+  const b3=el('button','btn blue','🛍️ Shop');b3.onclick=()=>{G=null;openShop()};
+  row.append(b1,b3,b2);B.append(row);
   G=null;show('end');$('#end').scrollTop=0;
   try{sfx.win()}catch(e){}
 }
 </script>
+<script src="shop.js"></script>
 </body>
 </html>

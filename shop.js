@@ -1,0 +1,164 @@
+/* =========================================================
+   Profil, Pro-Abo, Werbung, Shop (wird nach dem Hauptskript geladen)
+========================================================= */
+const CONFIG={
+  // Hier einen Stripe-Payment-Link (oder anderen Checkout-Link) eintragen, z. B. 'https://buy.stripe.com/…'.
+  // Solange das leer ist, läuft Pro nur als Testmodus (30 Tage, keine echte Zahlung).
+  checkoutUrl:'',
+  priceText:'1,50 € / Monat'
+};
+const FREE_RUNS=3,FREE_TOPICS=3,MAXQ_FREE=30,MAXQ_PRO=45;
+const LEVELS=['Kindergarten','1. Klasse','2. Klasse','3. Klasse','4. Klasse','5. Klasse','6. Klasse','7. Klasse','8. Klasse','9. Klasse','10. Klasse','11. Klasse','12. Klasse','13. Klasse','Berufsschule / Ausbildung','Uni / Hochschule'];
+
+function loadProfile(){
+  const d={coins:0,skins:['classic'],skin:'classic',maps:['city'],map:'city',level:'5. Klasse',diff:'normal',pro:0,usage:{day:'',runs:0,topics:[]}};
+  try{const j=JSON.parse(localStorage.getItem('lernlauf.profile.v1')||'null');if(j&&typeof j==='object')Object.assign(d,j)}catch(e){}
+  if(!d.skins.includes('classic'))d.skins.push('classic');if(!d.maps.includes('city'))d.maps.push('city');
+  return d;
+}
+let P=loadProfile();
+function saveProfile(){try{localStorage.setItem('lernlauf.profile.v1',JSON.stringify(P))}catch(e){}}
+const isPro=()=>P.pro>Date.now();
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function usage(){if(P.usage.day!==today())P.usage={day:today(),runs:0,topics:[]};return P.usage}
+const maxQ=()=>isPro()?MAXQ_PRO:MAXQ_FREE;
+
+/* ---------- Modal ---------- */
+function closeModal(){$('#modal').classList.add('hidden')}
+function modal(o){
+  const m=$('#modal');m.replaceChildren();
+  const c=el('div','ocard');c.append(el('div','e',o.e||''),el('h2',null,o.t));
+  if(o.p)c.append(el('p',null,o.p));
+  if(o.node)c.append(o.node);
+  const row=el('div','row');
+  (o.btns||[{b:'OK'}]).forEach(x=>{
+    let b;
+    if(x.href){b=el('a','btn'+(x.ghost?' ghost':''),x.b);b.href=x.href;b.target='_blank';b.rel='noopener'}
+    else{b=el('button','btn'+(x.ghost?' ghost':''),x.b);b.onclick=()=>{closeModal();x.on&&x.on()}}
+    row.append(b);
+  });
+  c.append(row);m.append(c);m.classList.remove('hidden');
+}
+
+/* ---------- Pro ---------- */
+function openPro(reason){
+  const tbl=el('div','cmp');
+  [['','Gratis','Pro ⭐'],['Läufe pro Tag',String(FREE_RUNS),'unbegrenzt'],['Themen','max. '+FREE_TOPICS+' pro Tag','beliebig viele'],['Fragen pro Lauf','bis '+MAXQ_FREE,'bis '+MAXQ_PRO],['Werbung','vor jedem Lauf','keine']].forEach((r,i)=>{
+    r.forEach((t,j)=>tbl.append(el('div','c'+(i===0?' h':'')+(j===2?' pro':''),t)));
+  });
+  const wrap=el('div');wrap.append(tbl);
+  let btns,note='';
+  if(isPro()){
+    note='Pro ist aktiv bis '+new Date(P.pro).toLocaleDateString('de-DE')+'.';
+    btns=[{b:'Schließen'},{b:'Pro beenden (Demo)',ghost:true,on:()=>{P.pro=0;saveProfile();refreshTop();applyCaps()}}];
+  }else if(CONFIG.checkoutUrl){
+    btns=[{b:'⭐ Abonnieren – '+CONFIG.priceText,href:CONFIG.checkoutUrl},{b:'Später',ghost:true}];
+  }else{
+    note='Testmodus: Es wird nichts abgebucht. Für echte Zahlungen muss ein Checkout-Link in shop.js eingetragen werden.';
+    btns=[{b:'⭐ Pro 30 Tage testen',on:()=>{P.pro=Date.now()+30*864e5;saveProfile();refreshTop();applyCaps();modal({e:'🎉',t:'Pro ist aktiv!',p:'Keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.',btns:[{b:'Los!'}]})}},{b:'Später',ghost:true}];
+  }
+  if(note)wrap.append(el('p','fine',note));
+  modal({e:'⭐',t:'Lernläufer Pro – '+CONFIG.priceText,p:reason||'Lerne ohne Limits und ohne Werbung.',node:wrap,btns});
+}
+
+/* ---------- Werbung (Platzhalter) ---------- */
+function showAd(cb){
+  const a=$('#ad');a.replaceChildren();a.classList.remove('hidden');
+  const c=el('div','ocard');
+  c.append(el('div','adtag','Anzeige'),el('div','e','📣'),el('h2',null,'Lernen ohne Werbung?'),
+    el('p',null,'Mit Lernläufer Pro: keine Werbung, 45 Fragen pro Lauf und unbegrenzt viele Themen – '+CONFIG.priceText+'.'),
+    el('p','fine','Platzhalter-Anzeige. Hier kann später ein Werbenetzwerk eingebunden werden.'));
+  const row=el('div','row');
+  const more=el('button','btn blue','⭐ Pro ansehen');more.onclick=()=>openPro();
+  const skip=el('button','btn ghost','Überspringen in 5');skip.disabled=true;
+  row.append(more,skip);c.append(row);a.append(c);
+  let n=5;const t=setInterval(()=>{n--;if(n>0)skip.textContent='Überspringen in '+n;else{clearInterval(t);skip.disabled=false;skip.textContent='▶ Weiter zum Lauf'}},1000);
+  skip.onclick=()=>{clearInterval(t);a.classList.add('hidden');cb()};
+}
+
+/* ---------- Zugang zum Lauf prüfen ---------- */
+function gate(key,cb){
+  if(P.map==='moon'&&P.skin!=='astro'){
+    modal({e:'🌙',t:'Mond-Map',p:'Die Mond-Map ist nur mit dem Astronauten-Skin spielbar. Rüste ihn im Shop aus oder wähle eine andere Map.',btns:[{b:'Zum Shop',on:()=>openShop('skins')},{b:'Abbrechen',ghost:true}]});
+    return;
+  }
+  if(!isPro()&&key!=='demo'){
+    const u=usage();
+    if(u.runs>=FREE_RUNS){openPro('Du hast heute schon '+FREE_RUNS+' Läufe gespielt. Mit Pro rennst du unbegrenzt.');return}
+    if(!u.topics.includes(key)&&u.topics.length>=FREE_TOPICS){openPro('Gratis kannst du pro Tag höchstens '+FREE_TOPICS+' verschiedene Themen lernen.');return}
+    u.runs++;if(!u.topics.includes(key))u.topics.push(key);saveProfile();refreshTop();
+  }
+  if(isPro())cb();else showAd(cb);
+}
+
+/* ---------- Menü-Kopf, Limits ---------- */
+function refreshTop(){
+  $('#coinPill').textContent='🪙 '+P.coins;
+  const sk=skinById(P.skin),mp=MAPS[P.map]||MAPS.city;
+  if(isPro()){$('#planLine').textContent='⭐ Pro aktiv · '+sk.name+' · '+mp.name;$('#btnPro').textContent='⭐ Pro'}
+  else{const u=usage();$('#planLine').textContent='Gratis · heute '+u.runs+'/'+FREE_RUNS+' Läufe · '+u.topics.length+'/'+FREE_TOPICS+' Themen · '+sk.name+' · '+mp.name;$('#btnPro').textContent='⭐ Pro holen'}
+  const sc=$('#shopCoins');if(sc)sc.textContent='🪙 '+P.coins;
+}
+function applyCaps(){
+  const A=$('#nA'),B=$('#nB'),cap=maxQ();
+  A.max=isPro()?35:30;B.max=15;
+  if(+A.value+ +B.value>cap){B.value=Math.max(0,cap-A.value);if(+A.value>cap)A.value=cap}
+  $('#nAv').textContent=A.value;$('#nBv').textContent=B.value;
+  $('#capNote').textContent=isPro()?'Pro: bis zu '+MAXQ_PRO+' Fragen pro Lauf.':'Gratis: bis zu '+MAXQ_FREE+' Fragen pro Lauf (Pro: '+MAXQ_PRO+').';
+}
+$('#nA').oninput=e=>{const cap=maxQ();if(+e.target.value+ +$('#nB').value>cap)$('#nB').value=Math.max(0,cap-e.target.value);applyCaps()};
+$('#nB').oninput=e=>{const cap=maxQ();if(+e.target.value+ +$('#nA').value>cap)$('#nA').value=Math.max(0,cap-e.target.value);applyCaps()};
+
+/* ---------- Shop ---------- */
+let shopTab='skins';
+function openShop(tab){if(tab)shopTab=tab;show('shop');renderShop();$('#shop').scrollTop=0}
+function needCoins(price){modal({e:'🪙',t:'Zu wenig Coins',p:'Dir fehlen '+(price-P.coins)+' Coins. Sammle sie beim Rennen: Wechsle die Spur mit ← → (Wischen oder Tippen links/rechts).',btns:[{b:'OK'}]})}
+function renderShop(){
+  $('#tabSkins').classList.toggle('on',shopTab==='skins');$('#tabMaps').classList.toggle('on',shopTab==='maps');
+  const B=$('#shopBody');B.replaceChildren();refreshTop();
+  if(shopTab==='skins'){
+    SKINS.forEach(sk=>{
+      const card=el('div','scard'+(P.skin===sk.id?' on':''));
+      const cv=document.createElement('canvas');cv.width=160;cv.height=200;cv.className='prev';
+      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,90);paintRunner(c,66,sk,{ph:.9});
+      const owned=P.skins.includes(sk.id);
+      card.append(cv,el('div','nm',sk.name));
+      const b=el('button','btn'+(owned?' ghost':''),P.skin===sk.id?'✓ Ausgerüstet':owned?'Ausrüsten':'🪙 '+sk.price);
+      b.onclick=()=>{
+        if(owned){P.skin=sk.id;saveProfile();renderShop()}
+        else if(P.coins>=sk.price){P.coins-=sk.price;P.skins.push(sk.id);P.skin=sk.id;saveProfile();renderShop()}
+        else needCoins(sk.price);
+      };
+      card.append(b);B.append(card);
+    });
+  }else{
+    MAP_ORDER.forEach(id=>{
+      const m=MAPS[id],owned=P.maps.includes(id);
+      const card=el('div','scard'+(P.map===id?' on':''));
+      const sw=el('div','swatch');sw.style.background='linear-gradient(180deg,'+m.sky[0]+','+m.sky[1]+' 55%,'+m.sky[2]+' 56%,'+m.g[1]+')';
+      sw.append(el('span',null,m.emoji));card.append(sw,el('div','nm',m.name),el('div','sub',m.sub));
+      const b=el('button','btn'+(owned?' ghost':''),P.map===id?'✓ Aktiv':owned?'Auswählen':'🪙 '+m.price);
+      b.onclick=()=>{
+        if(owned){P.map=id;saveProfile();renderShop();
+          if(id==='moon'&&P.skin!=='astro')modal({e:'🌙',t:'Hinweis',p:P.skins.includes('astro')?'Rüste den Astronauten-Skin aus, um auf dem Mond zu rennen.':'Für den Mond brauchst du den Astronauten-Skin (🪙 '+skinById('astro').price+').',btns:[{b:'OK'}]})}
+        else if(P.coins>=m.price){P.coins-=m.price;P.maps.push(id);P.map=id;saveProfile();renderShop()}
+        else needCoins(m.price);
+      };
+      card.append(b);B.append(card);
+    });
+  }
+}
+$('#btnShop').onclick=()=>openShop();
+$('#btnPro').onclick=()=>openPro();
+$('#shopBack').onclick=()=>{show('menu');refreshTop()};
+$('#tabSkins').onclick=()=>{shopTab='skins';renderShop()};
+$('#tabMaps').onclick=()=>{shopTab='maps';renderShop()};
+
+/* ---------- Niveau / Schwierigkeit / Chips ---------- */
+const lv=$('#level');LEVELS.forEach(l=>{const o=document.createElement('option');o.value=o.textContent=l;lv.append(o)});
+lv.value=LEVELS.includes(P.level)?P.level:'5. Klasse';$('#diff').value=P.diff||'normal';
+lv.onchange=()=>{P.level=lv.value;saveProfile()};
+$('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
+
+refreshTop();applyCaps();
