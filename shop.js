@@ -5,7 +5,8 @@ const CONFIG={
   // Hier einen Stripe-Payment-Link (oder anderen Checkout-Link) eintragen, z. B. 'https://buy.stripe.com/…'.
   // Solange das leer ist, läuft Pro nur als Testmodus (30 Tage, keine echte Zahlung).
   checkoutUrl:'',
-  priceText:'1,50 € / Monat'
+  priceText:'1,50 € / Monat',
+  dev:true // Entwicklungsphase: zeigt den „+500 Coins“-Button im Menü. Vor dem Livegang auf false setzen!
 };
 const FREE_RUNS=3,FREE_TOPICS=3,MAXQ_FREE=30,MAXQ_PRO=45;
 const LEVELS=['Kindergarten','1. Klasse','2. Klasse','3. Klasse','4. Klasse','5. Klasse','6. Klasse','7. Klasse','8. Klasse','9. Klasse','10. Klasse','11. Klasse','12. Klasse','13. Klasse','Berufsschule / Ausbildung','Uni / Hochschule'];
@@ -161,4 +162,6 @@ lv.onchange=()=>{P.level=lv.value;saveProfile()};
 $('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
 
+const devBtn=$('#btnDev');
+if(CONFIG.dev){devBtn.classList.remove('hidden');devBtn.onclick=()=>{P.coins+=500;saveProfile();refreshTop()}}
 refreshTop();applyCaps();
