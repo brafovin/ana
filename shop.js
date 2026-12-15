@@ -169,7 +169,9 @@ function devSync(){
   const on=devOn();$('#devBar').classList.toggle('hidden',!on);
   $('#btnDevPro').textContent=isPro()?'🛠️ Pro: AN':'🛠️ Pro: aus';
 }
-$('#btnDev').onclick=()=>{P.coins+=500;saveProfile();refreshTop()};
+/* DAUERHAFT: Der +500-Coins-Button ist immer sichtbar (Menü und Shop) und wird nicht entfernt. */
+const addCoins=()=>{P.coins+=500;saveProfile();refreshTop()};
+$('#btnDev').onclick=addCoins;$('#btnDev2').onclick=()=>{addCoins();renderShop()};
 $('#btnDevPro').onclick=()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.now()+365*864e5;P.proDev=true}saveProfile();refreshTop();applyCaps();devSync()};
 $('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;saveProfile()}refreshTop();applyCaps();devSync()};
 let logoTaps=0,logoT=0;
