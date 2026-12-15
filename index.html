@@ -347,7 +347,7 @@ async function getSample(){
 getSample().then(s=>{
   const n=$('#aiNote');
   if(s){n.textContent=LIMITS.images===false?'✨ Claude verbunden – Bild-Upload ist hier nicht verfügbar, nutze das Textfeld.':'✨ Claude ist bereit, deine Fotos zu lesen.'}
-  else n.textContent='Die Fragen werden über den Server erzeugt (dauert ca. 30–90 s).';
+  else n.textContent='Fragen werden per KI-Server erzeugt. Falls der nicht läuft, nutze ich den eingebauten Pool (Deutsch, Mathe, Englisch, Bio, Erdkunde).';
 });
 
 function buildPrompt(nA,nB,notes,hasImgs,topic){
@@ -377,6 +377,177 @@ function parseJSON(t){
     for(const tail of [']}','}]}']){try{return JSON.parse(body.slice(0,idx+1)+tail)}catch(_){}}}
   throw new Error('Die Antwort war nicht lesbar. Bitte nochmal versuchen (eventuell weniger Fragen wählen).');
 }
+/* =========================================================
+   Eingebauter Fragenpool (5. Klasse) – Fallback ohne KI-Server
+========================================================= */
+const R=(q,c,a,b,d,df,e)=>[q,c,a,b,d,df,e];
+const BANK=[
+{re:/deutsch|grammatik|rechtschreib|wortart|aufsatz|lesen/i,topic:'Deutsch · 5. Klasse',
+S:[
+R("Welche Wortart ist „laufen“?","Verb","Nomen","Adjektiv","Artikel","easy","Verben nennen Tätigkeiten."),
+R("Wie nennt man Wörter wie „schnell“, „blau“ und „freundlich“?","Adjektive","Verben","Nomen","Pronomen","easy","Adjektive beschreiben Eigenschaften."),
+R("Welcher Satz ist richtig geschrieben?","Der Hund bellt laut.","der Hund bellt laut.","Der hund bellt laut.","Der Hund Bellt laut.","easy","Satzanfang und Nomen schreibt man groß."),
+R("Wie viele Fälle (Kasus) gibt es im Deutschen?","4","3","5","2","easy","Nominativ, Genitiv, Dativ, Akkusativ."),
+R("Mit welcher Frage erfragt man den Dativ?","Wem?","Wen?","Wessen?","Wer?","easy","Dativ = Wem?"),
+R("Wie lautet der Plural von „das Kind“?","die Kinder","die Kinds","die Kinden","die Kindere","easy","Kind → Kinder."),
+R("Was ist das Subjekt im Satz „Die Katze fängt eine Maus.“?","Die Katze","eine Maus","fängt","Die Maus","easy","Wer fängt eine Maus? Die Katze."),
+R("Was ist das Prädikat im Satz „Lena liest ein Buch.“?","liest","Lena","ein Buch","Buch","easy","Das Prädikat ist das Verb des Satzes."),
+R("In welcher Zeitform steht „Er ging nach Hause.“?","Präteritum","Perfekt","Präsens","Futur I","easy","ging = einfache Vergangenheit (Präteritum)."),
+R("Wie lautet das Perfekt von „ich laufe“?","ich bin gelaufen","ich habe gelaufen","ich lief","ich werde laufen","hard","Bewegungsverben bilden das Perfekt mit „sein“."),
+R("Welche Wörter schreibt man groß?","Nomen und Satzanfänge","Verben und Adjektive","Nur Satzanfänge","Alle Wörter mit mehr als 4 Buchstaben","easy","Nomen und das erste Wort im Satz werden großgeschrieben."),
+R("Setze ein: „Ich weiß, ___ du recht hast.“","dass","das","daß","dasß","hard","„dass“ ist eine Konjunktion; man kann es nicht durch „dieses“ ersetzen."),
+R("Setze ein: „Das Auto, ___ dort steht, ist rot.“","das","dass","des","dasss","hard","Hier lässt sich „welches“ einsetzen: Relativpronomen „das“."),
+R("Was ist ein Synonym für „schnell“?","rasch","langsam","laut","groß","easy","Synonyme haben eine ähnliche Bedeutung."),
+R("Was ist das Gegenteil (Antonym) von „hell“?","dunkel","leuchtend","klar","grell","easy","hell ↔ dunkel."),
+R("Welches Satzzeichen steht am Ende einer Frage?","Fragezeichen","Punkt","Ausrufezeichen","Komma","easy","Fragesätze enden mit „?“."),
+R("Was versteht man unter einer Alliteration?","Gleicher Anfangslaut mehrerer Wörter","Reim am Zeilenende","Ein Vergleich mit „wie“","Eine Übertreibung","hard","Z. B. „Milch macht müde Männer munter“."),
+R("Welcher Satz mit wörtlicher Rede ist richtig?","Anna sagte: „Ich komme gleich.“","Anna sagte: Ich komme gleich.","Anna sagte „Ich komme gleich“.","Anna sagte, „Ich komme gleich.“","hard","Nach dem Begleitsatz steht ein Doppelpunkt, die Rede in Anführungszeichen.")
+],
+X:[
+R("Was steht im Satz „Ich gebe dem Hund einen Knochen.“ im Dativ?","dem Hund","einen Knochen","Ich","gebe","hard","Wem gebe ich etwas? Dem Hund."),
+R("Wie lautet die Steigerung von „gut“?","gut – besser – am besten","gut – guter – am gutesten","gut – besser – am bessersten","gut – mehr – am meisten","hard","„gut“ hat unregelmäßige Steigerungsformen."),
+R("Wie nennt man die Zeitform in „Ich werde morgen kommen.“?","Futur I","Präsens","Perfekt","Plusquamperfekt","easy","werden + Infinitiv = Futur I."),
+R("Welcher Satz enthält ein Akkusativobjekt?","Tom isst einen Apfel.","Tom schläft tief.","Tom hilft seiner Mutter.","Tom ist müde.","hard","Wen oder was isst Tom? Einen Apfel."),
+R("Wie viele Silben hat „Schokolade“?","4","3","5","2","easy","Scho-ko-la-de."),
+R("Was kennzeichnet einen Nebensatz?","Das Verb steht am Ende; er kann nicht allein stehen","Das Verb steht an erster Stelle","Er enthält kein Verb","Er endet immer mit Fragezeichen","hard","Nebensätze werden mit einer Konjunktion eingeleitet."),
+R("Welches Wort ist richtig geschrieben?","Rhythmus","Rhytmus","Rythmus","Rytmus","hard","Merkwort: Rhythmus."),
+R("Welches dieser Wörter ist ein Nomen?","Freiheit","freundlich","laufen","schnell","easy","Die Endung „-heit“ zeigt ein Nomen an.")
+]},
+{re:/mathe|rechnen|bruch|brüche|geometrie|algebra|zahlen/i,topic:'Mathe · 5. Klasse',
+S:[
+R("345 + 278 = ?","623","613","633","523","easy","345 + 278 = 623."),
+R("1000 − 487 = ?","513","523","413","517","easy","1000 − 487 = 513."),
+R("12 · 15 = ?","180","170","160","190","easy","12 · 15 = 10 · 15 + 2 · 15 = 150 + 30."),
+R("144 : 12 = ?","12","14","11","10","easy","12 · 12 = 144."),
+R("Welche Zahl ist eine Primzahl?","17","15","21","27","easy","17 ist nur durch 1 und 17 teilbar."),
+R("Was ist 3/4 als Dezimalzahl?","0,75","0,34","0,25","3,4","easy","3 : 4 = 0,75."),
+R("Kürze den Bruch 6/8 vollständig.","3/4","2/3","1/2","6/4","easy","Durch 2 teilen: 3/4."),
+R("1/2 + 1/4 = ?","3/4","2/6","1/6","2/4","easy","1/2 = 2/4, also 2/4 + 1/4 = 3/4."),
+R("Wie groß ist der Umfang eines Rechtecks mit 8 cm × 5 cm?","26 cm","40 cm","13 cm","18 cm","easy","U = 2 · (8 + 5) = 26 cm."),
+R("Wie groß ist der Flächeninhalt eines Quadrats mit der Seitenlänge 6 cm?","36 cm²","24 cm²","12 cm²","36 cm","easy","A = a · a = 36 cm²."),
+R("Wie viel Grad hat ein rechter Winkel?","90°","45°","180°","100°","easy","Ein rechter Winkel misst 90°."),
+R("2,5 + 3,75 = ?","6,25","5,25","6,125","5,75","hard","Stellenweise addieren: 2,50 + 3,75 = 6,25."),
+R("Berechne: 3 + 4 · 5","23","35","27","60","hard","Punkt vor Strich: 4 · 5 = 20, dann + 3."),
+R("Wie viele Meter sind 1 km?","1000 m","100 m","10 000 m","10 m","easy","1 km = 1000 m."),
+R("Ein Buch kostet 12 €. Was kosten 7 Bücher?","84 €","74 €","94 €","19 €","easy","7 · 12 = 84."),
+R("0,5 · 8 = ?","4","40","0,4","13","hard","Die Hälfte von 8 ist 4."),
+R("Wie viele Kanten hat ein Würfel?","12","8","6","10","easy","Würfel: 6 Flächen, 12 Kanten, 8 Ecken."),
+R("Welche Zahl ist durch 3 teilbar?","123","124","125","128","hard","Quersumme 1 + 2 + 3 = 6 ist durch 3 teilbar.")
+],
+X:[
+R("Ein Rechteck hat den Flächeninhalt 48 cm² und eine Seite von 6 cm. Wie lang ist die andere Seite?","8 cm","7 cm","9 cm","42 cm","hard","48 : 6 = 8."),
+R("Wie viel sind 3/5 von 40?","24","8","12","20","hard","40 : 5 = 8, mal 3 = 24."),
+R("Welche Zahl ist die größte?","0,6","0,45","0,059","0,5","easy","Vergleiche die Zehntel: 0,6 ist am größten."),
+R("Runde 3 476 auf Hunderter.","3 500","3 400","3 480","3 000","easy","Die Zehnerstelle 7 ≥ 5 → aufrunden."),
+R("7 · 9 − 3 · 4 = ?","51","75","24","63","hard","63 − 12 = 51 (Punkt vor Strich)."),
+R("Wie viele Minuten sind 2 ¼ Stunden?","135","125","145","225","hard","2 · 60 + 15 = 135."),
+R("Welche Zahl ist ein Vielfaches von 6 und liegt zwischen 50 und 55?","54","52","55","51","easy","6 · 9 = 54."),
+R("Welcher Bruch hat den Wert 0,5?","1/2","1/5","2/5","1/4","easy","0,5 = 5/10 = 1/2.")
+]},
+{re:/englisch|english|vokabel|vocab/i,topic:'Englisch · 5. Klasse',
+S:[
+R("Wie heißt „Hund“ auf Englisch?","dog","cat","horse","bird","easy","dog = Hund."),
+R("She ___ a student.","is","are","am","be","easy","he/she/it → is."),
+R("Wie lautet der Plural von „child“?","children","childs","childrens","childes","easy","Unregelmäßiger Plural: children."),
+R("He ___ football every day.","plays","play","playing","is play","easy","3. Person Singular bekommt im Simple Present ein -s."),
+R("Was bedeutet „Thursday“?","Donnerstag","Dienstag","Freitag","Mittwoch","easy","Thursday = Donnerstag."),
+R("Was antwortest du auf „What’s your name?“","My name is Tom.","I am fine.","I am eleven.","It is red.","easy","Nach dem Namen gefragt, nennt man seinen Namen."),
+R("Was ist die Past-Simple-Form von „go“?","went","goed","gone","going","easy","go – went – gone."),
+R("There ___ two books on the table.","are","is","am","be","easy","Plural → there are."),
+R("Was ist das Gegenteil von „big“?","small","tall","long","old","easy","big ↔ small."),
+R("Wie fragt man nach der Uhrzeit?","What time is it?","How old are you?","Where are you?","What is it?","easy","What time is it? = Wie spät ist es?"),
+R("Wie sagt man „Ich habe einen Bruder“?","I have a brother.","I am a brother.","I has a brother.","I have brother a.","easy","I have + Objekt."),
+R("He ___ like fish.","doesn’t","don’t","isn’t","not","hard","Verneinung der 3. Person: doesn’t + Grundform."),
+R("___ you speak English?","Do","Does","Are","Is","easy","Fragen im Simple Present mit do/does."),
+R("I ___ to school yesterday. (walk)","walked","walk","walking","walkt","easy","Regelmäßige Verben: Past Simple mit -ed."),
+R("How ___ apples do you have?","many","much","any","lot","hard","Zählbare Dinge → many."),
+R("I have ___ orange.","an","a","some","any","easy","Vor Vokalen: an."),
+R("Was bedeutet „He is taller than me“?","Er ist größer als ich.","Er ist kleiner als ich.","Er ist so groß wie ich.","Er ist der Größte.","easy","taller than = größer als.")
+],
+X:[
+R("Yesterday I ___ a film. (see)","saw","seen","see","sawed","hard","see – saw – seen."),
+R("She ___ TV right now.","is watching","watches","watch","watched","hard","Handlung in diesem Moment: Present Progressive."),
+R("Wie übersetzt man „Ich mag keine Spinnen“?","I don’t like spiders.","I not like spiders.","I doesn’t like spiders.","I no like spiders.","easy","Verneinung mit don’t."),
+R("Wie lautet der Plural von „box“?","boxes","boxs","boxies","boxen","easy","Nach -x kommt -es."),
+R("Where ___ you yesterday?","were","was","are","did","easy","you → were (Past von „be“)."),
+R("Wie sagt man „Ich habe Hunger“?","I am hungry.","I have hungry.","I am hunger.","I have a hunger.","easy","Mit „be“ + hungry."),
+R("Welcher Satz ist richtig?","He has got two sisters.","He have got two sisters.","He has get two sisters.","He haves two sisters.","easy","he/she/it → has got."),
+R("Wie lautet der Komparativ von „good“?","better","gooder","more good","best","hard","good – better – best.")
+]},
+{re:/bio|tier|pflanze|natur|wirbel|ökosystem|oekosystem/i,topic:'Biologie · 5. Klasse',
+S:[
+R("Welche Tiergruppe gehört NICHT zu den Wirbeltieren?","Insekten","Fische","Vögel","Reptilien","easy","Insekten haben kein Innenskelett mit Wirbelsäule."),
+R("Womit atmen Fische?","Kiemen","Lungen","Tracheen","Luftsäcken","easy","Fische nehmen Sauerstoff mit den Kiemen aus dem Wasser."),
+R("Welche Tiergruppe ist wechselwarm?","Reptilien","Vögel","Säugetiere","Eisbären","easy","Reptilien passen ihre Körpertemperatur der Umgebung an."),
+R("Was haben alle Säugetiere gemeinsam?","Sie säugen ihre Jungen mit Milch.","Sie legen Eier.","Sie haben Federn.","Sie leben im Wasser.","easy","Säugetiere ernähren ihre Jungen mit Muttermilch."),
+R("Wie nennt man Tiere, die nur Pflanzen fressen?","Pflanzenfresser","Fleischfresser","Allesfresser","Aasfresser","easy","Pflanzenfresser = Herbivoren."),
+R("Welcher Pflanzenteil nimmt Wasser aus dem Boden auf?","Wurzel","Blatt","Blüte","Stängel","easy","Wurzeln nehmen Wasser und Mineralstoffe auf."),
+R("Was findet vor allem in den Blättern statt?","Fotosynthese","Befruchtung","Keimung","Verdauung","easy","In den Blättern wird Zucker hergestellt."),
+R("Welches Gas geben Pflanzen bei der Fotosynthese ab?","Sauerstoff","Kohlenstoffdioxid","Stickstoff","Wasserstoff","easy","Fotosynthese setzt Sauerstoff frei."),
+R("Wer bestäubt viele Blüten?","Bienen","Regenwürmer","Schnecken","Forellen","easy","Insekten übertragen Pollen von Blüte zu Blüte."),
+R("Was entwickelt sich aus einer befruchteten Blüte?","Frucht mit Samen","Wurzel","Blatt","Knospe","easy","Aus dem Fruchtknoten wird die Frucht."),
+R("Welcher Knochen schützt das Gehirn?","Schädel","Brustkorb","Wirbelsäule","Becken","easy","Der Schädel umschließt das Gehirn."),
+R("Welche Aufgabe hat das Herz?","Blut durch den Körper pumpen","Nahrung verdauen","Luft aufnehmen","Gifte filtern","easy","Das Herz ist die Pumpe des Blutkreislaufs."),
+R("Welche Anpassung hilft Vögeln beim Fliegen?","Hohle Knochen und Federn","Schwere Knochen","Flossen","Schuppen","easy","Leichter Körperbau und Federn ermöglichen den Flug."),
+R("Was ist typisch für Amphibien?","Entwicklung vom Ei über die Larve zum Landtier","Eier mit harter Kalkschale","Lebendgeburt","Federn","hard","Z. B. Frosch: Laich → Kaulquappe → Frosch."),
+R("Gras → Hase → ?","Fuchs","Kuh","Maus","Raupe","easy","Der Fuchs frisst den Hasen."),
+R("Wer ist in einer Nahrungskette der Produzent?","Die Pflanze","Der Hase","Der Fuchs","Der Adler","hard","Pflanzen stellen mit Fotosynthese selbst Nährstoffe her."),
+R("Vögel und Säugetiere sind …","gleichwarm","wechselwarm","zweiwarm","kaltwarm","easy","Sie halten ihre Körpertemperatur konstant."),
+R("Womit schwimmen Fische vor allem?","Flossen","Beinen","Flügeln","Federn","easy","Flossen steuern und treiben an.")
+],
+X:[
+R("Warum hält der Igel im Winter Winterschlaf?","Es gibt kaum Nahrung; er spart Energie.","Er ist vom Sommer müde.","Er hat zu viel gefressen.","Er braucht den Schnee.","hard","Im Winterschlaf sinkt der Energieverbrauch stark."),
+R("Welche Öffnungen sorgen im Blatt für den Gasaustausch?","Spaltöffnungen","Wurzelhaare","Staubblätter","Fruchtknoten","hard","Über Spaltöffnungen nimmt das Blatt CO₂ auf und gibt O₂ ab."),
+R("Welche Gleichung beschreibt die Fotosynthese in Worten?","Kohlenstoffdioxid + Wasser + Licht → Traubenzucker + Sauerstoff","Sauerstoff + Zucker → Kohlenstoffdioxid + Wasser","Wasser + Erde → Zucker","Kohlenstoffdioxid + Zucker → Wasser","hard","Mit Lichtenergie entsteht aus CO₂ und Wasser Zucker."),
+R("Wie nennt man Tiere mit Wirbelsäule?","Wirbeltiere","Wirbellose","Gliederfüßer","Weichtiere","easy","Wirbeltiere besitzen eine Wirbelsäule."),
+R("Zu welcher Gruppe gehört der Delfin?","Säugetiere","Fische","Amphibien","Reptilien","easy","Delfine atmen Luft und säugen ihre Jungen."),
+R("Welcher Teil der Blüte entwickelt sich zur Frucht?","Fruchtknoten","Staubbeutel","Pollen","Blütenblatt","hard","Im Fruchtknoten liegen die Samenanlagen."),
+R("Wie vermehren sich Reptilien meistens?","Durch Eier mit pergamentartiger Schale an Land","Durch Laich im Wasser","Durch Lebendgeburt","Durch Sporen","easy","Die meisten Reptilien legen Eier an Land."),
+R("Welches Beispiel zeigt eine Räuber-Beute-Beziehung?","Fuchs frisst Hase","Hase frisst Gras","Biene sammelt Pollen","Baum wirft Blätter ab","easy","Ein Räuber fängt und frisst ein Beutetier.")
+]},
+{re:/erdkunde|geo|geograf|länder|laender|karte|europa|atlas/i,topic:'Erdkunde · 5. Klasse',
+S:[
+R("Wie heißt der größte Ozean der Erde?","Pazifik","Atlantik","Indischer Ozean","Arktischer Ozean","easy","Der Pazifische Ozean ist der größte."),
+R("Auf welchem Kontinent leben die meisten Menschen?","Asien","Afrika","Europa","Südamerika","easy","Mehr als die Hälfte der Weltbevölkerung lebt in Asien."),
+R("Wie heißt die Hauptstadt von Deutschland?","Berlin","München","Hamburg","Bonn","easy","Berlin ist die Hauptstadt."),
+R("Durch welche Stadt fließt der Rhein?","Köln","München","Dresden","Hamburg","easy","Köln liegt am Rhein."),
+R("Wie heißt der höchste Berg Deutschlands?","Zugspitze","Brocken","Feldberg","Watzmann","easy","Die Zugspitze ist 2962 m hoch."),
+R("Welche Himmelsrichtung liegt gegenüber von Norden?","Süden","Osten","Westen","Nordosten","easy","Norden ↔ Süden."),
+R("Wie heißt der Breitenkreis mit 0°?","Äquator","Nullmeridian","Wendekreis","Polarkreis","easy","Der Äquator teilt die Erde in Nord- und Südhalbkugel."),
+R("Wie viele Bundesländer hat Deutschland?","16","14","12","18","easy","Deutschland hat 16 Bundesländer."),
+R("Welcher Kontinent ist der kälteste?","Antarktis","Asien","Europa","Afrika","easy","Die Antarktis ist von Eis bedeckt."),
+R("Welches Meer liegt im Norden Deutschlands?","Nordsee","Mittelmeer","Schwarzes Meer","Adria","easy","Nord- und Ostsee grenzen an Deutschland."),
+R("Maßstab 1 : 100 000 – wie viel sind 1 cm auf der Karte in der Wirklichkeit?","1 km","100 m","10 km","100 km","hard","100 000 cm = 1000 m = 1 km."),
+R("Wofür ist die Legende einer Karte da?","Sie erklärt die Kartenzeichen.","Sie zeigt den Maßstab.","Sie zeigt Norden.","Sie nennt den Zeichner.","easy","Die Legende erklärt Farben und Symbole."),
+R("Wie heißt die Hauptstadt von Frankreich?","Paris","Lyon","Madrid","Rom","easy","Paris liegt an der Seine."),
+R("Welcher Berg ist der höchste der Erde?","Mount Everest","K2","Mont Blanc","Kilimandscharo","easy","Der Mount Everest ist 8849 m hoch."),
+R("Welche Wüste ist die größte Wüste Afrikas?","Sahara","Gobi","Atacama","Mojave","easy","Die Sahara liegt in Nordafrika."),
+R("Wie heißen die Linien, die von Pol zu Pol verlaufen?","Längenkreise (Meridiane)","Breitenkreise","Wendekreise","Äquatoren","hard","Meridiane verlaufen von Nord- nach Südpol."),
+R("Wenn in Australien Sommer ist (Dezember), welche Jahreszeit ist dann in Deutschland?","Winter","Sommer","Frühling","Herbst","hard","Die Jahreszeiten sind auf der Südhalbkugel umgekehrt."),
+R("Welches Gebirge liegt in Süddeutschland und Österreich?","Alpen","Anden","Rocky Mountains","Himalaya","easy","Die Alpen sind das höchste Gebirge Mitteleuropas.")
+],
+X:[
+R("Auf der Karte sind es 4 cm, Maßstab 1 : 50 000. Wie weit ist es in Wirklichkeit?","2 km","4 km","200 m","20 km","hard","4 · 50 000 = 200 000 cm = 2 km."),
+R("Welche Stadt liegt an der Elbe?","Hamburg","Stuttgart","Frankfurt","Nürnberg","easy","Hamburg ist ein großer Elbhafen."),
+R("Wie nennt man das Gebiet zwischen den Wendekreisen?","Tropen","Polarzone","Gemäßigte Zone","Subpolarzone","hard","Die Tropen liegen um den Äquator."),
+R("Wie heißt die Hauptstadt von Österreich?","Wien","Salzburg","Graz","Bern","easy","Wien an der Donau."),
+R("Welches Land grenzt an Deutschland?","Polen","Spanien","Italien","Norwegen","easy","Polen ist ein östlicher Nachbar."),
+R("Wie nennt man den Ursprung eines Flusses?","Quelle","Mündung","Delta","Wasserfall","easy","Dort tritt das Wasser aus der Erde."),
+R("In welcher Klimazone liegt Deutschland?","Gemäßigte Zone","Tropen","Polarzone","Subtropen","easy","Mit vier Jahreszeiten."),
+R("Welcher Ozean liegt zwischen Europa und Amerika?","Atlantik","Pazifik","Indischer Ozean","Südpolarmeer","easy","Der Atlantik trennt die beiden Kontinente.")
+]}];
+function bankFor(topic,notes){
+  const t=(topic+' '+notes).toLowerCase();
+  let best=null,bi=1e9;
+  BANK.forEach(b=>{const m=t.search(b.re);if(m>=0&&m<bi){bi=m;best=b}});
+  return best;
+}
+function bankSet(b,nA,nB){
+  const tr=(rows,k)=>rows.map(r=>({kind:k,q:r[0],options:[r[1],r[2],r[3],r[4]],answer:0,difficulty:r[5],explanation:r[6]}));
+  const set=setFromRaw(b.topic,[...shuffle(tr(b.S,'sheet')).slice(0,nA),...shuffle(tr(b.X,'exam')).slice(0,nB)]);
+  set.note='Eingebauter Fragenpool (ohne KI)';return set;
+}
+
 let ctrl=null;
 async function callAI(prompt,blobs,opts){
   const sample=await getSample();
@@ -411,6 +582,8 @@ async function generate(){
     SET=set;saveSet();showReview();
   }catch(e){
     if(e&&e.name==='AbortError'||(e&&e.code==='aborted'))return;
+    const fb=!IMGS.length?bankFor(topic,notes):null;
+    if(fb){SET=bankSet(fb,+$('#nA').value,+$('#nB').value);showReview();return}
     let m=e&&e.message?e.message:String(e);
     if(e&&e.code==='not_granted')m='Du hast die Nutzung von Claude nicht erlaubt.';
     if(e&&e.code==='rate_limited')m='Gerade zu viele Anfragen – bitte kurz warten und nochmal versuchen.';
@@ -435,7 +608,7 @@ function showReview(){
   show('review');$('#review').scrollTop=0;
   const n=SET.sheet.length+SET.exam.length;
   $('#rvTitle').textContent=SET.topic||'Dein Fragenset';
-  $('#rvSub').textContent=n+' Fragen: '+SET.sheet.length+' aus deinen Blättern'+(SET.exam.length?' + '+SET.exam.length+' Prüfungsfragen':'');
+  $('#rvSub').textContent=n+' Fragen: '+SET.sheet.length+(SET.note?' Lernfragen':' aus deinen Blättern')+(SET.exam.length?' + '+SET.exam.length+' Prüfungsfragen':'')+(SET.note?' · '+SET.note:'');
   const L=$('#rvList');L.replaceChildren();
   [...SET.sheet,...SET.exam].forEach(q=>{
     const d=document.createElement('details');d.className='qitem';
