@@ -965,8 +965,28 @@ const PEDS=[
   H({build:'m',h:1.8,skin:'#e0b090',top:'#c9c4b8',topType:'tee',bot:'#5a5a48',botType:'pants',shoe:'#4a3a28',style:'bald',hair:'#999'}),
   H({build:'f',h:1.6,skin:'#f0d0b0',top:'#a8456a',topType:'hoodie',bot:'#2c3a5a',botType:'jeans',shoe:'#f2f2f2',style:'bun',hair:'#2a1a12'})
 ];
+/* Prüft, ob an dieser Stelle schon ein Objekt (Baum, Laterne, Requisit, Laden) steht – dort darf kein Passant stehen */
+function blockedAt(side,zw){
+  const SP=6.5,nc=Math.round(zw/SP);
+  for(let n=nc-3;n<=nc+3;n++){
+    const base=n*SP,m=((n%12)+12)%12,dens=M.propDensity!=null?M.propDensity:.75;
+    if(M.props){
+      if(hsh(n*23)<dens&&((n%2)?-1:1)===side&&Math.abs(base+SP*.45-zw)<2.2)return true;
+      if(hsh(n*29)<(M.propDensity!=null?M.propDensity*.5:.5)&&((n%2)?1:-1)===side&&Math.abs(base+SP*.85-zw)<2.2)return true;
+    }
+    const sp=M.sparseProps&&M.sparseProps[m];
+    if(sp&&sp[1]===side){const wide=(sp[0]==='pizzeria'||sp[0]==='trattoria'||sp[0]==='taberna');if(Math.abs(base+SP*.45-zw)<(wide?4.4:2.6))return true}
+    const it=M.sparse&&M.sparse[m];
+    if(it&&it[1]===side&&Math.abs(base+SP*.5-zw)<3)return true;
+    if(M.tree&&((n%2)?1:-1)===side&&Math.abs(base+SP*.6-zw)<1.8)return true;
+    if(M.lamp&&((side>0&&Math.abs(base+SP*.15-zw)<.8)||(side<0&&Math.abs(base+SP*.65-zw)<.8)))return true;
+    if(M.gates&&M.gates.includes(m)&&Math.abs(base+SP*.3-zw)<1.4)return true;
+  }
+  return false;
+}
 function drawPed(x,z,n){
   if(z<2.2||z>40)return;
+  if(blockedAt(x<0?-1:1,z-PZ+G.D))return;
   const arr=M.pedList==='muertos'?MUERTOS_PEDS:(M.pedList==='jp'?JP_PEDS:(M.crowd?SUMMER_PEDS:PEDS)),u=focal/z,X=PX(x,z),gy=PY(0,z),sp=arr[n%arr.length],f=clamp((z-8)/(M.fogD||58),0,.85)*.85;
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(X,gy,.28*u,.07*u,0,0,7);ctx.fill();
   sprite(X,gy,u,sp.h+.2,sx=>paintHuman(sx,u,sp,{ph:tNow*5+n*1.7,t:tNow,air:false}),f);
