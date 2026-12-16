@@ -839,7 +839,7 @@ function update(dt){
   {G.lunge=Math.max(0,G.lunge-dt*1.1);
    const vis=G.lives<=0||G.heat>0;
    if(!vis){G.chA=Math.max(0,(G.chA||0)-dt*1.2);if(G.chA<=0)G.chZ=-3}
-   else{const lvl=G.lives<=0?3:Math.min(3,G.heat),tz=[3.0,2.85,2.7][lvl-1]-.4*G.lunge;if(G.chZ<2.3)G.chZ=2.3;G.chA=Math.min(1,(G.chA||0)+dt*1.8);G.chZ+=(tz-G.chZ)*Math.min(1,dt*(G.lunge>0?5:2.2))}
+   else{const lvl=G.lives<=0?3:Math.min(3,G.heat),tz=[2.5,2.4,2.3][lvl-1]-.2*G.lunge;if(G.chZ<0)G.chZ=3.1;G.chA=Math.min(1,(G.chA||0)+dt*1.8);G.chZ+=(tz-G.chZ)*Math.min(1,dt*(G.lunge>0?5:2.2))}
    G.chX+=(G.laneX-G.chX)*Math.min(1,dt*3);G.chPh+=dt*(2+12*clamp(G.speed/VBASE,.15,1))}
   G.obs.forEach(ob=>{if(ob.hit)ob.smashed+=dt;if(ob.final&&ob.vis<1)ob.vis=Math.min(1,ob.vis+dt*3)});
   G.obs=G.obs.filter(ob=>ob===G.cur||PZ+ob.pos-G.D+ob.depth>.3);

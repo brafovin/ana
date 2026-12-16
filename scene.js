@@ -579,8 +579,8 @@ function drawPlayer(){
 }
 function drawChaser(){
   if(G.chZ<1.6)return;
-  const sp=G.chaserSp,z=G.chZ,s=focal/z,u=s*.76;
-  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.06;if(G.state==='caught')wx=(G.laneX-1)*LANE;
+  const sp=G.chaserSp,z=G.chZ,s=focal/z,u=s*.9;
+  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.04;if(G.state==='caught')wx=(G.laneX-1)*LANE;
   wx=clamp(wx,-1.45,1.45);
   const X=PX(wx,z),gy=hy+CAMH*s+(G.state==='caught'?Math.sin(G.caughtT*20)*2:0);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(X,gy,.4*u,.1*u,0,0,7);ctx.fill();
