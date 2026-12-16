@@ -10,6 +10,16 @@ function lattice(c,x,y,h,w,col,lit,steps){ // Gitterstreben
   c.stroke();c.globalAlpha=1;
 }
 const LAND={
+  lake(c,x,y,h,w,col,lit){ // See mit Strand, Palmen, Sonnenschirmen und Badenden (das Ziel, zu dem alle wollen)
+    const bw=w*3.2,bh=h*.13,g=c.createLinearGradient(0,y-bh,0,y);g.addColorStop(0,'#5fe0e8');g.addColorStop(1,'#1e8ed4');c.fillStyle=g;c.fillRect(x-bw/2,y-bh,bw,bh);
+    c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++){const px=x-bw/2+((i*37)%100)/100*bw,py=y-bh+((i*53)%100)/100*bh;c.fillRect(px,py,2.2,1)}
+    c.fillStyle='#f2dfae';c.fillRect(x-bw/2,y-bh*.2,bw,bh*.2);
+    c.fillStyle='#7fc4c0';c.beginPath();c.moveTo(x-bw/2,y-bh);c.quadraticCurveTo(x-bw*.3,y-bh-h*.16,x-bw*.12,y-bh);c.quadraticCurveTo(x+bw*.2,y-bh-h*.1,x+bw/2,y-bh);c.fill();
+    for(const dx of[-.42,-.2,.22,.4]){const px=x+dx*bw;c.strokeStyle='#6a4a2a';c.lineWidth=2;c.beginPath();c.moveTo(px,y-bh*.2);c.quadraticCurveTo(px+3,y-bh-h*.05,px+1,y-bh-h*.1);c.stroke();c.strokeStyle='#2f8a4a';c.lineWidth=2.4;for(let k=0;k<5;k++){const a=-Math.PI*(.1+k*.2);c.beginPath();c.moveTo(px+1,y-bh-h*.1);c.quadraticCurveTo(px+1+Math.cos(a)*h*.05,y-bh-h*.1+Math.sin(a)*h*.05-3,px+1+Math.cos(a)*h*.09,y-bh-h*.1+Math.sin(a)*h*.04+6);c.stroke()}}
+    ['#ff7a3d','#ffd23f','#ff6f91','#3ec6e0','#ffffff'].forEach((col,i)=>{const px=x-bw*.34+i*bw*.15,py=y-bh*.25;c.fillStyle=col;c.beginPath();c.moveTo(px-6,py);c.quadraticCurveTo(px,py-9,px+6,py);c.fill();c.fillStyle='#fff';c.fillRect(px-.5,py,1,4)});
+    for(let i=0;i<22;i++){const px=x-bw/2+((i*61)%100)/100*bw,py=y-bh*(.2+((i*29)%100)/130);c.fillStyle=['#ff6f91','#ffd23f','#3ec6e0','#fff','#ff8a3d'][i%5];c.fillRect(px,py-3,2,3);c.fillStyle='#e0b890';c.fillRect(px,py-5,2,2)}
+    c.fillStyle='#fff';c.fillRect(x+bw*.05,y-bh-h*.04,3,h*.05);c.fillStyle='#e05a5a';c.fillRect(x+bw*.05-3,y-bh-h*.04,9,3);
+  },
   pagoda(c,x,y,h,w,col,lit){let hw=w*.34,yy=y;c.fillStyle=col;for(let i=0;i<5;i++){const th=h*.13;c.fillRect(x-hw*.62,yy-th,hw*1.24,th);c.beginPath();c.moveTo(x-hw*1.15,yy-th);c.quadraticCurveTo(x-hw*.7,yy-th-h*.018,x-hw*.45,yy-th-h*.05);c.lineTo(x+hw*.45,yy-th-h*.05);c.quadraticCurveTo(x+hw*.7,yy-th-h*.018,x+hw*1.15,yy-th);c.closePath();c.fill();yy-=th+h*.045;hw*=.82}c.fillRect(x-w*.01,yy-h*.12,w*.02,h*.12);c.fillStyle=lit;c.globalAlpha=.7;for(let i=0;i<5;i++)c.fillRect(x-w*.03,y-h*.075-i*h*.175,w*.06,h*.03);c.globalAlpha=1},
   church(c,x,y,h,w,col,lit){c.fillStyle=col;c.fillRect(x-w*.32,y-h*.32,w*.64,h*.32);c.fillRect(x-w*.1,y-h*.62,w*.2,h*.32);c.beginPath();c.moveTo(x-w*.12,y-h*.62);c.lineTo(x,y-h*.97);c.lineTo(x+w*.12,y-h*.62);c.closePath();c.fill();c.fillRect(x-w*.012,y-h*1.04,w*.024,h*.1);c.fillRect(x-w*.04,y-h*1.0,w*.08,h*.02);c.beginPath();c.moveTo(x-w*.36,y-h*.32);c.lineTo(x,y-h*.5);c.lineTo(x+w*.36,y-h*.32);c.closePath();c.fill();c.fillStyle=lit;c.globalAlpha=.85;c.beginPath();c.arc(x,y-h*.5,w*.04,0,7);c.fill();for(const dx of[-.2,.2])c.fillRect(x+dx*w-w*.02,y-h*.22,w*.04,h*.12);c.fillRect(x-w*.015,y-h*.4,w*.03,h*.07);c.globalAlpha=1},
   eiffel(c,x,y,h,w,col,lit){
@@ -113,10 +123,10 @@ MAPS.spring={name:'Frühling',sub:'Sakura & Orchideen',emoji:'🌸',price:700,
   veh:[[255,255,255],[255,170,190],[120,190,255],[250,230,120]],vehKind:'car',land:['pagoda'],lm:'rgba(130,96,140,.75)',lmLit:'rgba(255,205,225,.9)',sunDisc:{x:.34,y:.6,r:.05,col:'255,246,226'}};
 MAPS.summer={name:'Sommer',sub:'Sonne & Sonnenblumen',emoji:'☀️',price:700,
   sky:['#2a86f5','#78c2ff','#fff2c4'],fog:[255,246,216],fogD:90,glow:'255,244,204',clouds:'255,255,255',
-  road:'road',asphalt:['rgb(196,186,168)','rgb(100,100,108)','rgb(72,72,82)'],g:['rgb(204,228,154)','rgb(112,162,86)','rgb(80,128,66)'],sidewalk:[218,208,186],lineCol:'rgba(255,255,255,.92)',curb:'rgba(255,255,255,.9)',
+  road:'road',asphalt:['rgb(206,196,176)','rgb(108,108,116)','rgb(78,78,88)'],g:['rgb(204,228,154)','rgb(112,162,86)','rgb(80,128,66)'],sidewalk:[226,216,192],lineCol:'rgba(255,255,255,.92)',curb:'rgba(255,255,255,.9)',
   styles:['haussmann','brick','glass'],bc:[[250,230,192],[240,202,162],[202,232,242],[255,216,172],[232,238,212],[255,242,212],[226,192,152],[192,222,238]],
-  win:[255,246,210],lit:.22,hmin:3.5,hmax:9,lamp:{col:[255,240,204]},tree:'summer',treeCols:[[70,150,60],[96,178,74],[52,128,52],[122,192,86]],props:['sunflower'],weather:null,
-  veh:[[255,90,60],[60,140,255],[255,255,255],[255,210,60]],vehKind:'car',land:[],lm:'rgba(120,150,190,.6)',lmLit:'rgba(255,240,200,.9)',sunDisc:{x:.62,y:.5,r:.075,col:'255,250,226'}};
+  win:[255,246,210],lit:.22,hmin:3.5,hmax:9,lamp:{col:[255,240,204]},tree:'summer',treeCols:[[70,150,60],[96,178,74],[52,128,52],[122,192,86]],props:['sunflower','lemonade','umbrella','icecream','sign'],weather:null,sunny:true,birds:true,crowd:true,
+  veh:[[255,90,60],[60,140,255],[255,255,255],[255,210,60]],vehKind:'car',land:['lake'],lm:'rgba(120,150,190,.6)',lmLit:'rgba(255,240,200,.9)',sunDisc:{x:.66,y:.42,r:.12,col:'255,252,232'}};
 MAPS.autumn={name:'Herbst',sub:'Fallendes Laub',emoji:'🍂',price:700,
   sky:['#3a4e88','#e0864e','#ffd9a2'],fog:[255,216,164],fogD:76,glow:'255,204,136',clouds:'255,206,164',
   road:'road',asphalt:['rgb(194,154,124)','rgb(86,78,86)','rgb(60,54,64)'],g:['rgb(224,174,112)','rgb(134,98,72)','rgb(98,72,56)'],sidewalk:[180,154,132],lineCol:'rgba(255,226,170,.9)',curb:'rgba(255,204,124,.85)',
