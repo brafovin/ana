@@ -3,7 +3,7 @@
    (wird nach dem Hauptskript geladen; nutzt dessen Variablen W, Hc, focal, hy, camX, ctx, G …)
 ========================================================= */
 let M=MAPS.city,FOG=M.fog,tNow=0;
-function setMap(id){M=MAPS[id]||MAPS.city;M.id=MAPS[id]?id:'city';FOG=M.fog;TREEIMG=M.tree?[buildTree(M.tree,M.treeCols,1),buildTree(M.tree,M.treeCols,2)]:[];PROPIMG={};(M.props||[]).forEach(k=>{PROPIMG[k]=buildProp(k)})}
+function setMap(id){M=MAPS[id]||MAPS.city;M.id=MAPS[id]?id:'city';FOG=M.fog;TREEIMG=M.tree?[buildTree(M.tree,M.treeCols,1),buildTree(M.tree,M.treeCols,2)]:[];PROPIMG={};(M.props||[]).forEach(k=>{PROPIMG[k]=buildProp(k)});if(M.sparse){PROPIMG.xmas=buildXmas(1);PROPIMG.snowman=buildProp('snowman')}}
 let PROPIMG={};
 const GRADE={city:'rgba(255,150,120,.16)',shanghai:'rgba(60,120,255,.22)',seoul:'rgba(255,140,190,.16)',paris:'rgba(255,190,110,.2)',vegas:'rgba(190,60,255,.2)',newyork:'rgba(255,150,70,.2)',london:'rgba(120,150,200,.2)',synth:'rgba(255,40,160,.18)',moon:'rgba(120,150,255,.12)',spring:'rgba(255,200,230,.16)',summer:'rgba(255,220,120,.18)',autumn:'rgba(255,140,60,.22)',winter:'rgba(120,160,255,.2)'};
 const JD=()=>M.moon?1.5:.8,JH=()=>M.moon?2.4:1.25;
@@ -151,7 +151,7 @@ function drawGround(){
     ctx.fillStyle='rgba(60,62,84,.25)';for(let i=0;i<40;i++){const z=PZ+(((i*3.1-G.D*1)%60)+60)%60;if(z<1)continue;const x=(hsh(i*5)-.5)*2.8,s=focal/z;ctx.beginPath();ctx.ellipse(PX(x,z),PY(0,z),s*.12,s*.035,0,0,7);ctx.fill()}
   }
   for(const sd of[-1,1])poly([[sd*TW,0,FAR],[sd*(TW+.14),0,FAR],[sd*(TW+.14),0,NEAR],[sd*TW,0,NEAR]],M.curb);
-  if(M.weather==='leaves'){for(let i=0;i<90;i++){const z=PZ+(((i*1.9-G.D)%80)+80)%80;if(z<NEAR+.3)continue;const sd=hsh(i*3)<.5?-1:1,x=sd*(1.7+hsh(i*7)*1.8),s=focal/z,col=M.treeCols[i%M.treeCols.length];ctx.fillStyle='rgba('+col+',.85)';ctx.beginPath();ctx.ellipse(PX(x,z),PY(0,z),.09*s,.04*s,hsh(i)*3,0,7);ctx.fill()}}
+  if(M.weather==='leaves'){for(let i=0;i<90;i++){const z=PZ+(((i*1.9-G.D)%80)+80)%80;if(z<NEAR+.3)continue;const sd=hsh(i*3)<.5?-1:1,x=sd*(1.7+hsh(i*7)*1.8),s=focal/z,col=M.treeCols[i%M.treeCols.length];ctx.save();ctx.translate(PX(x,z),PY(0,z));ctx.scale(1,.38);ctx.rotate(hsh(i)*6.28);ctx.fillStyle='rgba('+col+',.9)';drawMaple(ctx,Math.max(2,.14*s));ctx.restore()}}
   if(M.snow){
     for(const sd of[-1,1])for(let k=0;k<28;k++){const z=PZ+(((k*3.1-G.D)%84)+84)%84;if(z<NEAR+.3||z>70)continue;const s=focal/z,x=sd*(1.72+hsh(k*5)*.3),rx=(.45+hsh(k)*.5)*s;ctx.fillStyle='rgba(170,190,230,.4)';ctx.beginPath();ctx.ellipse(PX(x,z),PY(0,z),rx,.05*s,0,0,7);ctx.fill();ctx.fillStyle='rgba(248,250,255,.97)';ctx.beginPath();ctx.ellipse(PX(x,z),PY(0,z),rx,.17*s,0,Math.PI,0);ctx.fill()}
     for(let i=0;i<60;i++){const z=PZ+(((i*1.7-G.D)%60)+60)%60;if(z<1)continue;const x=(hsh(i*3)-.5)*5.6,s=focal/z;ctx.fillStyle='rgba(255,255,255,'+(.3+.6*Math.abs(Math.sin(tNow*3+i)))+')';ctx.fillRect(PX(x,z),PY(0,z),Math.max(1,.02*s),Math.max(1,.02*s))}
@@ -349,7 +349,64 @@ function buildXmas(seed){
   const sg=x.createRadialGradient(150,24,0,150,24,34);sg.addColorStop(0,'rgba(255,230,120,.8)');sg.addColorStop(1,'rgba(255,230,120,0)');x.fillStyle=sg;x.fillRect(110,0,80,70);
   c.lights=lights;return c;
 }
+function drawMaple(c,sz){
+  c.beginPath();const pts=[];
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2===0?sz*(i===0?1:i===5?.55:.92):sz*.42;pts.push([Math.cos(a)*r,Math.sin(a)*r*(Math.sin(a)>.3?.85:1)])}
+  c.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<10;i++){const p=pts[i],q=pts[i-1];if(i%2===0){c.lineTo((p[0]+q[0])/2+(p[1]-q[1])*.08,(p[1]+q[1])/2-(p[0]-q[0])*.08)}c.lineTo(p[0],p[1])}
+  c.closePath();c.fill();
+  c.strokeStyle='rgba(70,25,8,.5)';c.lineWidth=Math.max(.6,sz*.055);c.beginPath();c.moveTo(0,sz*.5);c.lineTo(0,-sz*.92);
+  for(const a of[-.95,-.5,.5,.95]){c.moveTo(0,-sz*.05);c.lineTo(Math.sin(a)*sz*.82,-Math.cos(a)*sz*.78)}c.stroke();
+}
+function drawLeaf(c,sz){
+  c.beginPath();c.moveTo(0,0);c.bezierCurveTo(sz*.62,-sz*.12,sz*.6,-sz*.72,0,-sz);c.bezierCurveTo(-sz*.6,-sz*.72,-sz*.62,-sz*.12,0,0);c.fill();
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=Math.max(.5,sz*.05);c.beginPath();c.moveTo(0,0);c.lineTo(0,-sz*.93);
+  for(const t of[.3,.55,.78]){c.moveTo(0,-sz*t);c.lineTo(sz*.34,-sz*(t+.17));c.moveTo(0,-sz*t);c.lineTo(-sz*.34,-sz*(t+.17))}c.stroke();
+  c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=Math.max(.5,sz*.04);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(sz*.62,-sz*.12,sz*.6,-sz*.72,0,-sz);c.stroke();
+}
+/* Echter Baum: Stamm, verzweigte Äste, einzelne Blätter / Blüten; im Winter kahl und beschneit */
 function buildTree(kind,cols,seed){
+  if(kind==='palm')return buildTreeLegacy(kind,cols,seed);
+  if(kind==='xmas')return buildXmas(seed);
+  if(kind==='blossom')kind='sakura';
+  const c=document.createElement('canvas');c.width=400;c.height=520;const x=c.getContext('2d');
+  let ctr=0;const R=()=>hsh(seed*7919+(ctr++)*31+kind.length*7);
+  const bark=kind==='sakura'?'#4a3232':kind==='bareSnow'?'#6a5a52':'#5a4230',snow=kind==='bareSnow',clusters=[];
+  function branch(x0,y0,ang,len,wd,depth){
+    const x1=x0+Math.cos(ang)*len,y1=y0+Math.sin(ang)*len,nx=-Math.sin(ang),ny=Math.cos(ang),w0=wd/2,w1=wd*.34;
+    const g=x.createLinearGradient(x0+nx*w0,y0+ny*w0,x0-nx*w0,y0-ny*w0);g.addColorStop(0,shade(bark,.5));g.addColorStop(.38,shade(bark,1.25));g.addColorStop(1,shade(bark,.45));
+    x.fillStyle=g;x.beginPath();x.moveTo(x0+nx*w0,y0+ny*w0);x.lineTo(x1+nx*w1,y1+ny*w1);x.lineTo(x1-nx*w1,y1-ny*w1);x.lineTo(x0-nx*w0,y0-ny*w0);x.closePath();x.fill();
+    if(wd>9){x.strokeStyle='rgba(0,0,0,.3)';x.lineWidth=1;x.beginPath();for(let i=0;i<6;i++){const t=(R()*2-1)*.8;x.moveTo(x0+nx*w0*t,y0+ny*w0*t);x.lineTo(x1+nx*w1*t,y1+ny*w1*t)}x.stroke();x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.moveTo(x0+nx*w0*.45,y0+ny*w0*.45);x.lineTo(x1+nx*w1*.45,y1+ny*w1*.45);x.stroke()}
+    if(snow&&depth<=5){x.strokeStyle='rgba(250,252,255,.97)';x.lineCap='round';x.lineWidth=Math.max(2.4,wd*.6);x.beginPath();
+      if(Math.abs(Math.cos(ang))>.2){x.moveTo(x0,y0-wd*.42);x.lineTo(x1,y1-wd*.42)}else{x.moveTo(x0+nx*w0*.5,y0+ny*w0*.5);x.lineTo(x1+nx*w1*.5,y1+ny*w1*.5)}x.stroke();
+      x.fillStyle='rgba(235,242,255,.9)';x.beginPath();x.ellipse(x1,y1-wd*.3,wd*.5,wd*.32,0,0,7);x.fill()}
+    if(depth<=0||len<15){clusters.push([x1,y1,1]);return}
+    const n=depth>=5?2:(R()<.42?3:2);
+    for(let i=0;i<n;i++){const spread=(n===3?(i-1)*.62:(i?.42:-.42))+(R()-.5)*.4;branch(x1,y1,ang+spread,len*(.68+R()*.14),wd*.66,depth-1)}
+    if(depth<=3)clusters.push([x0+(x1-x0)*.75,y0+(y1-y0)*.75,.55]);
+  }
+  // Wurzelanlauf
+  x.fillStyle=shade(bark,.8);x.beginPath();x.moveTo(168,520);x.quadraticCurveTo(190,495,186,470);x.lineTo(214,470);x.quadraticCurveTo(210,495,232,520);x.closePath();x.fill();
+  branch(200,516,-Math.PI/2+(R()-.5)*.06,150,30,6);
+  if(!snow){
+    const cnt=kind==='sakura'?8:kind==='autumn'?6:12;
+    for(const[cx,cy,sc]of clusters){
+      const sp=(kind==='autumn'?30:28)*sc;
+      x.fillStyle=kind==='sakura'?'rgba(120,40,70,.14)':'rgba(0,20,0,.16)';x.beginPath();x.ellipse(cx,cy+sp*.2,sp*1.05,sp*.85,0,0,7);x.fill();
+      for(let k=0;k<Math.round(cnt*(sc<1?.7:1));k++){
+        const px=cx+(R()-.5)*2*sp,py=cy+(R()-.5)*1.6*sp-sp*.15,col=cols[Math.floor(R()*cols.length)],f=.72+R()*.5+((cy-py)/160);
+        x.save();x.translate(px,py);
+        if(kind==='sakura'){const rr=5+R()*3;x.fillStyle=R()<.5?'rgb(255,'+(225+R()*25|0)+','+(236+R()*15|0)+')':'rgb('+Math.min(255,col[0]*f|0)+','+Math.min(255,col[1]*f|0)+','+Math.min(255,col[2]*f|0)+')';
+          for(let q=0;q<5;q++){const a=q*1.2566+R()*2;x.beginPath();x.ellipse(Math.cos(a)*rr*.75,Math.sin(a)*rr*.75,rr*.62,rr*.45,a,0,7);x.fill()}x.fillStyle='#f4c24a';x.beginPath();x.arc(0,0,rr*.26,0,7);x.fill()}
+        else{x.rotate(R()*6.28);x.fillStyle='rgb('+Math.min(255,col[0]*f|0)+','+Math.min(255,col[1]*f|0)+','+Math.min(255,col[2]*f|0)+')';
+          if(kind==='autumn')drawMaple(x,9+R()*6);else drawLeaf(x,11+R()*6)}
+        x.restore();
+      }
+    }
+  }
+  return c;
+}
+function buildTreeLegacy(kind,cols,seed){
   if(kind==='xmas')return buildXmas(seed);
   const c=document.createElement('canvas');c.width=300;c.height=440;const x=c.getContext('2d'),R=i=>hsh(seed*977+i);
   if(kind==='palm'){
@@ -389,8 +446,15 @@ function drawTree(side,z,seed){
   if(img.lights&&z<30){for(let i=0;i<img.lights.length;i+=3){const L=img.lights[i],a=.35+.65*Math.abs(Math.sin(tNow*2.4+i*1.3));glow(X+((L[0]/img.width)-.5)*w*side,Yg-h+(L[1]/img.height)*h,.2*s,L[2],a*.55)}}
   if(G&&z<30&&(M.tree==='autumn'||M.tree==='sakura')&&Math.random()<.05)G.part.push(leafParticle(X+(Math.random()-.5)*w*.5,Yg-h*(.45+Math.random()*.35),M.tree));
 }
+function drawXmas(side,z,seed){
+  const img=PROPIMG.xmas;if(!img||z<1||z>60)return;
+  const s=focal/z,h=3.7*s,w=h*img.width/img.height,X=PX(side*2.35,z),Yg=PY(0,z);
+  ctx.globalAlpha=clamp(1-(z-34)/24,.3,1);ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(X+.2*s,Yg,1.1*s,.14*s,0,0,7);ctx.fill();
+  ctx.drawImage(img,X-w/2,Yg-h,w,h);ctx.globalAlpha=1;
+  if(img.lights&&z<34){for(let i=0;i<img.lights.length;i+=2){const L=img.lights[i],a=.35+.65*Math.abs(Math.sin(tNow*2.4+i*1.3));glow(X+((L[0]/img.width)-.5)*w,Yg-h+(L[1]/img.height)*h,.2*s,L[2],a*.6)}}
+}
 function leafParticle(x,y,kind){const cols=M.treeCols;return{leaf:true,kind,x,y,vx:rnd(-5,5),vy:rnd(14,26),g:0,life:7,max:7,c:'rgb('+cols[Math.floor(Math.random()*cols.length)]+')',s:rnd(5,10),ph:rnd(0,6.28),rot:rnd(0,6.28)}}
-function leafShape(sz){ctx.beginPath();ctx.moveTo(0,-sz);ctx.quadraticCurveTo(sz*.8,-sz*.2,0,sz);ctx.quadraticCurveTo(-sz*.8,-sz*.2,0,-sz);ctx.fill();ctx.strokeStyle='rgba(80,30,10,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-sz);ctx.lineTo(0,sz*1.2);ctx.stroke()}
+function leafShape(sz){drawMaple(ctx,sz)}
 /* ---------- Deko-Requisiten (Blumen, Schneemann, Kürbis) ---------- */
 function rrcP(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();x.fill()}
 function orchidFlower(x,cx,cy,sz,c1,c2){
@@ -476,7 +540,7 @@ function drawWeather(){
   const t=tNow;
   if(M.weather==='snow'){ctx.fillStyle='#fff';for(let i=0;i<160;i++){const d=hsh(i*5+1),r=.7+d*2.8,fall=26+d*60,xx=((hsh(i)*W+Math.sin(t*.8+i)*(10+d*14)-camX*30*d)%W+W)%W,yy=(hsh(i*3)*Hc+t*fall)%Hc;ctx.globalAlpha=.45+d*.5;ctx.beginPath();ctx.arc(xx,yy,r,0,7);ctx.fill()}ctx.globalAlpha=1}
   else if(M.weather==='petals'){for(let i=0;i<70;i++){const d=hsh(i*5+1),fall=18+d*26,xx=((hsh(i)*W+Math.sin(t*.6+i)*30-camX*24*d+t*9)%W+W)%W,yy=(hsh(i*3)*Hc+t*fall)%Hc;ctx.save();ctx.translate(xx,yy);ctx.rotate(t*.8+i);ctx.globalAlpha=.55+d*.4;ctx.fillStyle=i%3?'#ffc4d8':'#ffe3ee';ctx.beginPath();ctx.ellipse(0,0,3+d*4,2+d*2.2,0,0,7);ctx.fill();ctx.restore()}ctx.globalAlpha=1}
-  else if(M.weather==='leaves'){const lc=M.treeCols;for(let i=0;i<34;i++){const d=hsh(i*5+1),fall=15+d*16,xx=((hsh(i)*W+Math.sin(t*.55+i)*34-camX*26*d)%W+W)%W,yy=(hsh(i*3)*Hc+t*fall)%Hc;ctx.save();ctx.translate(xx,yy);ctx.rotate(Math.sin(t*.7+i)*1.1+i);ctx.globalAlpha=.6+d*.35;ctx.fillStyle='rgb('+lc[i%lc.length]+')';leafShape(7+d*9);ctx.restore()}ctx.globalAlpha=1}
+  else if(M.weather==='leaves'){const lc=M.treeCols;for(let i=0;i<34;i++){const d=hsh(i*5+1),fall=15+d*16,xx=((hsh(i)*W+Math.sin(t*.55+i)*34-camX*26*d)%W+W)%W,yy=(hsh(i*3)*Hc+t*fall)%Hc;ctx.save();ctx.translate(xx,yy);ctx.rotate(Math.sin(t*.7+i)*1.1+i);ctx.globalAlpha=.6+d*.35;ctx.fillStyle='rgb('+lc[i%lc.length]+')';leafShape(9+d*10);ctx.restore()}ctx.globalAlpha=1}
 }
 function drawBuildings(){
   const SP=6.5,n0=Math.floor((G.D-8)/SP),n1=Math.floor((G.D+78)/SP),wmin=M.wmin||2.4,wmax=M.wmax||4.8;
@@ -489,7 +553,9 @@ function drawBuildings(){
     }
     const zl=PZ+n*SP-G.D+SP*.15,zt=PZ+n*SP-G.D+SP*.6;
     drawLamp(1,zl);drawLamp(-1,zl+SP*.5);
-    drawTree(n%2?1:-1,zt,n);
+    {const m=((n%12)+12)%12,it=M.sparse&&M.sparse[m];
+      if(it){const zz=PZ+n*SP-G.D+SP*.5;if(it[0]==='xmas')drawXmas(it[1],zz,n);else drawProp('snowman',it[1],zz,n)}
+      else drawTree(n%2?1:-1,zt,n)}
     if(M.props&&hsh(n*23)<.75)drawProp(M.props[n%M.props.length],n%2?-1:1,PZ+n*SP-G.D+SP*.45,n);
     if(M.props&&hsh(n*29)<.5)drawProp(M.props[(n+1)%M.props.length],n%2?1:-1,PZ+n*SP-G.D+SP*.85,n+5);
     if(M.road!=='dust'&&M.road!=='neon'){

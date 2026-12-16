@@ -137,7 +137,7 @@ MAPS.winter={name:'Winter',sub:'Schnee & Weihnachten',emoji:'❄️',price:700,n
   sky:['#22386c','#7a90cc','#ffd8e2'],fog:[228,234,248],fogD:72,glow:'255,228,232',clouds:'236,242,255',
   road:'road',asphalt:['rgb(156,166,196)','rgb(72,78,98)','rgb(50,54,72)'],g:['rgb(238,242,252)','rgb(212,222,242)','rgb(188,200,228)'],sidewalk:[228,234,248],lineCol:'rgba(255,255,255,.8)',curb:'rgba(255,255,255,.96)',
   styles:['brick','haussmann'],bc:[[152,112,102],[112,122,142],[172,142,122],[122,132,152],[162,122,112],[202,192,182],[132,112,122],[98,112,132]],
-  win:[255,216,142],win2:[255,162,92],lit:.85,hmin:3.5,hmax:9,lamp:{col:[255,216,152]},tree:'xmas',treeCols:[[34,110,64],[24,90,52],[46,130,74]],props:['snowman'],weather:'snow',snow:true,
+  win:[255,216,142],win2:[255,162,92],lit:.85,hmin:3.5,hmax:9,lamp:{col:[255,216,152]},tree:'bareSnow',treeCols:[[200,210,230]],sparse:{0:['xmas',-1],3:['snowman',-1],6:['xmas',1],9:['snowman',1]},weather:'snow',snow:true,
   veh:[[220,60,60],[240,240,246],[60,90,170],[30,30,40]],vehKind:'car',land:['church'],lm:'rgba(70,84,130,.85)',lmLit:'rgba(255,220,150,.95)'};
 const MAP_ORDER=['city','shanghai','seoul','paris','vegas','newyork','london','synth','moon','spring','summer','autumn','winter'];
 
