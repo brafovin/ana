@@ -23,6 +23,7 @@ function loadProfile(){
   d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.livesMode)d.livesMode='3';if(!d.skins.includes(d.skin))d.skin='max';
   if(!d.maps.includes('city'))d.maps.push('city');
   if(d.proDev&&!devOn()){d.pro=0;d.proDev=false} // Gratis-Pro gilt nur im Entwicklermodus
+  if(devOn()&&d.pro<=Date.now()){d.pro=Date.now()+365*864e5;d.proDev=true} // Entwicklermodus = Pro automatisch, ohne Bezahlung
   return d;
 }
 let P=loadProfile();
@@ -179,5 +180,5 @@ $('#btnDev').onclick=addCoins;$('#btnDev2').onclick=()=>{addCoins();renderShop()
 $('#btnDevPro').onclick=()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.now()+365*864e5;P.proDev=true}saveProfile();refreshTop();applyCaps();devSync()};
 $('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;saveProfile()}refreshTop();applyCaps();devSync()};
 let logoTaps=0,logoT=0;
-document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;setDev(!devOn());devSync();refreshTop()}};
+document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;const on=!devOn();setDev(on);if(on){P.pro=Date.now()+365*864e5;P.proDev=true}else if(P.proDev){P.pro=0;P.proDev=false}saveProfile();devSync();refreshTop();applyCaps();modal({e:on?'⭐':'🔒',t:on?'Pro aktiv (Entwickler)':'Entwicklermodus aus',p:on?'Du hast jetzt Pro ohne Bezahlung: keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.':'Pro ist wieder aus.',btns:[{b:'OK'}]})}};
 refreshTop();applyCaps();devSync();
