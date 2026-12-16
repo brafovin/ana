@@ -20,7 +20,7 @@ function loadProfile(){
   try{const j=JSON.parse(localStorage.getItem('lernlauf.profile.v1')||'null');if(j&&typeof j==='object')Object.assign(d,j)}catch(e){}
   const mig={classic:'max',ocean:'kai',neon:'luna',neongirl:'luna',gold:'max',king:'max',queen:'mia',robo:'max'};
   d.skins=[...new Set(d.skins.map(i=>mig[i]||i).concat(['max','mia']))].filter(i=>SKINS.some(k=>k.id===i));
-  d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.livesMode)d.livesMode='3';if(!d.skins.includes(d.skin))d.skin='max';
+  d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.livesMode)d.livesMode='3';if(d.keySwap==null)d.keySwap='0';if(!d.skins.includes(d.skin))d.skin='max';
   if(!d.maps.includes('city'))d.maps.push('city');
   if(d.proDev&&!devOn()){d.pro=0;d.proDev=false} // Gratis-Pro gilt nur im Entwicklermodus
   if(devOn()&&d.pro<=Date.now()){d.pro=Date.now()+365*864e5;d.proDev=true} // Entwicklermodus = Pro automatisch, ohne Bezahlung
@@ -160,6 +160,18 @@ $('#btnPro').onclick=()=>openPro();
 $('#shopBack').onclick=()=>{show('menu');refreshTop()};
 $('#tabSkins').onclick=()=>{shopTab='skins';renderShop()};
 $('#tabMaps').onclick=()=>{shopTab='maps';renderShop()};
+
+/* ---------- Steuerung ---------- */
+function openControls(){
+  const sw=P.keySwap==='1',t=el('div','ctl');
+  const rows=[['← / A','Spur nach links'],['→ / D','Spur nach rechts'],[sw?'S  (oder ↑ / Leertaste)':'W  (oder ↑ / Leertaste)','Springen'],[sw?'W  (oder ↓)':'S  (oder ↓)','Gleiten'],['1–4 oder A–D','Antwort bei einer Frage'],['P / Esc','Pause'],['Handy','Wischen ← → ↑ ↓']];
+  rows.forEach(([k,v])=>{t.append(el('span','kbd',k),el('span',null,v))});
+  modal({e:'⌨️',t:'Steuerung',p:'So rennst du mit der Tastatur:',node:t,btns:[
+    {b:'Tutorial beim nächsten Lauf',on:()=>{P.tutDone=false;saveProfile();modal({e:'✅',t:'Okay!',p:'Beim nächsten Lauf zeige ich dir Schritt für Schritt die Tasten.',btns:[{b:'OK'}]})}},
+    {b:sw?'Standard-Tasten (W springen)':'Tasten tauschen: S springen',ghost:true,on:()=>{P.keySwap=sw?'0':'1';saveProfile();openControls()}},
+    {b:'Schließen',ghost:true}]});
+}
+$('#btnKeys').onclick=openControls;
 
 /* ---------- Niveau / Schwierigkeit / Chips ---------- */
 const lv=$('#level');LEVELS.forEach(l=>{const o=document.createElement('option');o.value=o.textContent=l;lv.append(o)});

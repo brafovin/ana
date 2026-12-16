@@ -181,6 +181,10 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
 #devBar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#devBar .btn{flex:1;font-size:13px;padding:7px 8px}
 @media (min-width:900px) and (min-height:600px){#panel{height:clamp(236px,36vh,320px)}}
 .catbar{grid-column:1/-1;display:flex;gap:8px}.catbar .tab{padding:8px;font-size:14px}
+#tut{position:absolute;left:50%;top:104px;transform:translateX(-50%);z-index:4;background:#120a2eec;border:3px solid var(--acc);border-radius:18px;padding:10px 16px;text-align:center;max-width:94%;font-weight:600;font-size:15px;line-height:1.7;animation:pop .3s}
+.tuth{color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.kbd{display:inline-block;min-width:28px;padding:1px 9px;margin:0 2px;border-radius:8px;background:#fff;color:#1c1340;box-shadow:0 3px 0 #9a96b8;font-weight:700}
+.ctl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;text-align:left;margin:6px 0 10px;font-size:14px;align-items:center}
 </style>
 </head>
 <body>
@@ -254,6 +258,7 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
   <div class="row">
    <button id="btnLast" class="btn ghost hidden">↺ Letztes Set laden</button>
    <button id="btnDemo" class="btn ghost">🎮 Demo spielen</button>
+   <button id="btnKeys" class="btn ghost">⌨️ Steuerung &amp; Tutorial</button>
   </div>
 
   <details class="card">
@@ -307,6 +312,7 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
     <div id="hudR"><span class="pill" id="hLives">❤️❤️❤️</span><span class="pill" id="hCoins">🪙 0</span><span class="pill" id="hScore">⭐ 0</span><button class="ib" id="btnMute" title="Ton">🔊</button><button class="ib wide" id="btnPause" title="Pause (P oder Esc)" aria-label="Pause">⏸</button></div>
    </div>
   </div>
+  <div id="tut" class="hidden"></div>
   <div id="toast"></div>
   <div id="overlay" class="hidden"></div>
  </div>
@@ -565,7 +571,7 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
    Spiel-Zustand
 ========================================================= */
 const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,VBASE=13,LOCK=26;
-const GAP_MIN=6,GAP_MAX=9; // Sekunden Laufzeit zwischen zwei Fragen
+const GAP_MIN=6,GAP_MAX=9,SLOW_DIST=12; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
 let G=null;
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),panel=$('#panel');
@@ -597,7 +603,7 @@ function nextPhase(){
   showOverlay({e:ph.icon,t:ph.name,
     p:ph.exam?ph.qs.length+' Fragen, die im echten Test drankommen könnten – neue Aufgaben im Stil deiner Blätter. Gib alles!':
       ph.qs.length+' Fragen aus deinen Blättern. Löse jedes Hindernis mit der richtigen Antwort – bevor die Zeit abläuft. Falsche Fragen kommen später nochmal.',
-    b:'🏃 Los geht\'s!',on:()=>{G.state='run';ac()}});
+    b:'🏃 Los geht\'s!',on:()=>{G.state='run';ac();if(G.pi===0&&!P.tutDone)startTutorial()}});
 }
 function showOverlay(o){
   const ov=$('#overlay');ov.replaceChildren();
@@ -650,8 +656,41 @@ function gameOver(){
   showOverlay({e:'🚨',t:'Erwischt!',p:G.chaserName+' hat dich geschnappt. Geschafft: '+G.solved+' von '+G.total+' Fragen.',
     btns:[{b:G.maxLives>1?'▶ Weiter mit 3 Leben':'▶ Weiter (1 Leben)',on:continueRun},{b:'↻ Von vorn',ghost:true,on:()=>{exitCoins();gate(SET.key||'gespeichert',startGame)}},{b:'Beenden',ghost:true,on:exitGame}]});
 }
-function manualJump(){if(!G||G.paused||G.state!=='run'||G.jumpT>=0)return;G.slideT=-1;G.jumpT=0;G.sq=.16;sfx.jump()}
-function manualSlide(){if(!G||G.paused||G.state!=='run'||G.slideT>=0)return;if(G.jumpT>=0)G.jumpT=Math.max(G.jumpT,JD()*.62);G.slideT=0;sfx.slide()}
+/* ---------- Tutorial: Schritt für Schritt Tasten lernen ---------- */
+const TOUCHY=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+function tutSteps(){
+  const swp=P.keySwap==='1';
+  return TOUCHY?[
+    {id:'steer',parts:['Wische nach ',{k:'← links'},' oder ',{k:'rechts →'},' zum Spurwechsel']},
+    {id:'jump',parts:['Wische nach ',{k:'↑ oben'},' zum Springen']},
+    {id:'slide',parts:['Wische nach ',{k:'↓ unten'},' zum Gleiten']}
+  ]:[
+    {id:'steer',parts:['Spur wechseln: ',{k:'←'},' / ',{k:'A'},' links oder ',{k:'→'},' / ',{k:'D'},' rechts']},
+    {id:'jump',parts:['Springen: ',{k:swp?'S':'W'},' (oder ',{k:'↑'},' / ',{k:'Leertaste'},')']},
+    {id:'slide',parts:['Gleiten: ',{k:swp?'W':'S'},' (oder ',{k:'↓'},')']}
+  ];
+}
+function showTut(parts,head){
+  const t=$('#tut');t.replaceChildren();
+  if(head)t.append(el('div','tuth',head));
+  const d=el('div');parts.forEach(x=>typeof x==='string'?d.append(document.createTextNode(x)):d.append(el('span','kbd',x.k)));t.append(d);t.classList.remove('hidden');
+}
+function startTutorial(){
+  G.tut={steps:tutSteps(),i:0,done:false};
+  showTut(G.tut.steps[0].parts,'Übung 1/'+G.tut.steps.length);
+}
+function tutEvent(id){
+  if(!G||!G.tut||G.tut.done)return;
+  const st=G.tut.steps[G.tut.i];if(!st||st.id!==id)return;
+  G.tut.i++;sfx.good();toast('✓ Super!','ok');
+  if(G.tut.i>=G.tut.steps.length){
+    G.tut.done=true;P.tutDone=true;saveProfile();
+    showTut(TOUCHY?['Bei einer Frage tippst du die richtige Antwort. ',{k:'Los!'}]:['Bei einer Frage: ',{k:'1'},'–',{k:'4'},' oder ',{k:'A'},'–',{k:'D'},' drücken. Pause: ',{k:'P'}],'Geschafft!');
+    setTimeout(()=>{$('#tut').classList.add('hidden')},4500);
+  }else showTut(G.tut.steps[G.tut.i].parts,'Übung '+(G.tut.i+1)+'/'+G.tut.steps.length);
+}
+function manualJump(){if(!G||G.paused||G.state!=='run'||G.jumpT>=0)return;tutEvent('jump');G.slideT=-1;G.jumpT=0;G.sq=.16;sfx.jump()}
+function manualSlide(){if(!G||G.paused||G.state!=='run'||G.slideT>=0)return;tutEvent('slide');if(G.jumpT>=0)G.jumpT=Math.max(G.jumpT,JD()*.62);G.slideT=0;sfx.slide()}
 /* Bewegungs-Hindernisse werden erst kurz vorher festgelegt, damit sie zur aktuellen Spur passen */
 function finalizeObstacle(o){
   if(o.type==='move'){
@@ -673,9 +712,9 @@ function steer(d){
   if(!G||G.paused||G.state!=='run')return;
   if(G.cur&&G.cur.pos-G.D<=LOCK)return;
   const n=clamp(G.lane+d,0,2);
-  if(n!==G.lane){G.lane=n;sfx.swish()}
+  if(n!==G.lane){G.lane=n;sfx.swish();tutEvent('steer')}
 }
-function exitGame(){if(G&&G.coinN){P.coins+=G.coinN;saveProfile()}G=null;show('menu');refreshTop()}
+function exitGame(){$('#tut').classList.add('hidden');if(G&&G.coinN){P.coins+=G.coinN;saveProfile()}G=null;show('menu');refreshTop()}
 function startAsk(){
   const o=G.cur,q=G.pending.shift();
   G.curQ=q;G.state='ask';G.limit=q.diff==='hard'?60:30;G.timeLeft=G.limit;G.lastSec=-1;
@@ -723,16 +762,18 @@ function update(dt){
   if(!G||G.paused)return;
   const st=G.state,o=G.cur;
   if(st!=='intro'&&st!=='between'&&st!=='idle')G.tPlay+=dt;
-  G.inv=Math.max(0,G.inv-dt);G.sayT=Math.max(0,G.sayT-dt);
+  G.inv=Math.max(0,G.inv-dt);G.sayT=Math.max(0,G.sayT-dt);G.nextHaz=null;
   let target=VBASE,rate=6;
   if(st==='caught'){target=0;rate=3;G.caughtT+=dt;if(G.caughtT>1.7&&!G.over){G.over=true;gameOver()}}
   else if(st==='intro'||st==='between'){target=VBASE*.45}
   else if(st==='run'){
-    if(!o){if(G.pending.length===0){phaseDone();return}spawnObstacle()}
+    if(!o){if(G.tut&&!G.tut.done){}else{if(G.pending.length===0){phaseDone();return}spawnObstacle()}}
     else{
       if(!o.final&&o.pos-G.D<=LOCK)finalizeObstacle(o);
       if(o.state==='approach'&&o.final&&o.pos-G.D<=ASK_DIST){o.state='ask';startAsk()}
     }
+    // Zeitlupe vor Zusatz-Hindernissen: du hast Zeit zum Springen, Gleiten oder Ausweichen
+    if(G.state==='run'){for(const h of G.haz){const dz=h.pos-G.D;if(!h.hit&&dz>-h.depth*.5&&dz<SLOW_DIST){G.nextHaz=h;break}}if(G.nextHaz){target=VBASE*.4;rate=7}}
   }else if(st==='ask'){
     G.timeLeft-=dt;
     const dz=o.pos-G.D;target=Math.max(0,dz-STOPD)/Math.max(G.timeLeft,.05);rate=5;
@@ -743,6 +784,7 @@ function update(dt){
   else if(st==='resolve'){target=VBASE;rate=16}
   else if(st==='crashing'){target=o&&o.hit?VBASE*.3:VBASE*.8}
   G.speed+=(target-G.speed)*Math.min(1,dt*rate);
+  const ts=(G.nextHaz&&st==='run')?clamp(G.speed/VBASE,.3,1):1; // Zeitfaktor für Sprung und Gleiten in der Zeitlupe
   G.D+=G.speed*dt;
   if(st!=='crashing'||!o||!o.hit){for(const c of G.coins){const d=c.pos-G.D;if(!c.t&&d<.7&&d>-.7&&Math.abs(c.lane-G.laneX)<.6){c.t=true;if(c.kind==='heart'){if(G.lives<G.maxLives){G.lives++;toast('❤️ +1 Leben','ok');sfx.good();updateHUD(true)}else G.coinN+=10;continue}G.coinN++;G.combo=G.comboT>0?G.combo+1:1;G.comboT=.7;sfx.coin(G.combo);confetti(5,['#ffd23f','#fff1a8']);{const e=$('#hCoins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}}
   G.coins=G.coins.filter(c=>!c.t&&c.pos-G.D>-3);
@@ -762,8 +804,8 @@ function update(dt){
       if(st==='crashing'){G.crashT=-1;if(G.lives<=0)startCaught()}
     }
   }
-  if(G.jumpT>=0){G.jumpT+=dt;if(G.jumpT>JD()){G.jumpT=-1;G.sq=-.24;G.zoom=.012;dust(12,true)}}
-  if(G.slideT>=0){G.slideT+=dt;if(G.slideT>.85)G.slideT=-1}
+  if(G.jumpT>=0){G.jumpT+=dt*ts;if(G.jumpT>JD()){G.jumpT=-1;G.sq=-.24;G.zoom=.012;dust(12,true)}}
+  if(G.slideT>=0){G.slideT+=dt*ts;if(G.slideT>.85)G.slideT=-1}
   if(G.crashT>=0){G.crashT+=dt;if(G.crashT>1.3&&G.state!=='crashing')G.crashT=-1}
   G.lvx+=((G.lane-G.laneX)*140-G.lvx*23)*dt;G.laneX+=G.lvx*dt;
   camX+=(((G.laneX-1)*LANE)*.5-camX)*Math.min(1,dt*5);
@@ -857,7 +899,7 @@ document.addEventListener('keydown',e=>{
   if(!G||$('#game').classList.contains('hidden'))return;
   if(e.key==='Escape'||e.key==='p'||e.key==='P'){togglePause();return}
   if(G.paused)return;
-  if(G.state==='run'){if(e.key==='ArrowUp'||e.key==='w'||e.key==='W'||e.key===' '){e.preventDefault();manualJump();return}if(e.key==='ArrowDown'||e.key==='s'||e.key==='S'){e.preventDefault();manualSlide();return}if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){steer(-1);return}if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){steer(1);return}}
+  if(G.state==='run'){const swp=P.keySwap==='1',jk=swp?['s','S',' ','ArrowUp']:['ArrowUp','w','W',' '],sk=swp?['w','W','ArrowDown']:['ArrowDown','s','S'];if(jk.includes(e.key)){e.preventDefault();manualJump();return}if(sk.includes(e.key)){e.preventDefault();manualSlide();return}if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){steer(-1);return}if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){steer(1);return}}
   if(G.state==='ask'){const k=e.key.toLowerCase();let i=-1;if('1234'.includes(k)&&k.length===1)i=+k-1;else if('abcd'.includes(k)&&k.length===1)i=k.charCodeAt(0)-97;if(i>=0&&i<G.shuffled.length)answer(i)}
   else if(G.state==='reveal'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();afterReveal()}
 });

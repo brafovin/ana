@@ -526,6 +526,12 @@ function drawHaz(hz){
   else if(hz.type==='low'){for(const l of hz.lanes)lowBarrier((l-1)*LANE-.47,(l-1)*LANE+.47,zf,dy)}
   else highGantry(zf,dy);
   ctx.globalAlpha=1;
+  if(hz===G.nextHaz&&G.state==='run'&&!hz.hit){
+    const txt=hz.type==='high'?'↓ GLEITEN':hz.type==='low'?'↑ SPRINGEN':hz.type==='mixed'?'↔ AUSWEICHEN / ↑':'↔ AUSWEICHEN';
+    const z=Math.max(zf,.7),X=PX(0,z),Y=PY(2.15,z)+Math.sin(tNow*6)*focal/z*.03,fs=clamp(focal/z*.3,10,30);
+    ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const tw=ctx.measureText(txt).width+fs;ctx.fillStyle='rgba(18,10,46,.9)';rr(X-tw/2,Y-fs*.8,tw,fs*1.6,fs*.8);ctx.fill();ctx.lineWidth=Math.max(1,fs*.1);ctx.strokeStyle='#ff5ca8';ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(txt,X,Y+1);
+  }
 }
 function drawCoins(farSide){
   for(let i=G.coins.length-1;i>=0;i--){
@@ -567,7 +573,7 @@ function dust(n,big){
   for(let i=0;i<n;i++)G.part.push({x:X+rnd(-.2,.2)*s,y:Y+rnd(-.02,.02)*s,vx:rnd(-60,60)*(big?2:1),vy:rnd(-70,-10)*(big?1.6:1),g:30,life:rnd(.35,.7),max:.7,c:col,r:rnd(.05,.12)*s*(big?1.6:1),s:0});
 }
 function drawFX(){
-  const slow=clamp(1-G.speed/VBASE,0,1)*(G.state==='ask'||G.state==='reveal'?1:.5);
+  const slow=clamp(1-G.speed/VBASE,0,1)*(G.state==='ask'||G.state==='reveal'||G.nextHaz?1:.5);
   if(slow>.02){
     ctx.fillStyle='rgba(70,110,255,'+(.1*slow)+')';ctx.fillRect(0,0,W,Hc);
     const g=ctx.createRadialGradient(W/2,Hc*.55,Math.min(W,Hc)*.3,W/2,Hc*.55,Math.max(W,Hc)*.75);g.addColorStop(0,'rgba(20,10,60,0)');g.addColorStop(1,'rgba(20,10,60,'+(.6*slow)+')');
