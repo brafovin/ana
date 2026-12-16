@@ -592,6 +592,7 @@ function nextPhase(){
   if(G.pi>=G.phases.length){finish();return}
   const ph=G.phases[G.pi];
   G.pending=shuffle(ph.qs);G.total=ph.qs.length;G.solved=0;ph.firstOK=0;ph.n=0;G.state='intro';G.cur=null;
+  G.lives=G.maxLives;G.inv=2;G.over=false;G.caughtT=0;G.crashT=-1;G.lunge=0; // jede neue Runde startet wieder mit vollen Leben
   renderRun();updateHUD();
   showOverlay({e:ph.icon,t:ph.name,
     p:ph.exam?ph.qs.length+' Fragen, die im echten Test drankommen könnten – neue Aufgaben im Stil deiner Blätter. Gib alles!':
