@@ -10,6 +10,8 @@ function lattice(c,x,y,h,w,col,lit,steps){ // Gitterstreben
   c.stroke();c.globalAlpha=1;
 }
 const LAND={
+  pagoda(c,x,y,h,w,col,lit){let hw=w*.34,yy=y;c.fillStyle=col;for(let i=0;i<5;i++){const th=h*.13;c.fillRect(x-hw*.62,yy-th,hw*1.24,th);c.beginPath();c.moveTo(x-hw*1.15,yy-th);c.quadraticCurveTo(x-hw*.7,yy-th-h*.018,x-hw*.45,yy-th-h*.05);c.lineTo(x+hw*.45,yy-th-h*.05);c.quadraticCurveTo(x+hw*.7,yy-th-h*.018,x+hw*1.15,yy-th);c.closePath();c.fill();yy-=th+h*.045;hw*=.82}c.fillRect(x-w*.01,yy-h*.12,w*.02,h*.12);c.fillStyle=lit;c.globalAlpha=.7;for(let i=0;i<5;i++)c.fillRect(x-w*.03,y-h*.075-i*h*.175,w*.06,h*.03);c.globalAlpha=1},
+  church(c,x,y,h,w,col,lit){c.fillStyle=col;c.fillRect(x-w*.32,y-h*.32,w*.64,h*.32);c.fillRect(x-w*.1,y-h*.62,w*.2,h*.32);c.beginPath();c.moveTo(x-w*.12,y-h*.62);c.lineTo(x,y-h*.97);c.lineTo(x+w*.12,y-h*.62);c.closePath();c.fill();c.fillRect(x-w*.012,y-h*1.04,w*.024,h*.1);c.fillRect(x-w*.04,y-h*1.0,w*.08,h*.02);c.beginPath();c.moveTo(x-w*.36,y-h*.32);c.lineTo(x,y-h*.5);c.lineTo(x+w*.36,y-h*.32);c.closePath();c.fill();c.fillStyle=lit;c.globalAlpha=.85;c.beginPath();c.arc(x,y-h*.5,w*.04,0,7);c.fill();for(const dx of[-.2,.2])c.fillRect(x+dx*w-w*.02,y-h*.22,w*.04,h*.12);c.fillRect(x-w*.015,y-h*.4,w*.03,h*.07);c.globalAlpha=1},
   eiffel(c,x,y,h,w,col,lit){
     c.fillStyle=col;c.beginPath();c.moveTo(x-w*.5,y);c.lineTo(x-w*.4,y);c.quadraticCurveTo(x-w*.22,y-h*.14,x-w*.17,y-h*.38);c.lineTo(x-w*.065,y-h*.72);c.lineTo(x-w*.02,y-h*.95);c.lineTo(x,y-h);c.lineTo(x+w*.02,y-h*.95);c.lineTo(x+w*.065,y-h*.72);c.lineTo(x+w*.17,y-h*.38);c.quadraticCurveTo(x+w*.22,y-h*.14,x+w*.4,y);c.lineTo(x+w*.5,y);c.lineTo(x+w*.36,y);c.quadraticCurveTo(x,y-h*.34,x-w*.36,y);c.closePath();c.fill();
     c.fillRect(x-w*.19,y-h*.4,w*.38,h*.028);c.fillRect(x-w*.1,y-h*.72,w*.2,h*.02);c.fillRect(x-w*.03,y-h*.9,w*.06,h*.015);
@@ -103,7 +105,31 @@ const MAPS={
   styles:['rock'],bc:[[124,126,140],[100,102,118],[146,148,156],[92,94,110],[132,120,112],[108,110,128]],win:null,lit:0,hmin:.7,hmax:2.6,wmin:1.2,wmax:3,lamp:null,tree:null,
   veh:[[230,230,240],[210,210,225],[255,210,80],[190,190,205]],vehKind:'rover',land:['lander','flag'],lm:'rgba(210,212,230,.9)',lmLit:'rgba(255,220,120,.9)'}
 };
-const MAP_ORDER=['city','shanghai','seoul','paris','vegas','newyork','london','synth','moon'];
+MAPS.spring={name:'Frühling',sub:'Sakura & Orchideen',emoji:'🌸',price:700,
+  sky:['#5fa8f5','#b4d8ff','#ffe6ee'],fog:[255,234,240],fogD:82,glow:'255,240,236',clouds:'255,255,255',
+  road:'road',asphalt:['rgb(214,196,206)','rgb(112,108,124)','rgb(86,82,98)'],g:['rgb(210,236,200)','rgb(124,176,112)','rgb(88,140,88)'],sidewalk:[214,204,204],lineCol:'rgba(255,255,255,.92)',curb:'rgba(255,255,255,.92)',
+  styles:['haussmann','brick','glass'],bc:[[248,228,216],[238,208,202],[222,232,238],[252,242,222],[234,216,228],[212,226,216],[242,222,192],[228,212,238]],
+  win:[255,240,200],lit:.3,hmin:3.5,hmax:8,lamp:{col:[255,236,200]},tree:'sakura',treeCols:[[255,183,206],[255,208,224],[244,150,186],[255,228,238]],props:['orchid','tulip'],weather:'petals',
+  veh:[[255,255,255],[255,170,190],[120,190,255],[250,230,120]],vehKind:'car',land:['pagoda'],lm:'rgba(130,96,140,.75)',lmLit:'rgba(255,205,225,.9)',sunDisc:{x:.34,y:.6,r:.05,col:'255,246,226'}};
+MAPS.summer={name:'Sommer',sub:'Sonne & Sonnenblumen',emoji:'☀️',price:700,
+  sky:['#2a86f5','#78c2ff','#fff2c4'],fog:[255,246,216],fogD:90,glow:'255,244,204',clouds:'255,255,255',
+  road:'road',asphalt:['rgb(196,186,168)','rgb(100,100,108)','rgb(72,72,82)'],g:['rgb(204,228,154)','rgb(112,162,86)','rgb(80,128,66)'],sidewalk:[218,208,186],lineCol:'rgba(255,255,255,.92)',curb:'rgba(255,255,255,.9)',
+  styles:['haussmann','brick','glass'],bc:[[250,230,192],[240,202,162],[202,232,242],[255,216,172],[232,238,212],[255,242,212],[226,192,152],[192,222,238]],
+  win:[255,246,210],lit:.22,hmin:3.5,hmax:9,lamp:{col:[255,240,204]},tree:'summer',treeCols:[[70,150,60],[96,178,74],[52,128,52],[122,192,86]],props:['sunflower'],weather:null,
+  veh:[[255,90,60],[60,140,255],[255,255,255],[255,210,60]],vehKind:'car',land:[],lm:'rgba(120,150,190,.6)',lmLit:'rgba(255,240,200,.9)',sunDisc:{x:.62,y:.5,r:.075,col:'255,250,226'}};
+MAPS.autumn={name:'Herbst',sub:'Fallendes Laub',emoji:'🍂',price:700,
+  sky:['#3a4e88','#e0864e','#ffd9a2'],fog:[255,216,164],fogD:76,glow:'255,204,136',clouds:'255,206,164',
+  road:'road',asphalt:['rgb(194,154,124)','rgb(86,78,86)','rgb(60,54,64)'],g:['rgb(224,174,112)','rgb(134,98,72)','rgb(98,72,56)'],sidewalk:[180,154,132],lineCol:'rgba(255,226,170,.9)',curb:'rgba(255,204,124,.85)',
+  styles:['brick','haussmann','brick'],bc:[[172,102,72],[202,132,82],[152,102,88],[212,162,112],[132,92,78],[192,122,92],[222,182,132],[122,98,92]],
+  win:[255,212,142],lit:.5,hmin:3.5,hmax:9,lamp:{col:[255,212,142]},tree:'autumn',treeCols:[[226,120,36],[200,60,30],[242,182,52],[172,72,32],[232,152,42]],props:['pumpkin'],weather:'leaves',
+  veh:[[170,60,40],[240,200,80],[60,70,90],[230,230,225]],vehKind:'car',land:['church'],lm:'rgba(100,60,70,.8)',lmLit:'rgba(255,214,140,.9)',sunDisc:{x:.5,y:.8,r:.09,col:'255,214,150'}};
+MAPS.winter={name:'Winter',sub:'Schnee & Weihnachten',emoji:'❄️',price:700,night:true,
+  sky:['#22386c','#7a90cc','#ffd8e2'],fog:[228,234,248],fogD:72,glow:'255,228,232',clouds:'236,242,255',
+  road:'road',asphalt:['rgb(156,166,196)','rgb(72,78,98)','rgb(50,54,72)'],g:['rgb(238,242,252)','rgb(212,222,242)','rgb(188,200,228)'],sidewalk:[228,234,248],lineCol:'rgba(255,255,255,.8)',curb:'rgba(255,255,255,.96)',
+  styles:['brick','haussmann'],bc:[[152,112,102],[112,122,142],[172,142,122],[122,132,152],[162,122,112],[202,192,182],[132,112,122],[98,112,132]],
+  win:[255,216,142],win2:[255,162,92],lit:.85,hmin:3.5,hmax:9,lamp:{col:[255,216,152]},tree:'xmas',treeCols:[[34,110,64],[24,90,52],[46,130,74]],props:['snowman'],weather:'snow',snow:true,
+  veh:[[220,60,60],[240,240,246],[60,90,170],[30,30,40]],vehKind:'car',land:['church'],lm:'rgba(70,84,130,.85)',lmLit:'rgba(255,220,150,.95)'};
+const MAP_ORDER=['city','shanghai','seoul','paris','vegas','newyork','london','synth','moon','spring','summer','autumn','winter'];
 
 /* Niveau → grobes Sprachniveau (GER) */
 function cefrFor(level){

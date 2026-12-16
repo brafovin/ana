@@ -20,7 +20,7 @@ function loadProfile(){
   try{const j=JSON.parse(localStorage.getItem('lernlauf.profile.v1')||'null');if(j&&typeof j==='object')Object.assign(d,j)}catch(e){}
   const mig={classic:'max',ocean:'kai',neon:'luna',neongirl:'luna',gold:'max',king:'max',queen:'mia',robo:'max'};
   d.skins=[...new Set(d.skins.map(i=>mig[i]||i).concat(['max','mia']))].filter(i=>SKINS.some(k=>k.id===i));
-  d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.livesMode)d.livesMode='3';if(d.keySwap==null)d.keySwap='0';if(!d.skins.includes(d.skin))d.skin='max';
+  d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.livesMode)d.livesMode='3';if(d.keySwap==null)d.keySwap='0';if(!d.assist)d.assist='auto';if(!d.skins.includes(d.skin))d.skin='max';
   if(!d.maps.includes('city'))d.maps.push('city');
   if(d.proDev&&!devOn()){d.pro=0;d.proDev=false} // Gratis-Pro gilt nur im Entwicklermodus
   if(devOn()&&d.pro<=Date.now()){d.pro=Date.now()+365*864e5;d.proDev=true} // Entwicklermodus = Pro automatisch, ohne Bezahlung
@@ -178,6 +178,7 @@ const lv=$('#level');LEVELS.forEach(l=>{const o=document.createElement('option')
 lv.value=LEVELS.includes(P.level)?P.level:'5. Klasse';$('#diff').value=P.diff||'normal';
 lv.onchange=()=>{P.level=lv.value;saveProfile()};
 const chs=$('#chaser');[['random','🎲 Zufällig']].concat(CHASERS.map(c=>[c.id,c.name])).forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;chs.append(o)});chs.value=P.chaser||'random';chs.onchange=()=>{P.chaser=chs.value;saveProfile()};
+const asx=$('#assist');asx.value=P.assist||'auto';asx.onchange=()=>{P.assist=asx.value;saveProfile()};
 const lm=$('#livesMode');lm.value=P.livesMode||'3';lm.onchange=()=>{P.livesMode=lm.value;saveProfile()};
 $('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
