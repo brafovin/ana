@@ -232,6 +232,87 @@ R("Wie sagt man „Gute Nacht“?","Boa noite","Bom dia","Boa tarde","Até logo"
 R("Ergänze: „Nós ___ no Brasil.“ (morar)","moramos","moro","mora","moram","hard","nós → moramos."),
 R("Wie fragt man „Wo ist der Bahnhof?“","Onde fica a estação?","Quando é a estação?","Quem é a estação?","Como é a estação?","hard","onde = wo."),
 R("Wie lautet der Plural von „o livro“?","os livros","as livros","os livro","o livros","easy","Artikel und Nomen im Plural.")
+]},
+{re:/geschicht|römer|roemer|mittelalter|antike|ägypt|steinzeit/i,topic:'Geschichte · 5. Klasse',
+S:[
+R("Wann endete das Weströmische Reich?","476 n. Chr.","1492","800 n. Chr.","1066","hard","476 wurde der letzte weströmische Kaiser abgesetzt."),
+R("Wie heißt die Zeit der Jäger und Sammler in der Steinzeit?","Altsteinzeit","Jungsteinzeit","Bronzezeit","Eisenzeit","easy","Altsteinzeit = Jäger und Sammler."),
+R("Was machte die Menschen in der Jungsteinzeit sesshaft?","Ackerbau und Viehzucht","Buchdruck","Dampfmaschine","Schießpulver","easy","Wer Felder bestellt, bleibt an einem Ort."),
+R("Was sind Hieroglyphen?","Die Bilderschrift der alten Ägypter","Römische Zahlen","Eine Münzsorte","Ein Götterbild","easy","Hieroglyphen = Schrift im alten Ägypten."),
+R("Wofür bauten die Ägypter die Pyramiden?","Als Grabmäler für Pharaonen","Als Wohnhäuser","Als Marktplätze","Als Schulen","easy","Pyramiden waren Gräber der Pharaonen."),
+R("Wo fanden die antiken Olympischen Spiele statt?","In Olympia","In Athen","In Rom","In Sparta","easy","Namensgeber ist die Stadt Olympia."),
+R("Welcher römische Feldherr eroberte Gallien?","Gaius Julius Caesar","Augustus","Nero","Hannibal","easy","Caesar eroberte Gallien (58–51 v. Chr.)."),
+R("Wer erfand um 1450 den Buchdruck mit beweglichen Lettern?","Johannes Gutenberg","Martin Luther","Karl der Große","Albrecht Dürer","easy","Gutenberg aus Mainz."),
+R("Wie nennt man die Epoche zwischen Antike und Neuzeit?","Mittelalter","Steinzeit","Aufklärung","Industrialisierung","easy","Etwa 500 bis 1500 n. Chr."),
+R("In welchem Jahr „entdeckte“ Kolumbus Amerika?","1492","1066","1789","1914","easy","1492 erreichte Kolumbus die Karibik."),
+R("Was war ein Ritter im Mittelalter?","Ein kämpfender Adliger zu Pferd","Ein Bauer","Ein Priester","Ein Händler","easy","Ritter dienten dem Lehnsherrn im Krieg."),
+R("In welcher Stadt entstand die erste Demokratie?","Athen","Rom","Theben","Sparta","easy","Athen im 5. Jahrhundert v. Chr.")
+],
+X:[
+R("Wann begann die Französische Revolution?","1789","1815","1648","1871","hard","Sturm auf die Bastille am 14. Juli 1789."),
+R("Welches Ereignis nennt man oft den Beginn der Neuzeit?","Die Entdeckung Amerikas 1492","Der Bau der Pyramiden","Die Gründung Roms","Die Erfindung der Dampfmaschine","hard","Um 1492 beginnt für viele die Neuzeit."),
+R("Was ist eine historische Quelle?","Ein Überrest, aus dem man etwas über die Vergangenheit erfährt","Ein Fluss","Eine Zeitleiste","Ein Geschichtsfilm von heute","easy","Z. B. Urkunden, Münzen, Bauwerke."),
+R("Wie nennt man Menschen, die Geschichte erforschen?","Historiker","Geologen","Biologen","Architekten","easy","Historiker erforschen die Vergangenheit.")
+]},
+{re:/physik|optik|elektrizit|mechanik/i,topic:'Physik · 5. Klasse',
+S:[
+R("In welcher Einheit misst man die Kraft?","Newton","Watt","Joule","Pascal","easy","Einheit der Kraft: Newton (N)."),
+R("Was passiert mit Wasser bei 0 °C?","Es gefriert","Es verdampft","Es wird schwerer","Es zersetzt sich","easy","Bei 0 °C schmilzt Eis bzw. gefriert Wasser."),
+R("Bei wie viel °C siedet Wasser (normaler Luftdruck)?","100 °C","50 °C","0 °C","212 °C","easy","Siedepunkt: 100 °C."),
+R("Womit misst man die Temperatur?","Thermometer","Barometer","Voltmeter","Tachometer","easy","Thermometer = Temperatur."),
+R("Wie heißt die Einheit der Stromstärke?","Ampere","Volt","Ohm","Watt","easy","Stromstärke: Ampere (A)."),
+R("Welches Material ist ein guter elektrischer Leiter?","Kupfer","Gummi","Holz","Glas","easy","Metalle leiten Strom gut."),
+R("Welche Kraft zieht alle Körper zur Erde?","Gewichtskraft (Schwerkraft)","Magnetkraft","Reibungskraft","Federkraft","easy","Die Erde zieht Körper an."),
+R("Wie schnell ist Schall in Luft ungefähr?","340 m/s","300 000 km/s","34 m/s","3 400 m/s","hard","Etwa 340 m/s bei 20 °C."),
+R("Welche Energie hat ein fahrendes Auto?","Bewegungsenergie","Lageenergie","Kernenergie","Spannenergie","easy","Bewegte Körper haben Bewegungsenergie."),
+R("Was gilt beim Spiegel für Einfalls- und Ausfallswinkel?","Sie sind gleich groß","Der Ausfallswinkel ist doppelt so groß","Der Einfallswinkel ist halb so groß","Sie sind immer 90°","hard","Reflexionsgesetz: Einfallswinkel = Ausfallswinkel."),
+R("Was misst ein Voltmeter?","Spannung","Stromstärke","Widerstand","Temperatur","easy","Volt = Einheit der Spannung.")
+],
+X:[
+R("Wie berechnet man die Geschwindigkeit?","Strecke : Zeit","Zeit : Strecke","Strecke · Zeit","Strecke − Zeit","easy","v = s : t."),
+R("Wohin fließt Wärme von selbst?","Vom wärmeren zum kälteren Körper","Vom kälteren zum wärmeren Körper","Gar nicht","Nur im Vakuum","easy","Wärme fließt von warm nach kalt."),
+R("Welche Schaltung hat nur einen Stromweg ohne Verzweigung?","Reihenschaltung","Parallelschaltung","Wechselschaltung","Kurzschluss","hard","Reihenschaltung: alle Geräte hintereinander."),
+R("Was gibt die Gewichtskraft an?","Wie stark die Erde einen Körper anzieht","Wie groß ein Körper ist","Wie warm er ist","Wie viel Platz er braucht","hard","Gewichtskraft = Anziehung durch die Erde.")
+]},
+{re:/chemie|element|atom|säure|saeure|molekül/i,topic:'Chemie · 5. Klasse',
+S:[
+R("Welches Symbol hat Wasserstoff?","H","W","Ha","Hy","easy","H von „Hydrogenium“."),
+R("Wie lautet die chemische Formel von Wasser?","H₂O","CO₂","O₂","NaCl","easy","2 Wasserstoff + 1 Sauerstoff."),
+R("Welches Symbol hat Sauerstoff?","O","S","Ox","Sa","easy","O von „Oxygenium“."),
+R("Was ist Kochsalz chemisch?","Natriumchlorid","Kaliumnitrat","Calciumcarbonat","Natriumhydroxid","easy","NaCl."),
+R("Was entsteht, wenn Kohlenstoff verbrennt?","Kohlenstoffdioxid","Wasserstoff","Stickstoff","Helium","easy","C + O₂ → CO₂."),
+R("Wie nennt man einen Stoff aus nur einer Atomsorte?","Element","Gemisch","Lösung","Verbindung","easy","Element = reiner Stoff aus einer Atomart."),
+R("Welcher pH-Wert ist neutral?","7","0","14","1","easy","pH 7 ist neutral."),
+R("Welches Gas macht etwa 78 % der Luft aus?","Stickstoff","Sauerstoff","Kohlenstoffdioxid","Argon","easy","Luft: ca. 78 % Stickstoff, 21 % Sauerstoff."),
+R("Welches Metall rostet?","Eisen","Gold","Silber","Platin","easy","Eisen reagiert mit Sauerstoff und Wasser."),
+R("Welches Symbol hat Natrium?","Na","N","Ni","No","hard","Na von „Natrium“."),
+R("Welche Farbe nimmt Lackmus in Säure an?","Rot","Blau","Grün","Gelb","hard","Säuren färben Lackmus rot.")
+],
+X:[
+R("Wie lautet die Formel von Kohlenstoffdioxid?","CO₂","CO","C₂O","O₂C","easy","Ein C, zwei O."),
+R("Was befindet sich im Atomkern?","Protonen und Neutronen","Nur Elektronen","Ionen","Moleküle","hard","Elektronen kreisen in der Hülle."),
+R("Wie gewinnt man Salz aus Salzwasser zurück?","Durch Eindampfen","Durch Sieben","Mit einem Magneten","Durch Filtrieren","easy","Wasser verdampft, Salz bleibt."),
+R("Wie viele Elektronen hat ein neutrales Sauerstoffatom?","8","6","16","2","hard","Ordnungszahl 8 = 8 Protonen = 8 Elektronen.")
+]},
+{re:/informatik|computer|programmier|coding|algorithm|scratch/i,topic:'Informatik · 5. Klasse',
+S:[
+R("Wofür steht CPU?","Prozessor – das „Gehirn“ des Computers","Bildschirm","Speicherkarte","Tastatur","easy","Central Processing Unit."),
+R("Wie viele Bit hat ein Byte?","8","4","16","2","easy","1 Byte = 8 Bit."),
+R("Welche Ziffern kennt das Binärsystem?","0 und 1","0 bis 9","1 bis 10","A bis F","easy","Binär = Zweiersystem."),
+R("Was ist ein Algorithmus?","Eine Schritt-für-Schritt-Anleitung zur Lösung","Ein Computervirus","Eine Webseite","Ein Gerät","easy","Genaue Handlungsvorschrift."),
+R("Wofür steht WWW?","World Wide Web","Wide World Window","Web With Wires","World Web Wire","easy","Das Netz aus Webseiten."),
+R("Was macht ein sicheres Passwort aus?","Lang, mit Zahlen und Sonderzeichen","1234","Dein Vorname","qwertz","easy","Lang und schwer zu erraten."),
+R("Wie nennt man schädliche Programme?","Schadsoftware (Malware)","Browser","Betriebssystem","Treiber","easy","Malware schadet dem Rechner."),
+R("Welche Dezimalzahl ist die Binärzahl 1010?","10","5","12","20","hard","8 + 2 = 10."),
+R("Wofür nutzt man eine Schleife im Programm?","Um Anweisungen zu wiederholen","Um das Programm zu beenden","Um Dateien zu löschen","Um zu speichern","easy","Schleife = Wiederholung."),
+R("Was speichert der Arbeitsspeicher (RAM)?","Daten, die gerade gebraucht werden","Alle Dateien für immer","Nur Fotos","Nur Passwörter","easy","RAM ist flüchtig."),
+R("Welches Gerät ist ein Eingabegerät?","Tastatur","Monitor","Lautsprecher","Drucker","easy","Eingabe: Tastatur, Maus, Mikrofon.")
+],
+X:[
+R("Wie viele verschiedene Werte kann 1 Byte darstellen?","256","8","128","100","hard","2⁸ = 256."),
+R("Was macht eine Variable?","Sie speichert einen Wert","Sie löscht Programme","Sie zeichnet Bilder","Sie startet den PC","easy","Variablen sind Speicherplätze mit Namen."),
+R("Was bedeutet „wenn … dann …“ im Programm?","Eine Bedingung","Eine Schleife","Ein Fehler","Ein Kommentar","easy","if-Anweisung."),
+R("Wie heißt die Adresse einer Webseite?","URL","CPU","USB","RAM","easy","Uniform Resource Locator.")
 ]}];
 function bankFor(topic,notes){
   const t=(topic+' '+notes).toLowerCase();

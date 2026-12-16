@@ -176,12 +176,33 @@ $('#btnKeys').onclick=openControls;
 /* ---------- Niveau / Schwierigkeit / Chips ---------- */
 const lv=$('#level');LEVELS.forEach(l=>{const o=document.createElement('option');o.value=o.textContent=l;lv.append(o)});
 lv.value=LEVELS.includes(P.level)?P.level:'5. Klasse';$('#diff').value=P.diff||'normal';
-lv.onchange=()=>{P.level=lv.value;saveProfile()};
+lv.onchange=()=>{P.level=lv.value;saveProfile();renderChips()};
 const chs=$('#chaser');[['random','🎲 Zufällig']].concat(CHASERS.map(c=>[c.id,c.name])).forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;chs.append(o)});chs.value=P.chaser||'random';chs.onchange=()=>{P.chaser=chs.value;saveProfile()};
 const asx=$('#assist');asx.value=P.assist||'auto';asx.onchange=()=>{P.assist=asx.value;saveProfile()};
 const lm=$('#livesMode');lm.value=P.livesMode||'3';lm.onchange=()=>{P.livesMode=lm.value;saveProfile()};
 $('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
-document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
+/* ---------- Fächer je Stufe ---------- */
+const SUBJ={
+  kita:[['🎨','Farben und Formen'],['🔢','Zählen und Zahlen bis 10'],['🐶','Tiere und ihre Laute'],['🔤','Buchstaben und Wörter'],['🚦','Verkehr und Sicherheit'],['🍎','Gesundes Essen'],['🌦️','Jahreszeiten und Wetter'],['🧍','Mein Körper'],['🎵','Lieder und Musik']],
+  prim:[['📖','Deutsch'],['➗','Mathe'],['🌳','Sachunterricht'],['🇬🇧','Englisch'],['🎵','Musik'],['🎨','Kunst'],['⚽','Sport'],['🕊️','Religion / Ethik'],['🚲','Verkehrserziehung'],['✂️','Werken / Textiles Gestalten']],
+  sek:[['📖','Deutsch'],['➗','Mathe'],['🇬🇧','Englisch'],['🧬','Biologie'],['⚗️','Chemie'],['⚡','Physik'],['🏛️','Geschichte'],['🗺️','Erdkunde / Geografie'],['🏛️','Politik / Sozialkunde'],['🕊️','Religion / Ethik'],['🎨','Kunst'],['🎵','Musik'],['⚽','Sport'],['💻','Informatik'],['💶','Wirtschaft'],['🛠️','Technik'],['🏠','Hauswirtschaft / Ernährung']],
+  ober:[['📖','Deutsch / Literatur'],['➗','Mathematik'],['🇬🇧','Englisch'],['🧬','Biologie'],['⚗️','Chemie'],['⚡','Physik'],['🏛️','Geschichte'],['🗺️','Geografie'],['🏛️','Politik / Sozialkunde'],['💶','Wirtschaft / BWL'],['🧠','Psychologie'],['🤔','Philosophie'],['💻','Informatik'],['🎨','Kunst'],['🎵','Musik'],['🕊️','Religion / Ethik'],['👶','Pädagogik'],['📊','Statistik / Stochastik']],
+  beruf:[['💶','Betriebswirtschaft'],['🧾','Rechnungswesen'],['⚖️','Recht'],['🏢','Wirtschaft und Verwaltung'],['🏛️','Politik / Gesellschaft'],['📖','Deutsch'],['🇬🇧','Englisch'],['➗','Mathe'],['🛠️','Fachtheorie / Technik'],['🦺','Arbeitssicherheit']],
+  uni:[['💻','Informatik'],['💶','BWL'],['📈','VWL'],['⚖️','Jura'],['🩺','Medizin'],['🧠','Psychologie'],['⚡','Physik'],['⚗️','Chemie'],['🧬','Biologie'],['➗','Mathematik (Analysis, Lineare Algebra)'],['📊','Statistik'],['🏛️','Geschichte'],['🤔','Philosophie'],['⚙️','Maschinenbau'],['🔌','Elektrotechnik'],['🏗️','Bauingenieurwesen']]
+};
+const LANGS=['Spanisch','Englisch','Französisch','Russisch','Portugiesisch','Italienisch','Latein','Türkisch','Japanisch','Chinesisch','Koreanisch','Arabisch','Polnisch'];
+function subjGroup(l){
+  if(/Kindergarten/i.test(l))return'kita';if(/Uni|Hochschule/i.test(l))return'uni';if(/Berufsschule|Ausbildung/i.test(l))return'beruf';
+  const n=+((/(\d+)\./.exec(l)||[])[1]||5);return n<=4?'prim':n<=10?'sek':'ober';
+}
+function renderChips(){
+  const g=subjGroup($('#level').value||P.level),box=$('#subjChips'),lb=$('#langChips');box.replaceChildren();lb.replaceChildren();
+  const add=(root,label,text)=>{const b=el('button','cp',label);b.type='button';b.onclick=()=>{$('#topic').value=text};root.append(b)};
+  SUBJ[g].forEach(([e,n])=>add(box,e+' '+n,n));
+  add(box,'🎲 Gemischt (alle Fächer)','Gemischt: Fragen aus allen Fächern dieser Stufe');
+  if(g!=='kita')LANGS.forEach(n=>add(lb,n,n+' lernen: Vokabeln und Grammatik'));
+  else add(lb,'Erste Wörter Englisch','Englisch: erste Wörter, Farben, Tiere, Zahlen');
+}
 
 function devSync(){
   const on=devOn();$('#devBar').classList.toggle('hidden',!on);
@@ -194,4 +215,4 @@ $('#btnDevPro').onclick=()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.
 $('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;saveProfile()}refreshTop();applyCaps();devSync()};
 let logoTaps=0,logoT=0;
 document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;const on=!devOn();setDev(on);if(on){P.pro=Date.now()+365*864e5;P.proDev=true}else if(P.proDev){P.pro=0;P.proDev=false}saveProfile();devSync();refreshTop();applyCaps();modal({e:on?'⭐':'🔒',t:on?'Pro aktiv (Entwickler)':'Entwicklermodus aus',p:on?'Du hast jetzt Pro ohne Bezahlung: keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.':'Pro ist wieder aus.',btns:[{b:'OK'}]})}};
-refreshTop();applyCaps();devSync();
+renderChips();refreshTop();applyCaps();devSync();

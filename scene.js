@@ -215,7 +215,7 @@ const STY={
   jpsign(b){
     STY.brick(b);
     const{X0,X1,Yt,Yb,w,fl,nf,za}=b;if(fl<10)return;
-    const SC=['#e63946','#ffd23f','#2ec4b6','#ff4d9a','#6c5ce7','#ffffff','#ff8a3d','#3ec6e0'],ns=2+Math.floor(hsh(b.seed*3)*2);
+    const SC=['#e63946','#ffd23f','#2ec4b6','#ff4d9a','#6c5ce7','#ffffff','#ff8a3d','#3ec6e0'],nn=b.seed>>1,ns=(nn%8)===((b.seed&1)?2:6)?1:0; // nur ein Schild pro Seite, versetzt
     for(let k=0;k<ns;k++){
       const sw=fl*.46,sh=fl*(1.3+hsh(b.seed*5+k)*1.5),sx=k%2?X1-sw*(1+k*.45)-w*.02:X0+w*.03+k*sw*1.15,sy=Yb-fl*(2.0+hsh(b.seed*7+k)*Math.max(.5,(nf-2)))-sh*.2,col=SC[Math.floor(hsh(b.seed*9+k)*SC.length)],hc=hx(col);
       glow(sx+sw/2,sy+sh/2,sh*.7,[hc[0],hc[1],hc[2]],.22);
@@ -736,9 +736,9 @@ function drawBuildings(){
       else drawTree(n%2?1:-1,zt,n)}
     {const m2=((n%12)+12)%12,sp2=M.sparseProps&&M.sparseProps[m2];if(sp2)drawProp(sp2[0],sp2[1],PZ+n*SP-G.D+SP*.45,n+11)}
     if(M.gates&&M.gates.includes(((n%12)+12)%12))drawTorii(PZ+n*SP-G.D+SP*.3);
-    if(M.lanternStrings&&n%3===1)drawLanternString(PZ+n*SP-G.D+SP*.55,n);
-    if(M.props&&hsh(n*23)<.75)drawProp(M.props[n%M.props.length],n%2?-1:1,PZ+n*SP-G.D+SP*.45,n);
-    if(M.props&&hsh(n*29)<.5)drawProp(M.props[(n+1)%M.props.length],n%2?1:-1,PZ+n*SP-G.D+SP*.85,n+5);
+    if(M.lanternStrings&&n%4===1)drawLanternString(PZ+n*SP-G.D+SP*.55,n);
+    if(M.props&&hsh(n*23)<(M.propDensity!=null?M.propDensity:.75))drawProp(M.props[n%M.props.length],n%2?-1:1,PZ+n*SP-G.D+SP*.45,n);
+    if(M.props&&hsh(n*29)<(M.propDensity!=null?M.propDensity*.5:.5))drawProp(M.props[(n+1)%M.props.length],n%2?1:-1,PZ+n*SP-G.D+SP*.85,n+5);
     if(M.road!=='dust'&&M.road!=='neon'){
       if((M.crowd||M.busy)&&hsh(n*41+3)<.6){const side=hsh(n*43)<.5?1:-1,zp=PZ+n*SP-G.D+SP*hsh(n*47);drawPed(side*(2.05+hsh(n*53)*.5),zp,n+7)}
       if(hsh(n*5+1)<((M.crowd||M.busy)?.95:.75)){const side=hsh(n*9)<.5?-1:1,zp=PZ+n*SP-G.D+SP*hsh(n*3);drawPed(side*(2.1+hsh(n*11)*.45),zp,n)}

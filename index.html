@@ -206,22 +206,10 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
    <h2>1 · Thema eingeben</h2>
    <p class="hint">Schreib einfach, was du lernen willst – das Spiel erstellt die Fragen selbst.</p>
    <input id="topic" class="tin" type="text" maxlength="120" placeholder="z. B. Deutsch – Wortarten &amp; Rechtschreibung" autocomplete="off">
-   <div class="chips">
-    <button class="cp" data-t="Deutsch: Wortarten, Satzglieder, Rechtschreibung">Deutsch</button>
-    <button class="cp" data-t="Mathe: Brüche, Dezimalzahlen, Geometrie">Mathe</button>
-    <button class="cp" data-t="Biologie: Wirbeltiere, Pflanzen, Ökosystem">Biologie</button>
-    <button class="cp" data-t="Erdkunde: Karten, Länder, Klimazonen">Erdkunde</button>
-    <button class="cp" data-t="Geschichte: wichtige Epochen und Ereignisse">Geschichte</button>
-    <button class="cp" data-t="Physik: Kräfte, Energie, Elektrizität">Physik</button>
-   </div>
-   <p class="hint" style="margin:12px 0 0">🗣️ Sprachen lernen</p>
-   <div class="chips">
-    <button class="cp" data-t="Spanisch lernen: Vokabeln und Grammatik">Spanisch</button>
-    <button class="cp" data-t="Englisch lernen: Vokabeln und Grammatik">Englisch</button>
-    <button class="cp" data-t="Französisch lernen: Vokabeln und Grammatik">Französisch</button>
-    <button class="cp" data-t="Russisch lernen: Vokabeln und Grammatik">Russisch</button>
-    <button class="cp" data-t="Portugiesisch lernen: Vokabeln und Grammatik">Portugiesisch</button>
-   </div>
+   <p class="hint" style="margin:10px 0 4px" id="subjHint">📚 Alle Fächer für deine Stufe (wechselt mit „Niveau“ weiter unten)</p>
+   <div class="chips" id="subjChips"></div>
+   <p class="hint" style="margin:12px 0 4px">🗣️ Sprachen lernen</p>
+   <div class="chips" id="langChips"></div>
   </div>
 
   <div class="card">
@@ -424,7 +412,6 @@ const drop=$('#drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
 document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?e.clipboardData.files:[])];if(fs.length&&!$('#menu').classList.contains('hidden'))addFiles(fs)});
-document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
 $('#nA').oninput=e=>$('#nAv').textContent=e.target.value;
 $('#nB').oninput=e=>$('#nBv').textContent=e.target.value;
 
@@ -482,7 +469,7 @@ async function callAI(prompt,blobs,opts){
   if(!r.ok){let m='';try{m=(await r.json()).error}catch(e){}throw new Error(m||'Server-Fehler '+r.status+'. Ist die Funktion /api/generate mit ANTHROPIC_API_KEY auf Vercel eingerichtet?')}
   return(await r.json()).text||'';
 }
-const LANGRE=/spanisch|englisch|französ|franzoes|russisch|portugies|sprache|latein|italienisch|türkisch/i;
+const LANGRE=/spanisch|englisch|französ|franzoes|russisch|portugies|sprache|latein|italienisch|türkisch|tuerkisch|japanisch|chinesisch|koreanisch|arabisch|polnisch|niederländisch|griechisch|schwedisch|ukrainisch/i;
 const keyOf=(t,n)=>((t||n||'fotos')+'').toLowerCase().trim().replace(/\s+/g,' ').slice(0,60)||'fotos';
 async function generate(){
   const err=$('#menuErr');err.replaceChildren();
