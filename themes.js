@@ -167,12 +167,12 @@ MAPS.spain={name:'Spanien',sub:'Día de Muertos – Fest der Toten',emoji:'💀'
   sparseProps:{2:['calavera',-1],5:['taberna',1],8:['calavera',1],11:['taberna',-1]},picado:true,pedList:'muertos',busy:true,
   weather:'petals',petalCols:['#ff9a1f','#ffb84a','#ffd23f','#ff7a2a'],
   veh:[[200,50,40],[250,230,120],[40,60,120],[240,240,236]],vehKind:'car',land:['sagrada'],lm:'rgba(90,50,100,.85)',lmLit:'rgba(255,200,130,.95)',sunDisc:{x:.62,y:.32,r:.06,col:'255,246,226'}};
-MAPS.safrica={name:'Südafrika',sub:'Kapstadt & Pinguine',emoji:'🦒',price:800,
-  sky:['#1f78d8','#7cc0f0','#ffe9c0'],fog:[255,236,200],fogD:88,glow:'255,236,190',clouds:'255,252,244',
-  road:'road',asphalt:['rgb(192,172,152)','rgb(100,94,98)','rgb(74,68,74)'],g:['rgb(216,198,142)','rgb(176,146,90)','rgb(134,108,66)'],sidewalk:[224,208,182],lineCol:'rgba(255,255,255,.9)',curb:'rgba(255,255,255,.9)',
-  styles:['med'],medStyle:'cape',shutter:'#ffffff',bc:[[240,120,150],[250,200,60],[90,190,200],[140,200,110],[240,140,70],[150,130,220],[250,240,230],[230,90,90]],
-  win:[255,236,180],lit:.3,hmin:3.5,hmax:7,lamp:{col:[255,230,170]},tree:'jacaranda',treeCols:[[170,120,220],[196,150,240],[140,90,200],[216,180,250]],props:['protea','penguin','braai'],
-  veh:[[250,200,60],[240,240,236],[200,60,50],[60,140,200]],vehKind:'car',land:['tablemtn'],lm:'rgba(100,120,150,.7)',lmLit:'rgba(255,236,190,.9)',sunDisc:{x:.7,y:.45,r:.1,col:'255,248,224'},sunny:true,birds:true};
+MAPS.safrica={name:'Südafrika',sub:'Safari – nur Tiere & Natur',emoji:'🦒',price:800,nature:true,
+  sky:['#2a78d8','#86c4ee','#ffe2a8'],fog:[255,232,190],fogD:95,glow:'255,226,170',clouds:'255,248,236',
+  road:'dirt',g:['rgb(236,214,146)','rgb(176,156,84)','rgb(126,110,58)'],sidewalk:null,curb:'rgba(0,0,0,0)',lineCol:'rgba(0,0,0,0)',
+  styles:['med'],medStyle:'cape',bc:[[240,120,150]],win:[255,236,180],lit:0,hmin:3.5,hmax:7,lamp:null,
+  tree:'acacia',treeCols:[[118,152,62],[146,172,72],[96,134,52],[170,184,84]],props:['zebra','giraffe','elephant','springbok','lion','rhino','meerkat'],propDensity:.62,birds:true,sunny:true,
+  veh:[[250,200,60]],vehKind:'car',land:['tablemtn'],lm:'rgba(100,120,150,.7)',lmLit:'rgba(255,236,190,.9)',sunDisc:{x:.68,y:.4,r:.11,col:'255,246,214'}};
 const MAP_ORDER=['city','shanghai','seoul','paris','vegas','newyork','london','synth','moon','spring','summer','autumn','winter','japan','italy','spain','safrica'];
 
 /* Niveau → grobes Sprachniveau (GER) */
