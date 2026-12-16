@@ -157,7 +157,7 @@ MAPS.italy={name:'Italien',sub:'Pizza & Spaghetti',emoji:'🍕',price:800,
   sky:['#3d86e8','#9ccaf5','#ffe7b8'],fog:[255,232,196],fogD:84,glow:'255,236,190',clouds:'255,250,240',
   road:'cobble',asphalt:['rgb(210,188,156)','rgb(126,114,108)','rgb(100,90,88)'],g:['rgb(214,200,150)','rgb(150,136,96)','rgb(110,100,70)'],sidewalk:[216,198,166],lineCol:'rgba(255,255,255,.7)',curb:'rgba(255,255,255,.8)',
   styles:['med','med','med','haussmann'],medStyle:'italy',shutter:'#4a7a4a',bc:[[232,184,120],[222,150,96],[240,214,160],[214,120,84],[236,200,140],[226,170,110],[200,136,90],[244,224,176]],
-  win:[255,220,150],lit:.35,hmin:4,hmax:8,lamp:{col:[255,222,160],ornate:true},tree:'cypress',treeCols:[[28,72,44],[38,92,56],[22,60,38]],props:['spaghetti','pizza','vespa'],
+  win:[255,220,150],lit:.35,hmin:4,hmax:8,lamp:{col:[255,222,160],ornate:true},tree:'cypress',treeCols:[[28,72,44],[38,92,56],[22,60,38]],props:['vespa'],propDensity:.3,sparseProps:{3:['pizzeria',-1],9:['trattoria',1]},
   veh:[[240,240,236],[200,50,50],[60,110,170],[240,200,70]],vehKind:'car',land:['colosseum','pisa'],lm:'rgba(140,100,90,.75)',lmLit:'rgba(255,220,160,.9)',sunDisc:{x:.6,y:.5,r:.09,col:'255,244,214'},sunny:true,birds:true};
 MAPS.spain={name:'Spanien',sub:'Paella & Sonne',emoji:'💃',price:800,
   sky:['#2c7fe6','#86bff2','#fff0c8'],fog:[255,238,206],fogD:88,glow:'255,236,190',clouds:'255,252,244',

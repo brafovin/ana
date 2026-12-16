@@ -78,7 +78,8 @@ function hand(c,u,x,y,sc,col,side){
 }
 /* ---------- Mensch (von hinten) ---------- */
 function paintHuman(c,u,sp,o){
-  o=o||{};const ph=o.ph||0,air=!!o.air,tm=o.t||0,Hh=sp.h,f=sp.build==='f'||sp.f,hero=sp.build==='hero';
+  o=o||{};const ph=o.ph||0,air=!!o.air,tm=o.t||0,Hh=sp.h,f=sp.build==='f'||sp.f,hero=sp.build==='hero',sit=!!o.sit;
+  if(sit){c.save();c.translate(0,.2*Hh*u)} // sitzende Figur: Beine weglassen, Körper tiefer
   const sw=Math.sin(ph),sw2=Math.sin(ph+Math.PI),bob=air?0:Math.abs(Math.cos(ph))*.022*Hh;
   const shW=(f?.2:hero?(sp.wide?.34:.29):.255)*Hh,waist=(f?.14:hero?.17:.19)*Hh,hipW=(f?.19:.17)*Hh;
   const yS=.82*Hh+bob,yW=.62*Hh+bob,yH=.5*Hh+bob;
@@ -88,7 +89,7 @@ function paintHuman(c,u,sp,o){
   /* Bodenkontakt (weicher Schatten übernimmt die Szene) */
   /* Beine */
   const botCol=sp.botType==='jeans'?bot:sp.botType==='hero'||sp.botType==='astro'?bot:bot;
-  for(const[dx,a]of[[-1,sw],[1,sw2]]){
+  for(const[dx,a]of(sit?[]:[[-1,sw],[1,sw2]])){
     const lift=air?(dx<0?.2:.1)*Hh:Math.max(0,a)*.22*Hh;
     const hx0=dx*hipW*.28,kx=dx*hipW*.3,fx=dx*hipW*.32;
     const hipY=yH,kneeY=.28*Hh+lift*.35+bob*.4,footY=.045*Hh+lift;
@@ -115,7 +116,7 @@ function paintHuman(c,u,sp,o){
     c.fillStyle='rgba(255,255,255,.28)';c.fillRect(U(sx-.026*Hh),-U(sy+.045*Hh),U(.052*Hh),U(.008*Hh));c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=Math.max(1,u*.004);c.beginPath();c.moveTo(U(sx-.05*Hh),-U(sy+.008*Hh));c.lineTo(U(sx+.05*Hh),-U(sy+.008*Hh));c.stroke();
     if(lift>.02*Hh){c.fillStyle=shade(sp.sole,.8);c.beginPath();c.ellipse(U(sx),-U(sy-.012*Hh),U(.048*Hh),U(.018*Hh),0,0,7);c.fill()}
   }
-  if(sp.botType==='skirt'){
+  if(sp.botType==='skirt'&&!sit){
     const swy=Math.sin(ph)*.012*Hh,g=c.createLinearGradient(-U(hipW),0,U(hipW),0);g.addColorStop(0,shade(bot,.6));g.addColorStop(.4,shade(bot,1.1));g.addColorStop(1,shade(bot,.55));
     c.fillStyle=g;c.beginPath();const hem=sp.long?.1:.37;c.moveTo(-U(waist*.5),-U(yW-.02*Hh));c.lineTo(-U(hipW*(sp.long?.75:.9)+swy),-U(hem*Hh));c.quadraticCurveTo(0,-U((hem-.03)*Hh),U(hipW*(sp.long?.75:.9)+swy),-U(hem*Hh));c.lineTo(U(waist*.5),-U(yW-.02*Hh));c.closePath();c.fill();
     c.strokeStyle=shade(bot,.5,.5);c.lineWidth=Math.max(1,u*.006);c.beginPath();for(let i=-2;i<=2;i++){c.moveTo(U(i*hipW*.2),-U(yW-.04*Hh));c.lineTo(U(i*hipW*.34),-U(.36*Hh))}c.stroke();
@@ -221,6 +222,7 @@ function paintHuman(c,u,sp,o){
   if(sp.tiara){c.fillStyle='#e8c53a';c.beginPath();c.moveTo(-U(hr*.6),-U(hy0+hv*.95));c.lineTo(0,-U(hy0+hv*1.45));c.lineTo(U(hr*.6),-U(hy0+hv*.95));c.closePath();c.fill()}
   if(sp.tie&&sp.topType==='suit'){c.fillStyle=sp.tie;c.beginPath();c.moveTo(U(shW*.2),-U(yS-.01*Hh));c.quadraticCurveTo(U(shW*.5+Math.sin(tm*8)*.03*Hh),-U(yS-.05*Hh),U(shW*.62),-U(yS-.02*Hh+Math.sin(tm*9)*.03*Hh));c.lineTo(U(shW*.3),-U(yS-.04*Hh));c.closePath();c.fill()}
   c.restore();
+  if(sit)c.restore();
 }
 
 /* ---------- Tiere (von hinten, galoppierend) ---------- */
