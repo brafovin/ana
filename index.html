@@ -562,7 +562,7 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
    Spiel-Zustand
 ========================================================= */
 const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,VBASE=13,LOCK=26;
-const GAP_MIN=8,GAP_MAX=13; // Sekunden Laufzeit zwischen zwei Fragen
+const GAP_MIN=6,GAP_MAX=9; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
 let G=null;
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),panel=$('#panel');
@@ -610,9 +610,9 @@ function spawnObstacle(){
   const o={type:t,target:G.lane,final:!move,vis:move?0:1,pos:G.D+rnd(GAP_MIN,GAP_MAX)*VBASE+ASK_DIST,depth:move?4.5:.5,state:'approach',smashed:0,acted:false,hit:false,q:null};
   G.obs.push(o);G.cur=o;
   genCoins(G.D+18,o.pos-ASK_DIST-10);
-  genHazards(G.D+26,o.pos-ASK_DIST-LOCK-6);
+  genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
   G.coins=G.coins.filter(c=>!G.haz.some(h=>c.pos>h.pos-7&&c.pos<h.pos+h.depth+3));
-  if(G.lives<3&&Math.random()<.65){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
+  if(G.lives<3&&Math.random()<.85){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
 }
 /* Zusatz-Hindernisse ohne Frage: ausweichen, springen oder gleiten */
 function genHazards(from,to){
@@ -620,13 +620,13 @@ function genHazards(from,to){
   while(pos<to){
     const r=Math.random();let type,lanes;
     const free=Math.floor(Math.random()*3);
-    if(r<.26){type='block';lanes=[Math.floor(Math.random()*3)]}
-    else if(r<.46){type='block';lanes=[0,1,2].filter(x=>x!==free)}
-    else if(r<.66){type='low';lanes=[0,1,2]}
-    else if(r<.8){type='low';lanes=[0,1,2].filter(x=>x!==free)}
+    if(r<.22){type='block';lanes=[Math.floor(Math.random()*3)]}
+    else if(r<.4){type='block';lanes=[0,1,2].filter(x=>x!==free)}
+    else if(r<.62){type='low';lanes=[0,1,2]}
+    else if(r<.78){type='low';lanes=[0,1,2].filter(x=>x!==free)}
     else{type='high';lanes=[0,1,2]}
     G.haz.push({pos,type,lanes,depth:type==='block'?3.2:.5,hit:false});
-    pos+=rnd(1.5,2.6)*VBASE;
+    pos+=rnd(.95,1.7)*VBASE;
   }
 }
 function loseLife(){
