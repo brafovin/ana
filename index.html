@@ -940,7 +940,7 @@ function resize(){
   const r=stage.getBoundingClientRect();if(!r.width)return;
   DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;Hc=r.height;
   cv.width=Math.round(W*DPR);cv.height=Math.round(Hc*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
-  baseFocal=Math.min(1.04*Hc,.98*W);focal=baseFocal;hy=.80*Hc-CAMH*focal/PZ;
+  baseFocal=Math.min(1.04*Hc,.98*W);focal=baseFocal;hy=.73*Hc-CAMH*focal/PZ;
 }
 window.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);

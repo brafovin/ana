@@ -579,18 +579,24 @@ function drawPlayer(){
 }
 function drawChaser(){
   if(G.chZ<1.6)return;
-  const sp=G.chaserSp,z=G.chZ,s=focal/z,u=s*.9;
-  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.04;if(G.state==='caught')wx=(G.laneX-1)*LANE;
+  const sp=G.chaserSp,caught=G.state==='caught',pu=focal/PZ,playerGy=hy+CAMH*pu;
+  const lvl=G.lives<=0?3:Math.min(3,Math.max(1,G.heat));
+  /* Wie bei Subway Surfers: Der Verfolger läuft klein am unteren Bildrand hinter dem Läufer und hält Abstand.
+     Mit jedem Fehler wird er etwas größer (= näher). Erst beim Erwischtwerden greift er zu. */
+  const hFrac=[.2,.23,.26][lvl-1];
+  let u=hFrac*Hc/sp.h,gy=Hc*.99+(1-clamp(G.chA==null?1:G.chA,0,1))*Hc*.12-G.lunge*Hc*.025;
+  if(caught){const k=clamp(G.caughtT/1.2,0,1);u=u+(pu*1.02-u)*k;gy=gy+(playerGy+3-gy)*k}
+  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.03;if(caught)wx=(G.laneX-1)*LANE;
   wx=clamp(wx,-1.45,1.45);
-  const X=PX(wx,z),gy=hy+CAMH*s+(G.state==='caught'?Math.sin(G.caughtT*20)*2:0);
-  ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(X,gy,.4*u,.1*u,0,0,7);ctx.fill();
+  const X=W/2+(wx-camX)*pu;
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(X,gy,.38*u,.09*u,0,0,7);ctx.fill();
   ctx.globalAlpha=clamp(G.chA==null?1:G.chA,0,1);
-  sprite(X,gy,u,sp.h+.2,sx=>{if(G.lunge>0){sx.rotate(-.12*G.lunge);sx.scale(1+.08*G.lunge,1)}paintHuman(sx,u,sp,{ph:G.chPh+(G.lunge>0?1.5:0),t:tNow,air:G.lunge>.5})},0);
+  sprite(X,gy,u,sp.h+.2,sx=>{if(G.lunge>0){sx.rotate(-.1*G.lunge);sx.scale(1+.06*G.lunge,1)}paintHuman(sx,u,sp,{ph:G.chPh+(G.lunge>0?1.5:0),t:tNow,air:G.lunge>.5})},0);
   ctx.globalAlpha=1;
   if(G.sayT>0&&G.say){
-    const fs=clamp(u*.1,11,19),a=clamp(G.sayT/.4,0,1);
+    const fs=clamp(Hc*.03,11,17),a=clamp(G.sayT/.4,0,1);
     ctx.globalAlpha=a;ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    const tw=ctx.measureText(G.say).width+fs*1.2,bx=clamp(X,tw/2+6,W-tw/2-6),by=Math.max(fs*3.2,gy-(sp.h+.35)*u);
+    const tw=ctx.measureText(G.say).width+fs*1.2,bx=clamp(X+(X<W/2?tw*.45:-tw*.45),tw/2+6,W-tw/2-6),by=Math.max(fs*3.2,gy-sp.h*u-fs*1.4);
     ctx.fillStyle='rgba(255,255,255,.96)';rr(bx-tw/2,by-fs*.9,tw,fs*1.8,fs*.5);ctx.fill();
     ctx.beginPath();ctx.moveTo(X-fs*.3,by+fs*.9);ctx.lineTo(X+fs*.3,by+fs*.9);ctx.lineTo(X,by+fs*1.5);ctx.fill();
     ctx.fillStyle='#1b1030';ctx.fillText(G.say,bx,by+1);ctx.globalAlpha=1;
@@ -695,7 +701,7 @@ function render(){
   tNow=performance.now()/1000;
   const sp=clamp(G.speed/VBASE,0,1.1);
   focal=baseFocal*(1+.045*sp+(G.zoom||0));
-  hy=.80*Hc-CAMH*focal/PZ+Math.sin(G.run*2)*1.4*sp*(G.jumpT<0?1:0);
+  hy=.73*Hc-CAMH*focal/PZ+Math.sin(G.run*2)*1.4*sp*(G.jumpT<0?1:0);
   ctx.save();
   if(G.shake>0)ctx.translate(rnd(-1,1)*G.shake*14,rnd(-1,1)*G.shake*14);
   drawSky();drawGround();drawBuildings();
