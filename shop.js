@@ -18,9 +18,9 @@ const LEVELS=['Kindergarten','1. Klasse','2. Klasse','3. Klasse','4. Klasse','5.
 function loadProfile(){
   const d={coins:0,skins:['max','mia'],skin:'max',maps:['city'],map:'city',level:'5. Klasse',diff:'normal',pro:0,proDev:false,usage:{day:'',runs:0,topics:[]}};
   try{const j=JSON.parse(localStorage.getItem('lernlauf.profile.v1')||'null');if(j&&typeof j==='object')Object.assign(d,j)}catch(e){}
-  const mig={classic:'max',ocean:'kai',neon:'neongirl',gold:'king'};
+  const mig={classic:'max',ocean:'kai',neon:'luna',neongirl:'luna',gold:'max',king:'max',queen:'mia',robo:'max'};
   d.skins=[...new Set(d.skins.map(i=>mig[i]||i).concat(['max','mia']))].filter(i=>SKINS.some(k=>k.id===i));
-  d.skin=mig[d.skin]||d.skin;if(!d.skins.includes(d.skin))d.skin='max';
+  d.skin=mig[d.skin]||d.skin;if(!d.chaser)d.chaser='random';if(!d.skins.includes(d.skin))d.skin='max';
   if(!d.maps.includes('city'))d.maps.push('city');
   if(d.proDev&&!devOn()){d.pro=0;d.proDev=false} // Gratis-Pro gilt nur im Entwicklermodus
   return d;
@@ -114,17 +114,19 @@ $('#nA').oninput=e=>{const cap=maxQ();if(+e.target.value+ +$('#nB').value>cap)$(
 $('#nB').oninput=e=>{const cap=maxQ();if(+e.target.value+ +$('#nA').value>cap)$('#nA').value=Math.max(0,cap-e.target.value);applyCaps()};
 
 /* ---------- Shop ---------- */
-let shopTab='skins';
+let shopTab='skins',skinCat='human';
+const CATS=[['human','🧑 Menschen'],['hero','🦸 Helden'],['animal','🐾 Tiere']];
 function openShop(tab){if(tab)shopTab=tab;show('shop');renderShop();$('#shop').scrollTop=0}
 function needCoins(price){modal({e:'🪙',t:'Zu wenig Coins',p:'Dir fehlen '+(price-P.coins)+' Coins. Sammle sie beim Rennen: Wechsle die Spur mit ← → (Wischen oder Tippen links/rechts).',btns:[{b:'OK'}]})}
 function renderShop(){
   $('#tabSkins').classList.toggle('on',shopTab==='skins');$('#tabMaps').classList.toggle('on',shopTab==='maps');
   const B=$('#shopBody');B.replaceChildren();refreshTop();
   if(shopTab==='skins'){
-    SKINS.forEach(sk=>{
+    const bar=el('div','catbar');CATS.forEach(([id,lb])=>{const b=el('button','tab'+(skinCat===id?' on':''),lb);b.onclick=()=>{skinCat=id;renderShop()};bar.append(b)});B.append(bar);
+    SKINS.filter(sk=>sk.cat===skinCat).forEach(sk=>{
       const card=el('div','scard'+(P.skin===sk.id?' on':''));
       const cv=document.createElement('canvas');cv.width=160;cv.height=200;cv.className='prev';
-      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,95);paintRunner(c,58,sk,{ph:.9,t:1});
+      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,98);paintSkin(c,sk.kind==='animal'?74:(sk.cat==='hero'?56:58),sk,{ph:.9,t:1});
       const owned=P.skins.includes(sk.id);
       card.append(cv,el('div','nm',sk.name));
       const b=el('button','btn'+(owned?' ghost':''),P.skin===sk.id?'✓ Ausgerüstet':owned?'Ausrüsten':'🪙 '+sk.price);
@@ -162,6 +164,7 @@ $('#tabMaps').onclick=()=>{shopTab='maps';renderShop()};
 const lv=$('#level');LEVELS.forEach(l=>{const o=document.createElement('option');o.value=o.textContent=l;lv.append(o)});
 lv.value=LEVELS.includes(P.level)?P.level:'5. Klasse';$('#diff').value=P.diff||'normal';
 lv.onchange=()=>{P.level=lv.value;saveProfile()};
+const chs=$('#chaser');[['random','🎲 Zufällig']].concat(CHASERS.map(c=>[c.id,c.name])).forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;chs.append(o)});chs.value=P.chaser||'random';chs.onchange=()=>{P.chaser=chs.value;saveProfile()};
 $('#diff').onchange=e=>{P.diff=e.target.value;saveProfile()};
 document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{$('#topic').value=b.dataset.t});
 
