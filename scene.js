@@ -489,12 +489,14 @@ function drawPlayer(){
 }
 function drawChaser(){
   if(G.chZ<1.6)return;
-  const sp=G.chaserSp,z=G.chZ,s=focal/z,u=s*.6;
-  let wx=(G.chX-1)*LANE+((G.chX<=1)?.62:-.62);if(G.state==='caught')wx=(G.laneX-1)*LANE+(G.chX<=1?.18:-.18);
-  wx=clamp(wx,-1.35,1.35);
+  const sp=G.chaserSp,z=G.chZ,s=focal/z,u=s*.92;
+  let wx=(G.chX-1)*LANE+((G.chX<=1)?.78:-.78);if(G.state==='caught')wx=(G.laneX-1)*LANE+(G.chX<=1?.18:-.18);
+  wx=clamp(wx,-1.45,1.45);
   const X=PX(wx,z),gy=hy+CAMH*s+(G.state==='caught'?Math.sin(G.caughtT*20)*2:0);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(X,gy,.4*u,.1*u,0,0,7);ctx.fill();
+  ctx.globalAlpha=clamp(G.chA==null?1:G.chA,0,1);
   sprite(X,gy,u,sp.h+.2,sx=>{if(G.lunge>0){sx.rotate(-.12*G.lunge);sx.scale(1+.08*G.lunge,1)}paintHuman(sx,u,sp,{ph:G.chPh+(G.lunge>0?1.5:0),t:tNow,air:G.lunge>.5})},0);
+  ctx.globalAlpha=1;
   if(G.sayT>0&&G.say){
     const fs=clamp(u*.1,11,19),a=clamp(G.sayT/.4,0,1);
     ctx.globalAlpha=a;ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
