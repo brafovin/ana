@@ -857,7 +857,7 @@ function buildProp(kind){
 let PROPIMGX=0;
 function drawProp(kind,side,z,seed){
   const img=PROPIMG[kind];if(!img||z<.9||z>46)return;
-  const s=focal/z,hU=({giraffe:4.4,elephant:3.0,zebra:2.0,lion:1.5,rhino:1.9,springbok:1.6,meerkat:1.0,calavera:1.7,ofrenda:1.8,marigold:1.0,taberna:2.2,pizzeria:2.2,trattoria:2.2,nobori:2.0,yatai:1.9,maneki:1.15,snowman:1.9,sunflower:1.7,orchid:1.2,pumpkin:.7,lemonade:1.55,icecream:1.55,umbrella:1.95,sign:1.9,toro:1.2,vending:1.7,spaghetti:1.3,pizza:1.6,vespa:1.0,paella:1.5,sangria:1.3,protea:1.2,penguin:1.1,braai:1.5})[kind]||.8,h=hU*s,w=h*img.width/img.height,shop=(kind==='pizzeria'||kind==='trattoria'||kind==='taberna'),wild=!!M.nature,X=PX(side*(shop?3.85:wild?2.6+hsh(seed*7)*2.2:1.86+hsh(seed*7)*.1),z),Yg=PY(0,z);
+  const s=focal/z,hU=({giraffe:4.4,elephant:3.0,zebra:2.0,lion:1.5,rhino:1.9,springbok:1.6,meerkat:1.0,calavera:1.7,ofrenda:1.8,marigold:1.0,taberna:2.2,pizzeria:2.2,trattoria:2.2,nobori:2.0,yatai:1.9,maneki:1.15,snowman:1.9,sunflower:1.7,orchid:1.2,pumpkin:.7,lemonade:1.55,icecream:1.55,umbrella:1.95,sign:1.9,toro:1.2,vending:1.7,spaghetti:1.3,pizza:1.6,vespa:1.0,paella:1.5,sangria:1.3,protea:1.2,penguin:1.1,braai:1.5})[kind]||.8,h=hU*s*((kind==='pizzeria'||kind==='trattoria'||kind==='taberna'||M.nature)?1:.85),w=h*img.width/img.height,shop=(kind==='pizzeria'||kind==='trattoria'||kind==='taberna'),wild=!!M.nature,X=PX(side*(shop?3.85:wild?2.6+hsh(seed*7)*2.2:2.02+hsh(seed*7)*.1),z),Yg=PY(0,z);
   ctx.globalAlpha=clamp(1-(z-26)/20,.3,1);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(X+.08*s,Yg,w*.34,.06*s,0,0,7);ctx.fill();
   ctx.save();ctx.translate(X,Yg);if((shop||wild)&&side>0)ctx.scale(-1,1);if(wild)ctx.translate(0,-Math.abs(Math.sin(tNow*1.6+seed*1.7))*.015*s);if(kind==='orchid'||kind==='sunflower')ctx.transform(1,0,Math.sin(tNow*1.3+seed)*.015,1,0,0);ctx.drawImage(img,-w/2,-h,w,h);ctx.restore();ctx.globalAlpha=1;
 }
@@ -1045,9 +1045,10 @@ function drawVehicle(cx,zf,depth,col,kind,dy){
 function drawObs(o){
   if(!o.final)return;
   const dz=o.pos-G.D,zf=PZ+dz;if(zf+o.depth<.45)return;
-  const sm=o.smashed;if(sm>.7)return;
-  ctx.globalAlpha=(sm?clamp(1-sm/.7,0,1):1)*clamp(o.vis,0,1);
-  const dy=sm*2.2;
+  const sm=o.smashed;if(sm>.45)return;
+  ctx.globalAlpha=clamp(o.vis,0,1);
+  const dy=0;let shrunk=false;
+  if(sm){const k=Math.max(0,1-sm/.45),bx=PX(0,zf),by=PY(0,zf);ctx.save();ctx.translate(bx,by);ctx.scale(k,k);ctx.translate(-bx,-by);shrunk=true} // nach dem Aufprall wird das Hindernis kleiner statt durchsichtig
   if(M.nature){natureObs(o,zf,dy)}else if(o.type==='jump'){
     box3(-1.5,1.5,dy,.55+dy,zf,zf+.5,[255,170,40]);
     const za=Math.max(zf,.45),X0=PX(-1.5,za),X1=PX(1.5,za),Yt=PY(.55+dy,za),Yb=PY(dy,za),sw=(X1-X0)/10;
@@ -1064,6 +1065,7 @@ function drawObs(o){
       const col=M.veh[(Math.abs(Math.floor(o.pos*7))+l*2)%M.veh.length];
       drawVehicle((l-1)*LANE,zf,o.depth,col,M.vehKind,dy);}
   }
+  if(shrunk)ctx.restore();
   ctx.globalAlpha=1;
   if(!sm&&dz>-.2&&zf<46&&G.state!=='intro'&&assistOn()){
     const cx=o.type==='left'||o.type==='right'?(o.target-1)*LANE:0,z=Math.max(zf,.6);
@@ -1151,12 +1153,14 @@ function highGantry(zf,dy){
 }
 function drawHaz(hz){
   const dz=hz.pos-G.D,zf=PZ+dz;if(zf+hz.depth<.45||zf>70)return;
-  const sm=hz.smashT||0;if(sm>.7)return;
-  ctx.globalAlpha=sm?clamp(1-sm/.7,0,1):1;const dy=sm*2;
+  const sm=hz.smashT||0;if(sm>.45)return;
+  ctx.globalAlpha=1;const dy=0;let shrunk=false;
+  if(sm){const k=Math.max(0,1-sm/.45),bx=PX(0,zf),by=PY(0,zf);ctx.save();ctx.translate(bx,by);ctx.scale(k,k);ctx.translate(-bx,-by);shrunk=true}
   if(hz.type==='block'){for(const l of hz.lanes){const col=M.veh[(Math.abs(Math.floor(hz.pos*3))+l*2)%M.veh.length];drawVehicle((l-1)*LANE,zf,hz.depth,col,M.vehKind,dy)}}
   else if(hz.type==='mixed'){for(const l of hz.blockL){const col=M.veh[(Math.abs(Math.floor(hz.pos*3))+l*2)%M.veh.length];drawVehicle((l-1)*LANE,zf,hz.depth,col,M.vehKind,dy)}for(const l of hz.lowL)lowBarrier((l-1)*LANE-.47,(l-1)*LANE+.47,zf,dy)}
   else if(hz.type==='low'){for(const l of hz.lanes)lowBarrier((l-1)*LANE-.47,(l-1)*LANE+.47,zf,dy)}
   else highGantry(zf,dy);
+  if(shrunk)ctx.restore();
   ctx.globalAlpha=1;
   if(hz===G.nextHaz&&G.state==='run'&&!hz.hit){
     const txt=hz.type==='high'?'↓ GLEITEN':hz.type==='low'?'↑ SPRINGEN':hz.type==='mixed'?'↔ AUSWEICHEN / ↑':'↔ AUSWEICHEN';
