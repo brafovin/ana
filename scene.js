@@ -494,7 +494,7 @@ function drawChaser(){
   wx=clamp(wx,-1.35,1.35);
   const X=PX(wx,z),gy=hy+CAMH*s+(G.state==='caught'?Math.sin(G.caughtT*20)*2:0);
   ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(X,gy,.4*u,.1*u,0,0,7);ctx.fill();
-  sprite(X,gy,u,sp.h+.2,sx=>paintHuman(sx,u,sp,{ph:G.chPh,t:tNow,air:false}),0);
+  sprite(X,gy,u,sp.h+.2,sx=>{if(G.lunge>0){sx.rotate(-.12*G.lunge);sx.scale(1+.08*G.lunge,1)}paintHuman(sx,u,sp,{ph:G.chPh+(G.lunge>0?1.5:0),t:tNow,air:G.lunge>.5})},0);
   if(G.sayT>0&&G.say){
     const fs=clamp(u*.1,11,19),a=clamp(G.sayT/.4,0,1);
     ctx.globalAlpha=a;ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -522,6 +522,7 @@ function drawHaz(hz){
   const sm=hz.smashT||0;if(sm>.7)return;
   ctx.globalAlpha=sm?clamp(1-sm/.7,0,1):1;const dy=sm*2;
   if(hz.type==='block'){for(const l of hz.lanes){const col=M.veh[(Math.abs(Math.floor(hz.pos*3))+l*2)%M.veh.length];drawVehicle((l-1)*LANE,zf,hz.depth,col,M.vehKind,dy)}}
+  else if(hz.type==='mixed'){for(const l of hz.blockL){const col=M.veh[(Math.abs(Math.floor(hz.pos*3))+l*2)%M.veh.length];drawVehicle((l-1)*LANE,zf,hz.depth,col,M.vehKind,dy)}for(const l of hz.lowL)lowBarrier((l-1)*LANE-.47,(l-1)*LANE+.47,zf,dy)}
   else if(hz.type==='low'){for(const l of hz.lanes)lowBarrier((l-1)*LANE-.47,(l-1)*LANE+.47,zf,dy)}
   else highGantry(zf,dy);
   ctx.globalAlpha=1;

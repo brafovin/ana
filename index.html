@@ -230,10 +230,13 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
 
   <div class="card">
    <h2>3 · Niveau &amp; Schwierigkeit</h2>
+   <div class="two" style="margin-bottom:10px">
+    <label>Leben<select id="livesMode"><option value="3">3 Leben</option><option value="1">1 Leben (hart)</option></select></label>
+    <label>Aufgaben<select id="diff"><option value="normal">Normal</option><option value="hard">Schwerer</option><option value="expert">Sehr schwer (Profi)</option></select></label>
+   </div>
    <div class="two">
     <label>Verfolger<select id="chaser"></select></label>
     <label>Niveau<select id="level"></select></label>
-    <label>Aufgaben<select id="diff"><option value="normal">Normal</option><option value="hard">Schwerer</option><option value="expert">Sehr schwer (Profi)</option></select></label>
    </div>
   </div>
 
@@ -576,7 +579,7 @@ function startGame(){
   G={phases,pi:-1,pending:[],total:0,solved:0,state:'idle',D:0,speed:VBASE*.4,lane:1,laneX:1,obs:[],cur:null,curQ:null,
      run:0,jumpT:-1,slideT:-1,crashT:-1,shake:0,flash:0,flashCol:'255,77,109',score:0,streak:0,best:0,
      tPlay:0,timeLeft:0,limit:30,lastSec:-1,part:[],paused:false,lastExpl:'',lastType:'',shuffled:[],correctIdx:0,fog:0,coins:[],coinN:0,skinId:P.skin,lvx:0,sq:0,zoom:0,dustT:0,combo:0,comboT:0,
-     lives:3,inv:0,haz:[],h:0,slF:0,chZ:-3,chX:1,chPh:0,say:'',sayT:0,caughtT:0,over:false,
+     maxLives:(P.livesMode==='1'?1:3),lives:(P.livesMode==='1'?1:3),lunge:0,inv:0,haz:[],h:0,slF:0,chZ:-3,chX:1,chPh:0,say:'',sayT:0,caughtT:0,over:false,
      chaserSp:chaserById(!P.chaser||P.chaser==='random'?CHASERS[Math.floor(Math.random()*CHASERS.length)].id:P.chaser).sp,chaserName:'',chaserLines:[]};
   {const cc=chaserById(!P.chaser||P.chaser==='random'?CHASERS[Math.floor(Math.random()*CHASERS.length)].id:P.chaser);G.chaserSp=cc.sp;G.chaserName=cc.name;G.chaserLines=cc.lines}
   camX=0;
@@ -612,35 +615,39 @@ function spawnObstacle(){
   genCoins(G.D+18,o.pos-ASK_DIST-10);
   genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
   G.coins=G.coins.filter(c=>!G.haz.some(h=>c.pos>h.pos-7&&c.pos<h.pos+h.depth+3));
-  if(G.lives<3&&Math.random()<.85){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
+  if(G.lives<G.maxLives&&G.maxLives>1&&Math.random()<.85){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
 }
 /* Zusatz-Hindernisse ohne Frage: ausweichen, springen oder gleiten */
 function genHazards(from,to){
   let pos=from;
+  const one=()=>{
+    const r=Math.random(),free=Math.floor(Math.random()*3),others=[0,1,2].filter(x=>x!==free);
+    if(r<.16)return{type:'block',lanes:[Math.floor(Math.random()*3)]};
+    if(r<.3)return{type:'block',lanes:others};
+    if(r<.46)return{type:'low',lanes:[0,1,2]};
+    if(r<.58)return{type:'low',lanes:others};
+    if(r<.78){const b=others[Math.floor(Math.random()*2)],l=others.find(x=>x!==b);return{type:'mixed',blockL:[b],lowL:[l],lanes:[b,l]}} // eine Spur Fahrzeug, eine Spur Absperrung, eine frei
+    return{type:'high',lanes:[0,1,2]};
+  };
   while(pos<to){
-    const r=Math.random();let type,lanes;
-    const free=Math.floor(Math.random()*3);
-    if(r<.22){type='block';lanes=[Math.floor(Math.random()*3)]}
-    else if(r<.4){type='block';lanes=[0,1,2].filter(x=>x!==free)}
-    else if(r<.62){type='low';lanes=[0,1,2]}
-    else if(r<.78){type='low';lanes=[0,1,2].filter(x=>x!==free)}
-    else{type='high';lanes=[0,1,2]}
-    G.haz.push({pos,type,lanes,depth:type==='block'?3.2:.5,hit:false});
-    pos+=rnd(.95,1.7)*VBASE;
+    const h=one();G.haz.push(Object.assign({pos,depth:(h.type==='block'||h.type==='mixed')?3.2:.5,hit:false},h));
+    // 2 Hindernisse direkt hintereinander (z. B. springen, dann ausweichen)
+    if(Math.random()<.4&&pos+rnd(.85,1.05)*VBASE+4<to){pos+=rnd(.85,1.05)*VBASE+(h.depth||0);const h2=one();G.haz.push(Object.assign({pos,depth:(h2.type==='block'||h2.type==='mixed')?3.2:.5,hit:false},h2))}
+    pos+=rnd(.95,1.6)*VBASE;
   }
 }
 function loseLife(){
   if(G.inv>0||G.lives<=0)return false;
   G.lives--;G.inv=1.8;sfx.crash();G.shake=.55;G.flash=.5;G.flashCol='255,77,109';
   G.say=G.chaserLines[Math.floor(Math.random()*G.chaserLines.length)];G.sayT=2.6;
-  toast(G.lives>0?'💔 Leben verloren!':'🚨 Erwischt!','bad');updateHUD(true);return true;
+  G.lunge=1;toast(G.lives>0?'🏃 '+G.chaserName+' greift nach dir!':'🚨 Erwischt!','bad');updateHUD(true);return true;
 }
 function startCaught(){G.state='caught';G.caughtT=0;G.over=false;panel.replaceChildren();const w=el('div','pin runhint');w.append(el('div','big','🚨 Erwischt!'),el('div','sub',G.chaserName+' hat dich eingeholt …'));panel.append(w)}
 function exitCoins(){if(G&&G.coinN){P.coins+=G.coinN;G.coinN=0;saveProfile()}}
-function continueRun(){G.lives=3;G.inv=2.5;G.over=false;G.caughtT=0;G.state='run';G.crashT=-1;updateHUD(true)}
+function continueRun(){G.lives=G.maxLives;G.inv=2.5;G.over=false;G.caughtT=0;G.state='run';G.crashT=-1;updateHUD(true)}
 function gameOver(){
   showOverlay({e:'🚨',t:'Erwischt!',p:G.chaserName+' hat dich geschnappt. Geschafft: '+G.solved+' von '+G.total+' Fragen.',
-    btns:[{b:'▶ Weiter mit 3 Leben',on:continueRun},{b:'↻ Von vorn',ghost:true,on:()=>{exitCoins();gate(SET.key||'gespeichert',startGame)}},{b:'Beenden',ghost:true,on:exitGame}]});
+    btns:[{b:G.maxLives>1?'▶ Weiter mit 3 Leben':'▶ Weiter (1 Leben)',on:continueRun},{b:'↻ Von vorn',ghost:true,on:()=>{exitCoins();gate(SET.key||'gespeichert',startGame)}},{b:'Beenden',ghost:true,on:exitGame}]});
 }
 function manualJump(){if(!G||G.paused||G.state!=='run'||G.jumpT>=0)return;G.slideT=-1;G.jumpT=0;G.sq=.16;sfx.jump()}
 function manualSlide(){if(!G||G.paused||G.state!=='run'||G.slideT>=0)return;if(G.jumpT>=0)G.jumpT=Math.max(G.jumpT,JD()*.62);G.slideT=0;sfx.slide()}
@@ -736,7 +743,7 @@ function update(dt){
   else if(st==='crashing'){target=o&&o.hit?VBASE*.3:VBASE*.8}
   G.speed+=(target-G.speed)*Math.min(1,dt*rate);
   G.D+=G.speed*dt;
-  if(st!=='crashing'||!o||!o.hit){for(const c of G.coins){const d=c.pos-G.D;if(!c.t&&d<.7&&d>-.7&&Math.abs(c.lane-G.laneX)<.6){c.t=true;if(c.kind==='heart'){if(G.lives<3){G.lives++;toast('❤️ +1 Leben','ok');sfx.good();updateHUD(true)}else G.coinN+=10;continue}G.coinN++;G.combo=G.comboT>0?G.combo+1:1;G.comboT=.7;sfx.coin(G.combo);confetti(5,['#ffd23f','#fff1a8']);{const e=$('#hCoins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}}
+  if(st!=='crashing'||!o||!o.hit){for(const c of G.coins){const d=c.pos-G.D;if(!c.t&&d<.7&&d>-.7&&Math.abs(c.lane-G.laneX)<.6){c.t=true;if(c.kind==='heart'){if(G.lives<G.maxLives){G.lives++;toast('❤️ +1 Leben','ok');sfx.good();updateHUD(true)}else G.coinN+=10;continue}G.coinN++;G.combo=G.comboT>0?G.combo+1:1;G.comboT=.7;sfx.coin(G.combo);confetti(5,['#ffd23f','#fff1a8']);{const e=$('#hCoins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}}
   G.coins=G.coins.filter(c=>!c.t&&c.pos-G.D>-3);
   G.run+=dt*(2+14*clamp(G.speed/VBASE,.12,1));
 
@@ -769,6 +776,7 @@ function update(dt){
     for(const hz of G.haz){
       const dz=hz.pos-G.D;if(hz.hit||dz>.2||dz<-hz.depth-.2)continue;
       if(!hz.lanes.some(l=>Math.abs(G.laneX-l)<.55))continue;
+      if(hz.type==='mixed'&&!hz.blockL.some(l=>Math.abs(G.laneX-l)<.55)&&G.h>.5)continue;
       if(hz.type==='low'&&G.h>.5)continue;
       if(hz.type==='high'&&G.slF>.5)continue;
       if(loseLife()){hz.hit=true;hz.smashT=0;G.crashT=0;G.speed*=.55;confetti(14,['#ffd23f','#ffffff','#ff8f1f']);if(G.lives<=0)startCaught()}
@@ -777,7 +785,7 @@ function update(dt){
   G.haz.forEach(hz=>{if(hz.hit)hz.smashT=(hz.smashT||0)+dt});
   G.haz=G.haz.filter(hz=>hz.pos-G.D>-hz.depth-4);
   // Verfolger
-  {const tz=[2.55,2.75,2.95,-3][clamp(G.lives,0,3)===3?3:G.lives];G.chZ+=(tz-G.chZ)*Math.min(1,dt*2.2);
+  {G.lunge=Math.max(0,G.lunge-dt*1.1);const tz=(G.lives>=G.maxLives?-3:[2.55,2.75,2.95][G.lives])-(G.lives>=G.maxLives?0:.5*G.lunge);G.chZ+=(tz-G.chZ)*Math.min(1,dt*(G.lunge>0?5:2.2));
    G.chX+=(G.laneX-G.chX)*Math.min(1,dt*3);G.chPh+=dt*(2+12*clamp(G.speed/VBASE,.15,1))}
   G.obs.forEach(ob=>{if(ob.hit)ob.smashed+=dt;if(ob.final&&ob.vis<1)ob.vis=Math.min(1,ob.vis+dt*3)});
   G.obs=G.obs.filter(ob=>ob===G.cur||PZ+ob.pos-G.D+ob.depth>.3);
@@ -802,7 +810,7 @@ function updateHUD(force){
   const key=G.state+'|'+G.solved+'|'+G.score+'|'+G.streak+'|'+G.pi+'|'+G.coinN+'|'+G.lives;
   if(key!==hudKey||force){hudKey=key;
     $('#hPhase').textContent=ph?ph.icon+' ✓ '+G.solved+'/'+G.total:'';$('#hPhase').title=ph?ph.name:'';
-    $('#hCoins').textContent='🪙 '+G.coinN;$('#hLives').textContent='❤️'.repeat(Math.max(0,G.lives))+'🖤'.repeat(3-Math.max(0,G.lives));
+    $('#hCoins').textContent='🪙 '+G.coinN;$('#hLives').textContent='❤️'.repeat(Math.max(0,G.lives))+'🖤'.repeat(Math.max(0,G.maxLives-Math.max(0,G.lives)));
     $('#hScore').textContent=(G.streak>=2?'🔥'+G.streak+' · ':'')+'⭐ '+G.score;}
 }
 function renderRun(){
