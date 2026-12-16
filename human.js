@@ -117,7 +117,7 @@ function paintHuman(c,u,sp,o){
   }
   if(sp.botType==='skirt'){
     const swy=Math.sin(ph)*.012*Hh,g=c.createLinearGradient(-U(hipW),0,U(hipW),0);g.addColorStop(0,shade(bot,.6));g.addColorStop(.4,shade(bot,1.1));g.addColorStop(1,shade(bot,.55));
-    c.fillStyle=g;c.beginPath();c.moveTo(-U(waist*.5),-U(yW-.02*Hh));c.lineTo(-U(hipW*.9+swy),-U(.37*Hh));c.quadraticCurveTo(0,-U(.34*Hh),U(hipW*.9+swy),-U(.37*Hh));c.lineTo(U(waist*.5),-U(yW-.02*Hh));c.closePath();c.fill();
+    c.fillStyle=g;c.beginPath();const hem=sp.long?.1:.37;c.moveTo(-U(waist*.5),-U(yW-.02*Hh));c.lineTo(-U(hipW*(sp.long?.75:.9)+swy),-U(hem*Hh));c.quadraticCurveTo(0,-U((hem-.03)*Hh),U(hipW*(sp.long?.75:.9)+swy),-U(hem*Hh));c.lineTo(U(waist*.5),-U(yW-.02*Hh));c.closePath();c.fill();
     c.strokeStyle=shade(bot,.5,.5);c.lineWidth=Math.max(1,u*.006);c.beginPath();for(let i=-2;i<=2;i++){c.moveTo(U(i*hipW*.2),-U(yW-.04*Hh));c.lineTo(U(i*hipW*.34),-U(.36*Hh))}c.stroke();
   }else{
     // Gesäß / Hüfte
@@ -144,6 +144,7 @@ function paintHuman(c,u,sp,o){
   if(sp.topType==='hoodie'){blob(c,u,0,yS+.005*Hh,shW*.3,.04*Hh,topD);c.strokeStyle=shade(top,.55,.7);c.lineWidth=Math.max(1,u*.01);c.beginPath();c.moveTo(-U(.015*Hh),-U(yS-.04*Hh));c.lineTo(-U(.02*Hh),-U(yS-.12*Hh));c.moveTo(U(.015*Hh),-U(yS-.04*Hh));c.lineTo(U(.02*Hh),-U(yS-.12*Hh));c.stroke();c.fillStyle=shade(top,.7);c.fillRect(-U(hipW*.5),-U(yH+.045*Hh),U(hipW),U(.05*Hh))}
   if(sp.topType==='jacket'||sp.topType==='suit'){c.fillStyle=shade(top,.6,.55);c.fillRect(-U(.004*Hh),-U(yH+.02*Hh),U(.008*Hh),U(.22*Hh));if(sp.topType==='suit'){c.fillStyle='rgba(0,0,0,.18)';c.fillRect(-U(hipW*.5),-U(yH+.02*Hh),U(hipW),U(.01*Hh));blob(c,u,0,yS,shW*.28,.028*Hh,'#f2f2f4')}else blob(c,u,0,yS,shW*.3,.03*Hh,topD)}
   if(sp.topType==='blouse'){blob(c,u,0,yS,shW*.26,.025*Hh,'#ffffff');c.fillStyle=shade(top,.9);c.fillRect(-U(waist*.5),-U(yW-.02*Hh),U(waist),U(.012*Hh))}
+  if(sp.obi){c.fillStyle=sp.obi;c.fillRect(-U(waist*.58),-U(yW+.05*Hh),U(waist*1.16),U(.11*Hh));c.fillStyle=shade(sp.obi,.72);rrc(c,-U(.075*Hh),-U(yW+.03*Hh),U(.15*Hh),U(.13*Hh),U(.02*Hh));c.fill();c.fillStyle=shade(sp.obi,1.25);c.fillRect(-U(.05*Hh),-U(yW-.1*Hh),U(.1*Hh),U(.14*Hh));c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-U(waist*.58),-U(yW+.045*Hh),U(waist*1.16),U(.012*Hh))}
   if(sp.topType==='astro'){c.fillStyle='rgba(0,0,0,.12)';c.fillRect(-U(shW*.5),-U(yH+.1*Hh),U(shW),U(.012*Hh));blob(c,u,0,yS,shW*.3,.035*Hh,topD)}
   if(sp.topType==='hero'){ // Anzug-Panels
     c.strokeStyle=shade(top,.45,.55);c.lineWidth=Math.max(1,u*.008);c.beginPath();c.moveTo(-U(shW*.42),-U(yS-.03*Hh));c.quadraticCurveTo(-U(waist*.3),-U(yW),-U(waist*.2),-U(yH));c.moveTo(U(shW*.42),-U(yS-.03*Hh));c.quadraticCurveTo(U(waist*.3),-U(yW),U(waist*.2),-U(yH));c.stroke();

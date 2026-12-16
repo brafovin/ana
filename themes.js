@@ -145,12 +145,14 @@ MAPS.winter={name:'Winter',sub:'Schnee & Weihnachten',emoji:'❄️',price:700,n
   styles:['brick','haussmann'],bc:[[152,112,102],[112,122,142],[172,142,122],[122,132,152],[162,122,112],[202,192,182],[132,112,122],[98,112,132]],
   win:[255,216,142],win2:[255,162,92],lit:.85,hmin:3.5,hmax:9,lamp:{col:[255,216,152]},tree:'bareSnow',treeCols:[[200,210,230]],sparse:{0:['xmas',-1],3:['snowman',-1],6:['xmas',1],9:['snowman',1]},weather:'snow',snow:true,
   veh:[[220,60,60],[240,240,246],[60,90,170],[30,30,40]],vehKind:'car',land:['church'],lm:'rgba(70,84,130,.85)',lmLit:'rgba(255,220,150,.95)'};
-MAPS.japan={name:'Japan',sub:'Kirschblüte & Tempel',emoji:'🗾',price:800,
+MAPS.japan={name:'Japan',sub:'Kirschblüte, Tempel & Neon',emoji:'🗾',price:800,
   sky:['#4a8be0','#a6ccf2','#ffe2ea'],fog:[250,232,240],fogD:84,glow:'255,238,236',clouds:'255,255,255',
-  road:'road',asphalt:['rgb(192,178,186)','rgb(92,92,104)','rgb(66,66,78)'],g:['rgb(206,230,200)','rgb(124,170,120)','rgb(92,136,92)'],sidewalk:[216,210,206],lineCol:'rgba(255,255,255,.9)',curb:'rgba(255,255,255,.9)',
-  styles:['neon','brick','glass'],bc:[[226,214,204],[204,196,190],[190,176,168],[236,226,214],[160,150,146],[214,190,170],[200,208,216],[176,164,150]],
-  win:[255,236,190],win2:[255,120,140],lit:.45,hmin:4,hmax:12,lamp:{col:[255,226,180]},tree:'shidare',treeCols:[[255,246,250],[255,228,240],[250,202,224],[238,152,192]],props:['toro','vending'],weather:'petals',petalCols:['#ffffff','#ffe0ec','#f7b6d2'],
-  neonCols:[[255,70,90],[255,255,255],[90,200,255]],veh:[[240,240,244],[30,30,40],[200,40,50],[120,150,200]],vehKind:'car',land:['fuji','pagoda'],lm:'rgba(110,100,140,.72)',lmLit:'rgba(255,214,222,.9)',sunDisc:{x:.3,y:.55,r:.05,col:'255,246,230'}};
+  road:'road',asphalt:['rgb(192,178,186)','rgb(92,92,104)','rgb(66,66,78)'],g:['rgb(206,230,200)','rgb(124,170,120)','rgb(92,136,92)'],sidewalk:[222,214,208],lineCol:'rgba(255,255,255,.9)',curb:'rgba(230,50,70,.9)',
+  styles:['jpsign','jpsign','neon','jpsign','brick'],bc:[[246,214,222],[214,232,246],[250,236,190],[200,236,210],[236,206,240],[250,210,170],[226,226,230],[190,214,236]],
+  win:[255,236,190],win2:[255,120,140],lit:.5,hmin:4,hmax:12,lamp:{col:[255,226,180]},tree:'shidare',treeCols:[[255,246,250],[255,228,240],[250,202,224],[238,152,192]],props:['toro','nobori'],
+  sparseProps:{2:['vending',-1],8:['vending',1],5:['yatai',1],11:['maneki',-1]},gates:[6],lanternStrings:true,pedList:'jp',busy:true,
+  weather:'petals',petalCols:['#ffffff','#ffe0ec','#f7b6d2'],neonCols:[[255,70,90],[255,255,255],[90,200,255],[255,210,60]],
+  veh:[[240,240,244],[30,30,40],[200,40,50],[120,150,200]],vehKind:'car',land:['fuji','pagoda'],lm:'rgba(110,100,140,.72)',lmLit:'rgba(255,214,222,.9)',sunDisc:{x:.3,y:.55,r:.05,col:'255,246,230'}};
 MAPS.italy={name:'Italien',sub:'Pizza & Spaghetti',emoji:'🍕',price:800,
   sky:['#3d86e8','#9ccaf5','#ffe7b8'],fog:[255,232,196],fogD:84,glow:'255,236,190',clouds:'255,250,240',
   road:'cobble',asphalt:['rgb(210,188,156)','rgb(126,114,108)','rgb(100,90,88)'],g:['rgb(214,200,150)','rgb(150,136,96)','rgb(110,100,70)'],sidewalk:[216,198,166],lineCol:'rgba(255,255,255,.7)',curb:'rgba(255,255,255,.8)',
