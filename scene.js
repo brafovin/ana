@@ -1125,7 +1125,7 @@ function buildProp(kind){
 let PROPIMGX=0;
 function drawProp(kind,side,z,seed){
   const img=PROPIMG[kind];if(!img||z<.9||z>46)return;
-  const s=focal/z,hU=({giraffe:4.4,elephant:3.0,zebra:2.0,lion:1.5,rhino:1.9,springbok:1.6,meerkat:1.0,calavera:1.7,conv:2.2,chicken:2.2,cafeparis:2.2,boulangerie:2.2,phonebox:1.9,shishi:1.5,teahouse:2.4,dumpling:1.8,hotdog:1.6,subway:1.7,macarons:1.9,pocha:1.8,kpop:2.7,ofrenda:1.8,marigold:1.0,taberna:2.2,pizzeria:2.2,trattoria:2.2,nobori:2.0,yatai:1.9,maneki:1.15,snowman:1.9,sunflower:1.7,orchid:1.2,pumpkin:.7,lemonade:1.55,icecream:1.55,umbrella:1.95,sign:1.9,toro:1.2,vending:1.7,spaghetti:1.3,pizza:1.6,vespa:1.0,paella:1.5,sangria:1.3,protea:1.2,penguin:1.1,braai:1.5})[kind]||.8,h=hU*s*((kind==='pizzeria'||kind==='trattoria'||kind==='taberna'||M.nature)?1:.85),w=h*img.width/img.height,shop=BIGSHOP(kind),wild=!!M.nature,X=PX(side*(shop?3.85:wild?2.6+hsh(seed*7)*2.2:2.02+hsh(seed*7)*.1),z),Yg=PY(0,z);
+  const s=focal/z,hU=({giraffe:4.4,elephant:3.0,zebra:2.0,lion:1.5,rhino:1.9,springbok:1.6,meerkat:1.0,calavera:1.7,conv:2.2,chicken:2.2,cafeparis:2.2,boulangerie:2.2,phonebox:1.9,shishi:1.5,teahouse:2.4,dumpling:1.8,hotdog:1.6,subway:1.7,macarons:1.9,pocha:1.8,kpop:2.7,ofrenda:1.8,marigold:1.0,taberna:2.2,pizzeria:2.2,trattoria:2.2,nobori:2.0,yatai:1.9,maneki:1.15,snowman:1.9,sunflower:1.7,orchid:1.2,pumpkin:.7,lemonade:1.55,icecream:1.55,umbrella:1.95,sign:1.9,toro:1.2,vending:1.2,spaghetti:1.3,pizza:1.6,vespa:1.0,paella:1.5,sangria:1.3,protea:1.2,penguin:1.1,braai:1.5})[kind]||.8,h=hU*s*((kind==='pizzeria'||kind==='trattoria'||kind==='taberna'||M.nature)?1:.85),w=h*img.width/img.height,shop=BIGSHOP(kind),wild=!!M.nature,X=PX(side*(shop?3.85:wild?2.6+hsh(seed*7)*2.2:2.02+hsh(seed*7)*.1),z),Yg=PY(0,z);
   ctx.globalAlpha=clamp(1-(z-26)/20,.3,1);ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(X+.08*s,Yg,w*.34,.06*s,0,0,7);ctx.fill();
   ctx.save();ctx.translate(X,Yg);if((shop||wild)&&side>0)ctx.scale(-1,1);if(wild)ctx.translate(0,-Math.abs(Math.sin(tNow*1.6+seed*1.7))*.015*s);if(kind==='orchid'||kind==='sunflower')ctx.transform(1,0,Math.sin(tNow*1.3+seed)*.015,1,0,0);ctx.drawImage(img,-w/2,-h,w,h);ctx.restore();ctx.globalAlpha=1;
 }
@@ -1141,10 +1141,10 @@ function drawWeather(){
 function drawTorii(z){
   if(z<.9||z>70)return;
   const R2=[205,42,34],K=[30,26,32];
-  box3(-2.2,-1.9,0,3.15,z,z+.5,R2);box3(1.9,2.2,0,3.15,z,z+.5,R2);
-  box3(-2.35,2.35,2.55,2.78,z+.1,z+.4,R2);box3(-2.75,2.75,3.15,3.42,z,z+.5,K);box3(-2.6,2.6,3.0,3.15,z+.05,z+.45,R2);
-  box3(-.28,.28,2.8,3.14,z+.15,z+.35,[240,200,60]);
-  box3(-2.3,-1.8,0,.3,z-.05,z+.55,K);box3(1.8,2.3,0,.3,z-.05,z+.55,K);
+  box3(-2.12,-1.96,0,3.15,z+.1,z+.34,R2);box3(1.96,2.12,0,3.15,z+.1,z+.34,R2);
+  box3(-2.3,2.3,2.62,2.74,z+.15,z+.3,R2);box3(-2.6,2.6,3.15,3.34,z+.04,z+.4,K);box3(-2.45,2.45,3.04,3.15,z+.1,z+.34,R2);
+  box3(-.22,.22,2.8,3.04,z+.17,z+.27,[240,200,60]);
+  box3(-2.2,-1.88,0,.2,z+.04,z+.4,K);box3(1.88,2.2,0,.2,z+.04,z+.4,K);
 }
 function drawPaifang(z){
   if(z<.9||z>70)return;
