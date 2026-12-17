@@ -561,7 +561,8 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
 /* =========================================================
    Spiel-Zustand
 ========================================================= */
-const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,VBASE=10.5,LOCK=26;
+const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,LOCK=26;
+let VBASE=10.5; // Grundtempo; je nach Map etwas schneller (M.speedK)
 const GAP_MIN=6,GAP_MAX=9,SLOW_DIST=12; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
 let G=null;
@@ -573,6 +574,7 @@ function startGame(){
   const phases=[];
   if(SET.sheet.length)phases.push({name:'Lernlauf',icon:'📚',qs:SET.sheet,exam:false});
   if(SET.exam.length)phases.push({name:'Prüfungsrunde',icon:'📝',qs:SET.exam,exam:true});
+  setMap(P.map);VBASE=10.5*(M.speedK||1);
   G={phases,pi:-1,pending:[],total:0,solved:0,state:'idle',D:0,speed:VBASE*.4,lane:1,laneX:1,obs:[],cur:null,curQ:null,
      run:0,jumpT:-1,slideT:-1,crashT:-1,shake:0,flash:0,flashCol:'255,77,109',score:0,streak:0,best:0,
      tPlay:0,timeLeft:0,limit:30,lastSec:-1,part:[],paused:false,lastExpl:'',lastType:'',shuffled:[],correctIdx:0,fog:0,coins:[],coinN:0,skinId:P.skin,lvx:0,sq:0,zoom:0,dustT:0,combo:0,comboT:0,heat:0,skill:0,assistAuto:true,
