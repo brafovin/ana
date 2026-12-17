@@ -327,6 +327,39 @@ const STY={
     if(M.win2&&hsh(b.seed)<.55){ctx.fillStyle=b.lit2;ctx.globalAlpha=.9;ctx.fillRect(X0,Yt+(Yb-Yt)*.32,w,Math.max(2,fl*.14));ctx.globalAlpha=1;glow(X0+w/2,Yt+(Yb-Yt)*.32,w*.8,M.win2,.18)}
     ctx.fillStyle=fc(b.col,za,.5);ctx.fillRect(X0,Yb-fl*.9,w,fl*.9);ctx.fillStyle=b.lit;ctx.globalAlpha=.4;ctx.fillRect(X0+w*.1,Yb-fl*.7,w*.8,fl*.55);ctx.globalAlpha=1;
   },
+  casino(b){ // Las Vegas: Hotel-Casino mit Marquee-Schild, Lichterketten und Neon (ohne teure Verläufe)
+    const{X0,X1,Yt,Yb,w,h,fl,nf,za}=b,nc=M.neonCols||[[255,50,150],[0,240,255]];
+    const c1=nc[Math.floor(hsh(b.seed*5)*nc.length)],c2=nc[Math.floor(hsh(b.seed*11)*nc.length)],c3=nc[Math.floor(hsh(b.seed*17)*nc.length)];
+    ctx.fillStyle='rgba(8,4,24,.45)';ctx.fillRect(X0,Yt,w,h);
+    for(let f=1;f<nf;f++){const y=Yb-fl*(f+1);if(hsh(b.seed*19+f)<.9){ctx.fillStyle=hsh(b.seed+f*3)<.35?b.lit2:b.lit;ctx.globalAlpha=.7;ctx.fillRect(X0+w*.07,y+fl*.24,w*.86,fl*.4)}}
+    ctx.globalAlpha=1;
+    const ew=Math.max(2,w*.035);ctx.fillStyle=rgba(c1,1);ctx.fillRect(X0,Yt,ew,h);ctx.fillRect(X1-ew,Yt,ew,h);
+    const tt=Math.floor(tNow*6);
+    if(fl>6){ // Lichterreihe an der Dachkante
+      const nb=Math.max(4,Math.floor(w/(fl*.34))),bs=Math.max(2,fl*.12);
+      for(let i=0;i<nb;i++){if((i+tt)%3===0)continue;ctx.fillStyle=rgba(nc[(((i+b.seed)%nc.length)+nc.length)%nc.length],1);ctx.fillRect(X0+(i+.5)*w/nb-bs/2,Yt-bs*1.4,bs,bs)}
+    }
+    if(fl>7){ // großes Marquee-Schild
+      const WORDS=['CASINO','JACKPOT','SLOTS','777','HOTEL','POKER','VEGAS','BAR','WIN'],txt=WORDS[(((b.seed*3+(b.seed>>2))%WORDS.length)+WORDS.length)%WORDS.length];
+      const sw=w*.86,sh=Math.min(fl*1.75,h*.3),sx=X0+(w-sw)/2,sy=Math.max(Yt+fl*.3,Yb-sh-fl*(1.05+hsh(b.seed*7)*.6)),blink=.7+.3*Math.sin(tNow*5+b.seed*3);
+      if(za<34){ctx.fillStyle=rgba(c2,.1*blink);ctx.fillRect(sx-sh*.3,sy-sh*.3,sw+sh*.6,sh*1.6);ctx.fillStyle=rgba(c2,.12*blink);ctx.fillRect(sx-sh*.12,sy-sh*.12,sw+sh*.24,sh*1.24)}
+      ctx.fillStyle='rgba(10,4,26,.92)';rr(sx,sy,sw,sh,sh*.18);ctx.fill();
+      ctx.strokeStyle=rgba(c1,1);ctx.lineWidth=Math.max(1,sh*.06);rr(sx,sy,sw,sh,sh*.18);ctx.stroke();
+      const bs=Math.max(2,sh*.075),nbx=Math.max(5,Math.floor(sw/(sh*.3))),nby=Math.max(2,Math.floor(sh/(sh*.3)));
+      for(let i=0;i<=nbx;i++){const x=sx+i*sw/nbx;if((i+tt)%2){ctx.fillStyle=rgba(c3,1);ctx.fillRect(x-bs/2,sy-bs/2,bs,bs);ctx.fillRect(x-bs/2,sy+sh-bs/2,bs,bs)}}
+      for(let j=1;j<nby;j++){const y=sy+j*sh/nby;if((j+tt)%2){ctx.fillStyle=rgba(c3,1);ctx.fillRect(sx-bs/2,y-bs/2,bs,bs);ctx.fillRect(sx+sw-bs/2,y-bs/2,bs,bs)}}
+      if(sh>11){const fs=sh*.58;ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.strokeStyle=rgba(c2,.45*blink);ctx.lineWidth=fs*.18;ctx.lineJoin='round';ctx.strokeText(txt,sx+sw/2,sy+sh/2+1);ctx.fillStyle=blink>.8?'#fff':rgba(c2,1);ctx.fillText(txt,sx+sw/2,sy+sh/2+1)}
+    }
+    // Eingang mit Vordach und Lichtern
+    const dw=w*.3,dx=X0+(w-dw)/2;
+    ctx.fillStyle=fc(b.col,za,.5);ctx.fillRect(X0,Yb-fl*.95,w,fl*.95);
+    ctx.fillStyle='rgba(255,214,120,.9)';ctx.fillRect(dx,Yb-fl*.8,dw,fl*.8);
+    ctx.fillStyle=rgba(c1,1);ctx.fillRect(dx-w*.04,Yb-fl*.95,dw+w*.08,Math.max(2,fl*.1));
+    if(fl>9){const bs=Math.max(2,fl*.08),nb=Math.max(3,Math.floor(dw/(fl*.3)));for(let i=0;i<=nb;i++){if((i+tt)%2===0)continue;ctx.fillStyle='#fff3b0';ctx.fillRect(dx-w*.04+i*(dw+w*.08)/nb-bs/2,Yb-fl*.95+fl*.14,bs,bs)}}
+    // Seitliches Neon-Banner
+    if(fl>9&&hsh(b.seed*13)<.5){const bw2=Math.max(3,w*.07),bx=hsh(b.seed*3)<.5?X0+w*.03:X1-w*.03-bw2;ctx.fillStyle=rgba(c3,.85*(.7+.3*Math.sin(tNow*7+b.seed)));ctx.fillRect(bx,Yt+h*.55,bw2,h*.3)}
+  },
   neon(b){
     const{X0,X1,Yt,Yb,w,fl,nf,za}=b,nc=M.neonCols||[[255,50,150],[0,240,255]];
     ctx.fillStyle='rgba(8,4,24,.35)';ctx.fillRect(X0,Yt,w,Yb-Yt);
@@ -337,7 +370,7 @@ const STY={
     ctx.fillStyle=rgba(c1,1);ctx.fillRect(X0,Yt,Math.max(2,w*.03),Yb-Yt);ctx.fillRect(X1-Math.max(2,w*.03),Yt,Math.max(2,w*.03),Yb-Yt);
     if(fl>8){
       const sy=Yt+(Yb-Yt)*(.22+hsh(b.seed*7)*.25),sh=fl*1.2,sw=w*.74,sx=X0+(w-sw)/2,blink=.65+.35*Math.sin(tNow*5+b.seed*3);
-      glow(sx+sw/2,sy+sh/2,sw*.8,c2,.3*blink);ctx.fillStyle=rgba(c2,.9);rr(sx,sy,sw,sh,sh*.2);ctx.fill();ctx.fillStyle='rgba(8,4,24,.8)';rr(sx+sh*.12,sy+sh*.12,sw-sh*.24,sh-sh*.24,sh*.12);ctx.fill();
+      if(za<18)glow(sx+sw/2,sy+sh/2,sw*.8,c2,.3*blink);ctx.fillStyle=rgba(c2,.9);rr(sx,sy,sw,sh,sh*.2);ctx.fill();ctx.fillStyle='rgba(8,4,24,.8)';rr(sx+sh*.12,sy+sh*.12,sw-sh*.24,sh-sh*.24,sh*.12);ctx.fill();
       ctx.fillStyle=rgba(c1,blink);const nb=Math.max(2,Math.floor(sw/(fl*.35)));for(let i=0;i<nb;i++){ctx.fillRect(sx+sw*.1+i*(sw*.8/nb),sy+sh*.4,sw*.8/nb*.6,sh*.2)}
       ctx.fillStyle=rgba(c2,blink);for(let i=0;i<14;i++){const px=sx+i*(sw/14),on=(i+Math.floor(tNow*4))%2;if(on)ctx.fillRect(px,sy-1,2,2),ctx.fillRect(px,sy+sh-1,2,2)}
     }
@@ -366,6 +399,12 @@ function drawBuilding(x0,x1,hg,za,zb,col,style,seed){
         const z0=za+(zb-za)*(k+.25)/cols,z1=za+(zb-za)*(k+.7)/cols,y0=.55+r*1.15;
         poly([[sx,y0,z0],[sx,y0,z1],[sx,y0+.5,z1],[sx,y0+.5,z0]],fc(M.win,z0,.85));
       }
+    }
+    if(style==='casino'&&za<42&&M.neonCols){ // Lichterbänder, Neon-Klingen und Schilder an der Straßenseite
+      const nc=M.neonCols,L=nc.length,c1=nc[((seed%L)+L)%L],c2=nc[((((seed>>1)+2)%L)+L)%L],c3=nc[((((seed>>2)+4)%L)+L)%L],ph=Math.floor(tNow*4),zm=(za+zb)/2;
+      for(let k=0;k<2;k++){const yy=2.6+k*1.5;if(yy+.3<hg)poly([[sx,yy,za],[sx,yy,zb],[sx,yy+.13,zb],[sx,yy+.13,za]],fc((ph+k)%2?c1:c2,zm,1))}
+      if(hg>6){const top=Math.min(hg-.5,8.2),zz=za+(zb-za)*(.2+hsh(seed*3)*.2);poly([[sx,1.4,zz-.16],[sx,top,zz-.16],[sx,top,zz+.16],[sx,1.4,zz+.16]],fc(c3,zz,.95))}
+      if(hg>4.5&&hsh(seed*5)<.8){const zs=za+(zb-za)*.45,ze=zb-(zb-za)*.08,y0=3.5,y1=4.9;poly([[sx,y0,zs],[sx,y0,ze],[sx,y1,ze],[sx,y1,zs]],'rgba(10,4,26,.9)');const bl=Math.sin(tNow*5+seed)>-.3;if(bl)poly([[sx,y0+.15,zs+.1],[sx,y0+.15,ze-.1],[sx,y1-.15,ze-.1],[sx,y1-.15,zs+.1]],fc(c1,zm,.55));poly([[sx,y0,zs],[sx,y0,ze],[sx,y0+.09,ze],[sx,y0+.09,zs]],fc(c2,zm,1));poly([[sx,y1-.09,zs],[sx,y1-.09,ze],[sx,y1,ze],[sx,y1,zs]],fc(c2,zm,1))}
     }
   }
   if(hg<CAMH)poly([[x0,hg,za],[x1,hg,za],[x1,hg,zb],[x0,hg,zb]],fc(col,za,1.2));
@@ -886,6 +925,16 @@ function drawPicadoString(z,n){
     ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(mx-fw/2,my);ctx.lineTo(mx+fw/2,my);ctx.lineTo(mx+fw/2+sw,my+fh*.9);for(let q=0;q<4;q++){ctx.lineTo(mx+fw/2-(q+.5)*fw/4+sw,my+fh);ctx.lineTo(mx+fw/2-(q+1)*fw/4+sw,my+fh*.9)}ctx.closePath();ctx.fill();
     if(fw>6){ctx.fillStyle='rgba(255,255,255,.7)';for(let q=0;q<3;q++){ctx.beginPath();ctx.ellipse(mx-fw*.25+q*fw*.25+sw*.5,my+fh*.45,fw*.07,fh*.1,0,0,7);ctx.fill()}ctx.beginPath();ctx.arc(mx+sw*.5,my+fh*.2,fw*.06,0,7);ctx.fill()}}
 }
+function drawBulbString(z,n){
+  if(z<1.3||z>46)return;
+  const s=focal/z,nc=M.neonCols||[[255,50,150],[0,240,255]],pts=[],N=13,tt=Math.floor(tNow*5);
+  for(let k=0;k<N;k++){pts.push([PX(-2.5+k*(5/(N-1)),z),PY(3.4-.45*Math.sin(k/(N-1)*Math.PI),z)])}
+  ctx.strokeStyle=fc([40,30,50],z,1);ctx.lineWidth=Math.max(1,.015*s);ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.stroke();
+  const r=Math.max(1.5,.07*s);
+  pts.forEach((p,k)=>{const on=(((k+tt+n)%3)+3)%3!==0,c=nc[(((k+n)%nc.length)+nc.length)%nc.length];
+    if(on){if(z<20){ctx.fillStyle=rgba(c,.18);ctx.fillRect(p[0]-r*2.4,p[1]-r*2.4,r*4.8,r*4.8)}ctx.fillStyle=rgba(c,1)}else ctx.fillStyle=rgba(c,.28);
+    ctx.beginPath();ctx.arc(p[0],p[1]+r,r,0,7);ctx.fill()});
+}
 function drawLanternString(z,n){
   if(z<1.3||z>52)return;
   const s=focal/z,cols=['#e63946','#fff4e0','#ff7aa8','#ffd23f'],pts=[];
@@ -916,6 +965,7 @@ function drawBuildings(){
     if(M.gates&&M.gates.includes(((n%12)+12)%12))drawTorii(PZ+n*SP-G.D+SP*.3);
     if(M.picado&&n%3===1)drawPicadoString(PZ+n*SP-G.D+SP*.55,n);
     if(M.lanternStrings&&n%4===1)drawLanternString(PZ+n*SP-G.D+SP*.55,n);
+    if(M.bulbStrings&&n%2===1)drawBulbString(PZ+n*SP-G.D+SP*.55,n);
     if(M.props&&hsh(n*23)<(M.propDensity!=null?M.propDensity:.75))drawProp(M.props[n%M.props.length],n%2?-1:1,PZ+n*SP-G.D+SP*.45,n);
     if(M.props&&hsh(n*29)<(M.propDensity!=null?M.propDensity*.5:.5))drawProp(M.props[(n+1)%M.props.length],n%2?1:-1,PZ+n*SP-G.D+SP*.85,n+5);
     if(M.road!=='dust'&&M.road!=='neon'&&!M.nature){

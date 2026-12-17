@@ -93,7 +93,7 @@ const MAPS={
  vegas:{name:'Las Vegas',sub:'USA',emoji:'🎰',price:700,night:true,
   sky:['#08011c','#3a0a5a','#ff3d9a'],fog:[190,56,142],glow:'255,110,190',
   road:'road',asphalt:['rgb(130,50,120)','rgb(30,22,52)','rgb(16,12,32)'],g:['rgb(120,40,110)','rgb(28,18,48)','rgb(14,10,30)'],sidewalk:[90,56,110],lineCol:'rgba(255,230,60,.95)',curb:'rgba(255,230,60,.95)',
-  styles:['neon','neon','glass'],bc:[[40,20,70],[60,30,90],[30,40,90],[70,20,80],[90,30,60],[20,30,70],[110,40,110],[50,24,100]],
+  styles:['casino','casino','neon','casino','casino','glass'],bulbStrings:true,speedK:1.5,bc:[[40,20,70],[60,30,90],[30,40,90],[70,20,80],[90,30,60],[20,30,70],[110,40,110],[50,24,100]],
   win:[255,60,200],win2:[0,240,255],lit:.85,hmin:5,hmax:17,lamp:{col:[255,200,120]},tree:'palm',treeCols:[[40,130,70],[30,100,60],[60,150,80]],
   neonCols:[[255,50,150],[0,240,255],[255,230,60],[255,120,30],[160,90,255]],searchlights:true,
   veh:[[255,60,140],[20,20,30],[240,240,250],[255,200,40]],vehKind:'car',land:['luxor','strato'],lm:'rgba(28,8,56,.95)',lmLit:'rgba(255,220,120,.95)'},

@@ -5,6 +5,7 @@ const CONFIG={
   // Hier einen Stripe-Payment-Link (oder anderen Checkout-Link) eintragen, z. B. 'https://buy.stripe.com/…'.
   // Solange das leer ist, läuft Pro nur als Testmodus (30 Tage, keine echte Zahlung).
   checkoutUrl:'',
+  creatorBuy:true, // Ersteller-Test: Klick auf „Pro kaufen“ schaltet Pro frei, solange es keine echte Bezahlung gibt. Vor dem Livegang auf false setzen!
   priceText:'1,50 € / Monat'
 };
 /* Entwicklermodus: nur für den Entwickler. Aktivieren: Logo im Menü 7× antippen oder die Seite mit #dev öffnen.
@@ -60,6 +61,10 @@ function openPro(reason){
   let btns=[{b:'Schließen'}],note='';
   if(isPro()){note='Pro ist aktiv'+(P.proDev?' (Entwickler)':' bis '+new Date(P.pro).toLocaleDateString('de-DE'))+'.'}
   else if(CONFIG.checkoutUrl){btns=[{b:'⭐ Abonnieren – '+CONFIG.priceText,href:CONFIG.checkoutUrl},{b:'Später',ghost:true}]}
+  else if(CONFIG.creatorBuy){
+    btns=[{b:'⭐ Pro kaufen – '+CONFIG.priceText,on:()=>{setDev(true);P.pro=Date.now()+365*864e5;P.proDev=true;saveProfile();refreshTop();applyCaps();devSync();try{toast('⭐ Pro ist aktiv!')}catch(e){}}},{b:'Später',ghost:true}];
+    note='Ersteller-Test: Der Kauf ist noch nicht echt, du bekommst Pro gratis.';
+  }
   else{note='Die Bezahlung wird gerade eingerichtet – Pro ist bald verfügbar.'}
   if(devOn())btns.unshift({b:isPro()?'🛠️ Pro beenden (Dev)':'🛠️ Pro gratis (Dev)',on:()=>{if(isPro()){P.pro=0;P.proDev=false}else{P.pro=Date.now()+365*864e5;P.proDev=true}saveProfile();refreshTop();applyCaps();devSync()}});
   if(note)wrap.append(el('p','fine',note));
