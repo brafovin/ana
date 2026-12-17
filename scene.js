@@ -1477,7 +1477,7 @@ function drawChaser(){
      Mit jedem Fehler wird er etwas größer (= näher). Erst beim Erwischtwerden greift er zu. */
   const psk=skinById(G.skinId),hT=Math.max(1.3,skinHeight(psk)),uSame=pu*hT/sp.h; // gleiche Größe wie der Läufer
   // Ganzer Körper sichtbar: Der Verfolger steht kleiner unten im Bild, Füße knapp über dem Bildrand; mit jedem Fehler wird er etwas größer
-  const feetY=Hc-4,uFull=uSame; // genauso groß wie der Schüler // normale Menschengröße, nur etwas kleiner/gleich groß wie der Läufer
+  const feetY=Hc-4,uFull=uSame*[1.25,1.35,1.45][lvl-1]; // deutlich größer als der Schüler (erwachsener Verfolger, nah hinter ihm) // normale Menschengröße, nur etwas kleiner/gleich groß wie der Läufer
   let u=uFull,gy=feetY+(1-clamp(G.chA==null?1:G.chA,0,1))*Hc*.2-G.lunge*Hc*.03;
   const topY=gy-sp.h*u;
   if(caught){const k=clamp(G.caughtT/1.2,0,1);u=u+(pu*1.02-u)*k;gy=gy+(playerGy+3-gy)*k}

@@ -147,7 +147,7 @@ MAPS.winter={name:'Winter',sub:'Schnee & Weihnachten',emoji:'❄️',price:700,n
   veh:[[220,60,60],[240,240,246],[60,90,170],[30,30,40]],vehKind:'car',land:['church'],lm:'rgba(70,84,130,.85)',lmLit:'rgba(255,220,150,.95)'};
 MAPS.japan={name:'Japan',sub:'Kirschblüte, Tempel & Neon',emoji:'🗾',price:800,
   sky:['#4a8be0','#a6ccf2','#ffe2ea'],fog:[250,232,240],fogD:84,glow:'255,238,236',clouds:'255,255,255',
-  road:'road',asphalt:['rgb(192,178,186)','rgb(92,92,104)','rgb(66,66,78)'],g:['rgb(206,230,200)','rgb(124,170,120)','rgb(92,136,92)'],sidewalk:[222,214,208],lineCol:'rgba(255,255,255,.9)',curb:'rgba(230,50,70,.9)',
+  road:'road',asphalt:['rgb(192,178,186)','rgb(92,92,104)','rgb(66,66,78)'],g:['rgb(206,230,200)','rgb(124,170,120)','rgb(92,136,92)'],sidewalk:[222,214,208],lineCol:'rgba(255,255,255,.9)',curb:'rgba(214,208,200,.9)',
   styles:['jpsign','jpsign','neon','jpsign','brick'],bc:[[246,214,222],[214,232,246],[250,236,190],[200,236,210],[236,206,240],[250,210,170],[226,226,230],[190,214,236]],
   win:[255,236,190],win2:[255,120,140],lit:.5,hmin:4,hmax:12,lamp:{col:[255,226,180]},tree:'shidare',treeCols:[[255,246,250],[255,228,240],[250,202,224],[238,152,192]],props:['toro','nobori'],propDensity:.3,
   sparseProps:{2:['vending',-1],8:['vending',1],5:['yatai',1],11:['maneki',-1]},gates:[6],lanternStrings:true,dragons:['blue','white'],pedList:'jp',busy:true,
