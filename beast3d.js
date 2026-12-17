@@ -28,7 +28,13 @@ function load(id,cfg){
   if(models[id]||loading[id]||failed)return;
   if(!init())return;
   loading[id]=true;
-  new GLTFLoader().load(cfg.url,g=>{
+  // Die Modelle liegen als Base64-Text vor (wird überall ausgeliefert, auch wo .glb nicht erlaubt ist)
+  const onFail=()=>{delete loading[id];models[id]={bad:true}};
+  fetch(cfg.url).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(t=>{
+    const bin=atob(t.trim()),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+    new GLTFLoader().parse(buf.buffer,'',onModel,onFail);
+  }).catch(onFail);
+  const onModel=g=>{
     const root=g.scene;
     root.updateMatrixWorld(true);
     // Modell ausrichten: Hinterteil zur Kamera (+Z), Füße auf y=0, mittig
@@ -48,7 +54,7 @@ function load(id,cfg){
     const fsz=Math.max(maxY-minY,maxX-minX)/(cfg.fit||.9),cx=(minX+maxX)/2,bottom=minY-fsz*.05;
     models[id]={holder,h:s2.y,size:fsz,cam:{pos:cam.position.clone(),l:cx-fsz/2,r:cx+fsz/2,b:bottom,t:bottom+fsz,hh},cfg};
     delete loading[id];
-  },undefined,()=>{delete loading[id];models[id]={bad:true}});
+  };
 }
 
 /* Zeichnet ein Bild des Tiers; liefert das Canvas oder null */
