@@ -71,23 +71,29 @@ const SKINS=[
  H({id:'quantenfuchs',name:'Quantenfuchs',cat:'hero',price:1200,build:'hero',f:true,h:1.46,top:'#ff4db0',topType:'hero',topD:'#b0206f',bot:'#1c1c28',botType:'hero',shoe:'#ff4db0',sole:'#6a0e44',skin:'#f0cdb0',hair:'#14101c',hairHi:'#7a4aff',style:'ponytail',emblem:'#7af0ff',mask:'#1c1c28',belt:'#7af0ff',gloves:'#1c1c28',web:'#7af0ff',ears:true}),
  H({id:'kosmoswaechter',name:'Kosmoswächter',cat:'hero',price:1400,build:'hero',h:1.62,top:'#2a1f6a',topType:'hero',topD:'#150e3e',bot:'#1a1448',botType:'hero',shoe:'#6a5aff',sole:'#2a2080',skin:'#d9a67c',hair:'#0f0b1c',style:'cowl',cape:'#4a3ac8',capeD:'#241a78',emblem:'#ffe066',mask:'#150e3e',belt:'#ffe066',gloves:'#6a5aff',plates:'#6a5aff',bolt:true}),
  // --- Tiere ---
- A({id:'hund',name:'Golden Retriever',cat:'animal',body:'cat',price:500,base:'#d9a24c',dark:'#9a6a2a',light:'#f0d79a',ear:'#b5792f',ears:'floppy',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f0d79a',big:.88,headLow:.97,scale:.95}),
- A({id:'kitten',name:'Kätzchen',cat:'animal',body:'cat',price:250,base:'#b9824a',dark:'#5a3a1c',light:'#f0e2c8',ear:'#8a5c32',pattern:'tabby',tailRings:true,kitten:true,socks:true,tail:'curve',scale:.62}),
- A({id:'hauskatze',name:'Hauskatze',cat:'animal',body:'cat',price:350,base:'#8f8f98',dark:'#4a4a54',light:'#e6e6ea',ear:'#6e6e78',pattern:'tabby',tailRings:true,socks:true,tail:'curve',scale:.8}),
- A({id:'siam',name:'Siamkatze',cat:'animal',body:'cat',price:450,base:'#ecdcc0',dark:'#4a3426',light:'#f7efdf',ear:'#3a2a20',earBack:'#4a3426',tipCol:'#4a3426',tailRings:false,pattern:'none',tail:'curve',scale:.82}),
+ A({id:'hund',name:'Golden Retriever',cat:'animal',body:'cat',price:500,base:'#d9a24c',dark:'#9a6a2a',light:'#f0d79a',ear:'#b5792f',ears:'floppy',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f0d79a',big:.88,headLow:.97,scale:.95,glb:{url:'models/dog.b64.txt',yaw:Math.PI,h3:.9}}),
+ A({id:'kitten',name:'Kätzchen',cat:'animal',body:'cat',price:250,base:'#b9824a',dark:'#5a3a1c',light:'#f0e2c8',ear:'#8a5c32',pattern:'tabby',tailRings:true,kitten:true,socks:true,tail:'curve',scale:.62,glb:{url:'models/kitten.b64.txt',yaw:Math.PI,h3:.55}}),
+ A({id:'hauskatze',name:'Hauskatze',cat:'animal',body:'cat',price:350,base:'#8f8f98',dark:'#4a4a54',light:'#e6e6ea',ear:'#6e6e78',pattern:'tabby',tailRings:true,socks:true,tail:'curve',scale:.8,glb:{url:'models/cattux.b64.txt',yaw:Math.PI,h3:.75}}),
+ A({id:'siam',name:'Siamkatze',cat:'animal',body:'cat',price:450,base:'#ecdcc0',dark:'#4a3426',light:'#f7efdf',ear:'#3a2a20',earBack:'#4a3426',tipCol:'#4a3426',tailRings:false,pattern:'none',tail:'curve',scale:.82,glb:{url:'models/catrag.b64.txt',yaw:Math.PI,h3:.8}}),
  A({id:'katze',name:'Tiger',cat:'animal',body:'cat',price:700,base:'#d9822b',dark:'#1d1209',light:'#f4e8d0',ear:'#6a4420',earBack:'#16100a',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,tail:'curve',scale:1.25,glb:{url:'models/tiger.b64.txt',yaw:Math.PI,h3:1.0}}),
  A({id:'schwarztiger',name:'Schwarzer Tiger',cat:'animal',body:'cat',price:1100,base:'#2b2420',dark:'#08070a',light:'#5a4c42',ear:'#1a1512',earBack:'#0a0908',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,sheen:true,tail:'curve',scale:1.25,glb:{url:'models/tiger.b64.txt',yaw:Math.PI,h3:1.0,tint:0x3a2c26}}),
- A({id:'wolf',name:'Wolf',cat:'animal',body:'cat',price:800,base:'#8a8d93',dark:'#3f4249',light:'#d4d7dc',ear:'#5f6268',earBack:'#2c2e33',earH:1.25,pattern:'none',tailBush:true,tailThick:1.1,tipCol:'#2f3136',big:.9,headLow:.95,scale:1.02}),
- A({id:'fuchs',name:'Rotfuchs',cat:'animal',body:'cat',price:700,base:'#cf5a1e',dark:'#7a300f',light:'#f4ebdc',ear:'#2a1a12',earH:1.45,legCol:'#2a1a12',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f8f3e8',big:.8,headLow:.97,scale:.7}),
+ A({id:'wolf',name:'Wolf',cat:'animal',body:'cat',price:800,base:'#8a8d93',dark:'#3f4249',light:'#d4d7dc',ear:'#5f6268',earBack:'#2c2e33',earH:1.25,pattern:'none',tailBush:true,tailThick:1.1,tipCol:'#2f3136',big:.9,headLow:.95,scale:1.02,glb:{url:'models/wolf.b64.txt',yaw:Math.PI,h3:1.0}}),
+ A({id:'fuchs',name:'Rotfuchs',cat:'animal',body:'cat',price:700,base:'#cf5a1e',dark:'#7a300f',light:'#f4ebdc',ear:'#2a1a12',earH:1.45,legCol:'#2a1a12',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f8f3e8',big:.8,headLow:.97,scale:.7,glb:{url:'models/fox.b64.txt',yaw:Math.PI,h3:.75}}),
  // --- Zoo-Tiere ---
  A({id:'loewe',name:'Löwe',cat:'animal',body:'beast',beast:'lion',price:900,base:'#cc9a52',dark:'#7a5424',light:'#ecd3a0',ear:'#8a5c2c',maneCol:'#6a3f1a',tuft:'#2a160a',scale:1.15,glb:{url:'models/lion.b64.txt',yaw:Math.PI,h3:1.05}}),
  A({id:'zebra',name:'Zebra',cat:'animal',body:'beast',beast:'zebra',price:900,base:'#f2f1ed',dark:'#14141a',light:'#ffffff',ear:'#f2f1ed',pattern:'stripes',scale:1.1,glb:{url:'models/zebra.b64.txt',yaw:Math.PI,h3:1.3}}),
  A({id:'panda',name:'Panda',cat:'animal',body:'beast',beast:'panda',price:1000,base:'#f6f4f0',dark:'#1a1a1c',light:'#ffffff',ear:'#1a1a1c',legCol:'#1c1c1e',band:'#1c1c1e',scale:1.05}),
  A({id:'eisbaer',name:'Eisbär',cat:'animal',body:'beast',beast:'polar',price:1000,base:'#f2efe4',dark:'#cfc8b4',light:'#ffffff',ear:'#e0dac8',scale:1.2,glb:{url:'models/polar.b64.txt',yaw:Math.PI,h3:1.1}}),
  A({id:'gorilla',name:'Gorilla',cat:'animal',body:'ape',price:1100,base:'#2c2c31',dark:'#101013',light:'#5a5a64',ear:'#1c1c20',saddle:true,scale:1.15}),
- A({id:'elefant',name:'Elefant',cat:'animal',body:'beast',beast:'elephant',price:1300,base:'#8f949e',dark:'#5a5f68',light:'#b8bec8',ear:'#7c828c',scale:1.45,glb:{url:'models/elephant.b64.txt',yaw:Math.PI,h3:1.9}}),
- A({id:'panther',name:'Schwarzer Panther',cat:'animal',body:'cat',price:1000,pattern:'rosette',big:.95,headLow:.88,tailRings:false,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true}),
- A({id:'gepard',name:'Gepard',cat:'animal',body:'cat',big:.85,headLow:.9,roundEars:true,earBack:'#2c1d0c',price:1100,tailRings:true,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05})
+ A({id:'elefant',name:'Elefant',cat:'animal',body:'beast',beast:'elephant',price:1300,base:'#8f949e',dark:'#5a5f68',light:'#b8bec8',ear:'#7c828c',scale:1.45,glb:{url:'models/elephant.b64.txt',yaw:Math.PI,h3:1.65}}),
+ A({id:'giraffe',name:'Giraffe',cat:'animal',body:'beast',beast:'zebra',price:1200,base:'#d9a24a',dark:'#7a4a1a',light:'#f0d79a',ear:'#d9a24a',scale:1.4,glb:{url:'models/giraffe.b64.txt',yaw:Math.PI,h3:1.85}}),
+ A({id:'nashorn',name:'Nashorn',cat:'animal',body:'beast',beast:'polar',price:1200,base:'#9a9a9e',dark:'#5a5a60',light:'#c4c4c8',ear:'#8a8a90',scale:1.2,glb:{url:'models/rhino.b64.txt',yaw:Math.PI,h3:1.4}}),
+ A({id:'nilpferd',name:'Nilpferd',cat:'animal',body:'beast',beast:'panda',price:1100,base:'#8a8494',dark:'#5a566a',light:'#b0aabc',ear:'#7a7486',scale:1.15,glb:{url:'models/hippo.b64.txt',yaw:Math.PI,h3:1.15}}),
+ A({id:'kaenguru',name:'Känguru',cat:'animal',body:'beast',beast:'zebra',price:1000,base:'#c4825a',dark:'#7a4a2a',light:'#e8c4a0',ear:'#c4825a',scale:1.2,glb:{url:'models/kangaroo.b64.txt',yaw:Math.PI,h3:1.5,bob:2.6}}),
+ A({id:'kamel',name:'Kamel',cat:'animal',body:'beast',beast:'zebra',price:1000,base:'#d4b27a',dark:'#8a6a3a',light:'#ecd9b0',ear:'#d4b27a',scale:1.3,glb:{url:'models/camel.b64.txt',yaw:Math.PI,h3:1.55}}),
+ A({id:'grizzly',name:'Grizzlybär',cat:'animal',body:'beast',beast:'polar',price:1100,base:'#6a4a32',dark:'#3a2818',light:'#8a6a4a',ear:'#5a3e2a',scale:1.2,glb:{url:'models/grizzly.b64.txt',yaw:Math.PI,h3:1.35}}),
+ A({id:'panther',name:'Schwarzer Panther',cat:'animal',body:'cat',price:1000,pattern:'rosette',big:.95,headLow:.88,tailRings:false,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true,glb:{url:'models/jaguar.b64.txt',yaw:Math.PI,h3:.95,tint:0x26262c}}),
+ A({id:'gepard',name:'Gepard',cat:'animal',body:'cat',big:.85,headLow:.9,roundEars:true,earBack:'#2c1d0c',price:1100,tailRings:true,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05,glb:{url:'models/cheetah.b64.txt',yaw:Math.PI,h3:.95}})
 ];
 const skinById=id=>SKINS.find(s=>s.id===id)||SKINS[0];
 
@@ -531,7 +537,7 @@ function paintApe(c,u,sp,o){
 function glbUnits(sk){const B=window.Beast3D,inf=B&&B.info&&B.info(sk.id);return (inf?inf.size/inf.h:1.4)*sk.glb.h3}
 function paintGLB(c,u,sk,o){
   const B=window.Beast3D;if(!B)return false;
-  if(!B.has(sk.id)){B.load(sk.id,{url:sk.glb.url,yaw:sk.glb.yaw,tint:sk.glb.tint,fit:sk.glb.fit});return false}
+  if(!B.has(sk.id)){if(!(o&&o.noload))B.load(sk.id,{url:sk.glb.url,yaw:sk.glb.yaw,tint:sk.glb.tint,fit:sk.glb.fit,bob:sk.glb.bob});return false}
   if(!B.ok())return false;
   const inf=B.info(sk.id),f=B.frame(sk.id,{ph:(o&&o.ph)||0,air:!!(o&&o.air),t:(o&&o.t)||0});if(!f||!inf)return false;
   const px=inf.size/inf.h*sk.glb.h3*u;
