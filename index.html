@@ -613,14 +613,16 @@ function spawnObstacle(){
   const o={type:t,target:G.lane,final:!move,vis:move?0:1,pos:G.D+rnd(GAP_MIN,GAP_MAX)*VBASE+ASK_DIST,depth:move?4.5:.5,state:'approach',smashed:0,acted:false,hit:false,q:null};
   G.obs.push(o);G.cur=o;
   genCoins(G.D+18,o.pos-ASK_DIST-10);
-  genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
+  const hEnd=genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
+  genHazards(Math.max(hEnd,o.pos-ASK_DIST-LOCK-2),o.pos-ASK_DIST-13,true); // auch kurz vor der Frage ist die Straße nicht leer
   G.coins=G.coins.filter(c=>!G.haz.some(h=>c.pos>h.pos-7&&c.pos<h.pos+h.depth+3));
   if(G.lives<G.maxLives&&G.maxLives>1&&Math.random()<.85){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
 }
 /* Zusatz-Hindernisse ohne Frage: ausweichen, springen oder gleiten */
-function genHazards(from,to){
+function genHazards(from,to,safe){
   let pos=from;
   const one=()=>{
+    if(safe)return Math.random()<.55?{type:'low',lanes:[0,1,2]}:{type:'high',lanes:[0,1,2]}; // in der gesperrten Zone nur Springen/Gleiten, kein Spurwechsel nötig
     const r=Math.random(),free=Math.floor(Math.random()*3),others=[0,1,2].filter(x=>x!==free);
     if(r<.16)return{type:'block',lanes:[Math.floor(Math.random()*3)]};
     if(r<.3)return{type:'block',lanes:others};
@@ -636,8 +638,9 @@ function genHazards(from,to){
     // weitere Hindernisse direkt hintereinander (z. B. springen, dann ausweichen)
     if(Math.random()<dp&&pos+rnd(.85,1.05)*VBASE*pk+4<to){pos+=rnd(.85,1.05)*VBASE*pk+(h.depth||0);h=one();add(h);
       if(Math.random()<tp&&pos+rnd(.85,1.05)*VBASE*pk+4<to){pos+=rnd(.85,1.05)*VBASE*pk+(h.depth||0);h=one();add(h)}}
-    pos+=rnd(.95,1.6)*VBASE*gk;
+    pos+=rnd(.95,1.6)*VBASE*gk*(safe?.9:1);
   }
+  return pos;
 }
 function loseLife(){
   if(G.inv>0||G.lives<=0)return false;
