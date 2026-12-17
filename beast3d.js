@@ -70,6 +70,7 @@ function frame(id,o){
   m.holder.rotation.z=Math.sin(ph)*.045*k;
   m.holder.rotation.x=(air?-.08:Math.sin(ph*2)*.03)*k;
   m.holder.rotation.y=(cfg.yaw||0)+Math.sin(ph)*.03*k;
+  m.holder.scale.x=(cfg.mirror&&Math.sin(ph)<0)?-1:1;      // starre Laufpose: links/rechts spiegeln wirkt wie Schritte
   renderer.render(scene,camera);
   return renderer.domElement;
 }
