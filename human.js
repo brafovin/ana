@@ -75,17 +75,17 @@ const SKINS=[
  A({id:'kitten',name:'Kätzchen',cat:'animal',body:'cat',price:250,base:'#b9824a',dark:'#5a3a1c',light:'#f0e2c8',ear:'#8a5c32',pattern:'tabby',tailRings:true,kitten:true,socks:true,tail:'curve',scale:.62}),
  A({id:'hauskatze',name:'Hauskatze',cat:'animal',body:'cat',price:350,base:'#8f8f98',dark:'#4a4a54',light:'#e6e6ea',ear:'#6e6e78',pattern:'tabby',tailRings:true,socks:true,tail:'curve',scale:.8}),
  A({id:'siam',name:'Siamkatze',cat:'animal',body:'cat',price:450,base:'#ecdcc0',dark:'#4a3426',light:'#f7efdf',ear:'#3a2a20',earBack:'#4a3426',tipCol:'#4a3426',tailRings:false,pattern:'none',tail:'curve',scale:.82}),
- A({id:'katze',name:'Tiger',cat:'animal',body:'cat',price:700,base:'#d9822b',dark:'#1d1209',light:'#f4e8d0',ear:'#6a4420',earBack:'#16100a',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,tail:'curve',scale:1.25}),
- A({id:'schwarztiger',name:'Schwarzer Tiger',cat:'animal',body:'cat',price:1100,base:'#2b2420',dark:'#08070a',light:'#5a4c42',ear:'#1a1512',earBack:'#0a0908',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,sheen:true,tail:'curve',scale:1.25}),
+ A({id:'katze',name:'Tiger',cat:'animal',body:'cat',price:700,base:'#d9822b',dark:'#1d1209',light:'#f4e8d0',ear:'#6a4420',earBack:'#16100a',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,tail:'curve',scale:1.25,glb:{url:'models/tiger.glb',yaw:Math.PI,h3:1.0}}),
+ A({id:'schwarztiger',name:'Schwarzer Tiger',cat:'animal',body:'cat',price:1100,base:'#2b2420',dark:'#08070a',light:'#5a4c42',ear:'#1a1512',earBack:'#0a0908',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,sheen:true,tail:'curve',scale:1.25,glb:{url:'models/tiger.glb',yaw:Math.PI,h3:1.0,tint:0x3a2c26}}),
  A({id:'wolf',name:'Wolf',cat:'animal',body:'cat',price:800,base:'#8a8d93',dark:'#3f4249',light:'#d4d7dc',ear:'#5f6268',earBack:'#2c2e33',earH:1.25,pattern:'none',tailBush:true,tailThick:1.1,tipCol:'#2f3136',big:.9,headLow:.95,scale:1.02}),
  A({id:'fuchs',name:'Rotfuchs',cat:'animal',body:'cat',price:700,base:'#cf5a1e',dark:'#7a300f',light:'#f4ebdc',ear:'#2a1a12',earH:1.45,legCol:'#2a1a12',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f8f3e8',big:.8,headLow:.97,scale:.7}),
  // --- Zoo-Tiere ---
- A({id:'loewe',name:'Löwe',cat:'animal',body:'beast',beast:'lion',price:900,base:'#cc9a52',dark:'#7a5424',light:'#ecd3a0',ear:'#8a5c2c',maneCol:'#6a3f1a',tuft:'#2a160a',scale:1.15}),
- A({id:'zebra',name:'Zebra',cat:'animal',body:'beast',beast:'zebra',price:900,base:'#f2f1ed',dark:'#14141a',light:'#ffffff',ear:'#f2f1ed',pattern:'stripes',scale:1.1}),
+ A({id:'loewe',name:'Löwe',cat:'animal',body:'beast',beast:'lion',price:900,base:'#cc9a52',dark:'#7a5424',light:'#ecd3a0',ear:'#8a5c2c',maneCol:'#6a3f1a',tuft:'#2a160a',scale:1.15,glb:{url:'models/lion.glb',yaw:Math.PI,h3:1.05}}),
+ A({id:'zebra',name:'Zebra',cat:'animal',body:'beast',beast:'zebra',price:900,base:'#f2f1ed',dark:'#14141a',light:'#ffffff',ear:'#f2f1ed',pattern:'stripes',scale:1.1,glb:{url:'models/zebra.glb',yaw:Math.PI,h3:1.3}}),
  A({id:'panda',name:'Panda',cat:'animal',body:'beast',beast:'panda',price:1000,base:'#f6f4f0',dark:'#1a1a1c',light:'#ffffff',ear:'#1a1a1c',legCol:'#1c1c1e',band:'#1c1c1e',scale:1.05}),
- A({id:'eisbaer',name:'Eisbär',cat:'animal',body:'beast',beast:'polar',price:1000,base:'#f2efe4',dark:'#cfc8b4',light:'#ffffff',ear:'#e0dac8',scale:1.2}),
+ A({id:'eisbaer',name:'Eisbär',cat:'animal',body:'beast',beast:'polar',price:1000,base:'#f2efe4',dark:'#cfc8b4',light:'#ffffff',ear:'#e0dac8',scale:1.2,glb:{url:'models/polar.glb',yaw:Math.PI,h3:1.1}}),
  A({id:'gorilla',name:'Gorilla',cat:'animal',body:'ape',price:1100,base:'#2c2c31',dark:'#101013',light:'#5a5a64',ear:'#1c1c20',saddle:true,scale:1.15}),
- A({id:'elefant',name:'Elefant',cat:'animal',body:'beast',beast:'elephant',price:1300,base:'#8f949e',dark:'#5a5f68',light:'#b8bec8',ear:'#7c828c',scale:1.45}),
+ A({id:'elefant',name:'Elefant',cat:'animal',body:'beast',beast:'elephant',price:1300,base:'#8f949e',dark:'#5a5f68',light:'#b8bec8',ear:'#7c828c',scale:1.45,glb:{url:'models/elephant.glb',yaw:Math.PI,h3:1.9}}),
  A({id:'panther',name:'Schwarzer Panther',cat:'animal',body:'cat',price:1000,pattern:'rosette',big:.95,headLow:.88,tailRings:false,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true}),
  A({id:'gepard',name:'Gepard',cat:'animal',body:'cat',big:.85,headLow:.9,roundEars:true,earBack:'#2c1d0c',price:1100,tailRings:true,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05})
 ];
@@ -527,6 +527,17 @@ function paintApe(c,u,sp,o){
   for(const sx of[-1,1]){const rg=c.createRadialGradient(U(sx*.22*S),-U(.98*S+bob),0,U(sx*.22*S),-U(.98*S+bob),U(.14*S));rg.addColorStop(0,'rgba(255,255,255,.16)');rg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=rg;c.beginPath();c.ellipse(U(sx*.22*S),-U(.98*S+bob),U(.14*S),U(.13*S),0,0,7);c.fill()}
 }
 
+/* ---------- 3D-Tiere (echte GLB-Modelle, siehe beast3d.js); solange sie laden oder wenn WebGL fehlt: 2D-Version ---------- */
+function glbUnits(sk){const B=window.Beast3D,inf=B&&B.info&&B.info(sk.id);return (inf?inf.size/inf.h:1.4)*sk.glb.h3}
+function paintGLB(c,u,sk,o){
+  const B=window.Beast3D;if(!B)return false;
+  if(!B.has(sk.id)){B.load(sk.id,{url:sk.glb.url,yaw:sk.glb.yaw,tint:sk.glb.tint,fit:sk.glb.fit});return false}
+  if(!B.ok())return false;
+  const inf=B.info(sk.id),f=B.frame(sk.id,{ph:(o&&o.ph)||0,air:!!(o&&o.air),t:(o&&o.t)||0});if(!f||!inf)return false;
+  const px=inf.size/inf.h*sk.glb.h3*u;
+  c.drawImage(f,-px/2,-px*.95,px,px);
+  return true;
+}
 /* Einheitliche Zeichenfunktion (Menschen und Tiere) */
-function paintSkin(c,u,sk,o){sk.kind==='animal'?(sk.body==='beast'?paintBeast(c,u,sk,o):sk.body==='ape'?paintApe(c,u,sk,o):sk.body==='cat'?paintCat(c,u,sk,o):paintAnimal(c,u,sk,o)):paintHuman(c,u,sk,o)}
-function skinHeight(sk){return sk.kind==='animal'?(sk.body==='ape'?1.3:sk.body==='beast'?1.1:.95)*(sk.scale||1):sk.h}
+function paintSkin(c,u,sk,o){if(sk.glb&&paintGLB(c,u,sk,o))return;sk.kind==='animal'?(sk.body==='beast'?paintBeast(c,u,sk,o):sk.body==='ape'?paintApe(c,u,sk,o):sk.body==='cat'?paintCat(c,u,sk,o):paintAnimal(c,u,sk,o)):paintHuman(c,u,sk,o)}
+function skinHeight(sk){if(sk.glb&&window.Beast3D&&window.Beast3D.has&&window.Beast3D.has(sk.id))return glbUnits(sk);return sk.kind==='animal'?(sk.body==='ape'?1.3:sk.body==='beast'?1.1:.95)*(sk.scale||1):sk.h}
