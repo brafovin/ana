@@ -53,14 +53,14 @@ const SKINS=[
  H({id:'aurora',name:'Aurora',cat:'hero',price:1000,build:'hero',f:true,h:1.46,top:'#f4f1e8',topType:'hero',topD:'#c9c2ae',bot:'#e9e2cf',botType:'hero',shoe:'#d9b13b',sole:'#8a6c1c',skin:'#eec3a0',hair:'#e8c36a',hairHi:'#fbe2a0',style:'long',cape:'#e2b94a',capeD:'#a8812a',emblem:'#d9b13b',mask:'#f4f1e8',belt:'#d9b13b',gloves:'#d9b13b',tiara:true}),
  H({id:'phoenix',name:'Phönix',cat:'hero',price:1100,build:'hero',f:true,h:1.46,top:'#c9381e',topType:'hero',topD:'#8a2412',bot:'#e0801f',botType:'hero',shoe:'#f2c53a',sole:'#8a5a10',skin:'#d9a67c',hair:'#5a1a0e',hairHi:'#d9571e',style:'ponytail',cape:'#e0601f',capeD:'#a63c12',emblem:'#ffd23f',mask:'#c9381e',belt:'#f2c53a',gloves:'#f2c53a'}),
  // --- Tiere ---
- A({id:'hund',name:'Golden Retriever',cat:'animal',price:500,ears:'floppy',base:'#c98d3f',dark:'#8d5d22',light:'#e8c27a',ear:'#a8702c',tail:'plume',scale:1}),
+ A({id:'hund',name:'Golden Retriever',cat:'animal',body:'cat',price:500,base:'#d9a24c',dark:'#9a6a2a',light:'#f0d79a',ear:'#b5792f',ears:'floppy',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f0d79a',big:.88,headLow:.97,scale:.95}),
  A({id:'kitten',name:'Kätzchen',cat:'animal',body:'cat',price:250,base:'#b9824a',dark:'#5a3a1c',light:'#f0e2c8',ear:'#8a5c32',pattern:'tabby',tailRings:true,kitten:true,socks:true,tail:'curve',scale:.62}),
  A({id:'hauskatze',name:'Hauskatze',cat:'animal',body:'cat',price:350,base:'#8f8f98',dark:'#4a4a54',light:'#e6e6ea',ear:'#6e6e78',pattern:'tabby',tailRings:true,socks:true,tail:'curve',scale:.8}),
  A({id:'siam',name:'Siamkatze',cat:'animal',body:'cat',price:450,base:'#ecdcc0',dark:'#4a3426',light:'#f7efdf',ear:'#3a2a20',earBack:'#4a3426',tipCol:'#4a3426',tailRings:false,pattern:'none',tail:'curve',scale:.82}),
  A({id:'katze',name:'Tiger',cat:'animal',body:'cat',price:700,base:'#d9822b',dark:'#1d1209',light:'#f4e8d0',ear:'#6a4420',earBack:'#16100a',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,tail:'curve',scale:1.25}),
  A({id:'schwarztiger',name:'Schwarzer Tiger',cat:'animal',body:'cat',price:1100,base:'#2b2420',dark:'#08070a',light:'#5a4c42',ear:'#1a1512',earBack:'#0a0908',pattern:'stripes',tailRings:true,big:.98,tailThick:1.1,tailLen:1,headLow:.97,roundEars:true,sheen:true,tail:'curve',scale:1.25}),
- A({id:'wolf',name:'Wolf',cat:'animal',price:800,base:'#7c7f86',dark:'#3f4249',light:'#c9ccd2',ear:'#5a5d64',tail:'bush',scale:1.1}),
- A({id:'fuchs',name:'Rotfuchs',cat:'animal',price:700,base:'#c4571f',dark:'#6a2a0e',light:'#f2e8d8',ear:'#2a1a12',tail:'bush',scale:.9}),
+ A({id:'wolf',name:'Wolf',cat:'animal',body:'cat',price:800,base:'#8a8d93',dark:'#3f4249',light:'#d4d7dc',ear:'#5f6268',earBack:'#2c2e33',earH:1.25,pattern:'none',tailBush:true,tailThick:1.1,tipCol:'#2f3136',big:.9,headLow:.95,scale:1.02}),
+ A({id:'fuchs',name:'Rotfuchs',cat:'animal',body:'cat',price:700,base:'#cf5a1e',dark:'#7a300f',light:'#f4ebdc',ear:'#2a1a12',earH:1.45,legCol:'#2a1a12',pattern:'none',tailBush:true,tailThick:1.15,tipCol:'#f8f3e8',big:.8,headLow:.97,scale:.7}),
  A({id:'panther',name:'Schwarzer Panther',cat:'animal',body:'cat',price:1000,pattern:'rosette',big:.95,headLow:.88,tailRings:false,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true}),
  A({id:'gepard',name:'Gepard',cat:'animal',body:'cat',big:.85,headLow:.9,roundEars:true,earBack:'#2c1d0c',price:1100,tailRings:true,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05})
 ];
@@ -310,20 +310,29 @@ function paintCat(c,u,sp,o){
   const tl=sp.tailLen||1,tt=sp.tailThick||1;
   const tp=(t)=>{ // Punkt auf der Schwanzkurve
     const x=(Math.sin(t*3.1)*.11*t+tw*t*2)*S*tl,y=(.5+t*.62*tl+Math.sin(t*2.4)*.04)*S;return[x,y+bob]};
+  const lg=sp.legCol||base;
+  const bushTail=()=>{ // Buschiger Schwanz von hinten: dicker Pinsel mit hellerer Spitze
+    const tx=tw*1.6*S,ty=.47*S+bob,rx=.095*S*tt,ry=.125*S*tt;
+    blob(c,u,tx,ty,rx,ry,base);
+    c.strokeStyle=shade(base,.7);c.globalAlpha=.5;c.lineWidth=Math.max(.7,u*.006);c.beginPath();for(let i=0;i<46;i++){const aa=hh(i*7)*6.28,r=Math.sqrt(hh(i*3+1));c.moveTo(U(tx+Math.cos(aa)*rx*r),-U(ty+Math.sin(aa)*ry*r));c.lineTo(U(tx+Math.cos(aa)*rx*r*1.06),-U(ty+Math.sin(aa)*ry*r*1.06-.02*S))}c.stroke();c.globalAlpha=1;
+    c.fillStyle=sp.tipCol||light;c.beginPath();c.ellipse(U(tx),-U(ty-ry*.28),U(rx*.62),U(ry*.5),0,0,7);c.fill();
+  };
+  if(!sp.tailBush)
   {const N=16;let pts=[];for(let i=0;i<=N;i++)pts.push(tp(i/N));
    for(let pass=0;pass<2;pass++){c.strokeStyle=pass?base:shade(base,.55);c.lineCap='round';
      for(let i=0;i<N;i++){const t=i/N,w=(pass?.052:.062)*S*tt*(1-.25*t)*(kit?.8:1);c.lineWidth=U(w);c.beginPath();c.moveTo(U(pts[i][0]),-U(pts[i][1]));c.lineTo(U(pts[i+1][0]),-U(pts[i+1][1]));c.stroke()}}
    if(sp.tailRings){for(let i=2;i<N;i+=2){const p=pts[i],q=pts[i+1],X=U(p[0]),Y=-U(p[1]),dx=U(q[0])-X,dy=-U(q[1])-Y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,w=U(.034*S*tt);c.strokeStyle=dark;c.lineWidth=U(.018*S*tt);c.beginPath();c.moveTo(X-nx*w,Y-ny*w);c.lineTo(X+nx*w,Y+ny*w);c.stroke()}}
    const e=pts[N],e2=pts[N-2];c.strokeStyle=sp.tipCol||dark;c.lineWidth=U(.05*S*tt);c.beginPath();c.moveTo(U(e2[0]),-U(e2[1]));c.lineTo(U(e[0]),-U(e[1]));c.stroke()}
   /* Vorderbeine (hinter dem Körper, strecken sich nach vorn) */
-  for(const[dx,a]of[[-1,sw2],[1,sw]]){const lift=air?.11*S:Math.max(0,a)*.15*S;tube(c,u,dx*.1*S*bw,.36*S+bob,.085*S*bw,dx*.12*S*bw,.07*S+lift,.06*S*bw,base);blob(c,u,dx*.12*S*bw,.04*S+lift,.048*S*bw,.032*S,sp.socks?light:base)}
+  for(const[dx,a]of[[-1,sw2],[1,sw]]){const lift=air?.11*S:Math.max(0,a)*.15*S;tube(c,u,dx*.1*S*bw,.36*S+bob,.085*S*bw,dx*.12*S*bw,.07*S+lift,.06*S*bw,lg);blob(c,u,dx*.12*S*bw,.04*S+lift,.048*S*bw,.032*S,sp.socks?light:lg)}
   /* Kopf & Ohren: spitze, aufrechte Katzenohren */
   const hx0=Math.sin(tm*3)*.012*S,hy=.78*S*(kit?.9:1)*(sp.headLow||1)+bob+spine*(sp.headLow?.5:1);
   blob(c,u,hx0,hy,.088*S*hs,.078*S*hs,base);
   if(sp.roundEars){for(const sx of[-1,1]){const ex=hx0+sx*.07*S,ey=hy+.05*S;blob(c,u,ex,ey,.034*S,.036*S,sp.ear);c.fillStyle=sp.earBack||'#f2eee4';c.beginPath();c.ellipse(U(ex),-U(ey+.004*S),U(.017*S),U(.02*S),0,0,7);c.fill()}}
+  else if(sp.ears==='floppy'){for(const sx of[-1,1]){blob(c,u,hx0+sx*.1*S,hy-.03*S,.036*S,.07*S,sp.ear,sx*.3)}}
   else for(const sx of[-1,1]){const ex=hx0+sx*.062*S*hs,ey=hy+.04*S*hs;
-    c.fillStyle=shade(sp.ear||base,.85);c.beginPath();c.moveTo(U(ex-sx*.045*S*hs),-U(ey-.02*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.115*S*hs*(kit?1.1:1)));c.lineTo(U(ex+sx*.058*S*hs),-U(ey-.02*S*hs));c.closePath();c.fill();
-    c.fillStyle='rgba(235,160,165,.45)';c.beginPath();c.moveTo(U(ex-sx*.02*S*hs),-U(ey-.01*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.08*S*hs));c.lineTo(U(ex+sx*.04*S*hs),-U(ey-.01*S*hs));c.closePath();c.fill();
+    c.fillStyle=shade(sp.ear||base,.85);c.beginPath();c.moveTo(U(ex-sx*.045*S*hs),-U(ey-.02*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.115*S*hs*(kit?1.1:1)*(sp.earH||1)));c.lineTo(U(ex+sx*.058*S*hs),-U(ey-.02*S*hs));c.closePath();c.fill();
+    c.fillStyle='rgba(235,160,165,.45)';c.beginPath();c.moveTo(U(ex-sx*.02*S*hs),-U(ey-.01*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.08*S*hs*(sp.earH||1)));c.lineTo(U(ex+sx*.04*S*hs),-U(ey-.01*S*hs));c.closePath();c.fill();
     if(sp.earBack){c.fillStyle=sp.earBack;c.beginPath();c.ellipse(U(ex+sx*.012*S*hs),-U(ey+.045*S*hs),U(.012*S*hs),U(.018*S*hs),0,0,7);c.fill()}}
   // Nackenfell / Kopfzeichnung
   if(sp.pattern==='stripes'||sp.pattern==='tabby'){for(let i=-1;i<=1;i++)ln(hx0+i*.028*S*hs,hy+.06*S*hs,hx0+i*.022*S*hs,hy-.02*S*hs,u*.012*S*hs,dark,.8)}
@@ -354,13 +363,14 @@ function paintCat(c,u,sp,o){
   /* Hinterbeine: kräftige Oberschenkel, Sprunggelenk, schmale Pfote */
   for(const[dx,a]of[[-1,sw],[1,sw2]]){
     const lift=air?(dx<0?.17:.08)*S:Math.max(0,a)*.23*S;
-    tube(c,u,dx*.145*S*bw,.42*S+bob,.15*S*bw,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,base);
-    tube(c,u,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,dx*.16*S*bw,.05*S+lift,.05*S*bw,base);
+    tube(c,u,dx*.145*S*bw,.42*S+bob,.15*S*bw,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,lg);
+    tube(c,u,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,dx*.16*S*bw,.05*S+lift,.05*S*bw,lg);
     if(sp.pattern==='stripes'||sp.pattern==='tabby'){for(let k=0;k<3;k++){const yy=(.34-k*.07)*S+lift*.3;ln(dx*.17*S*bw-.04*S*bw,yy,dx*.17*S*bw+.04*S*bw,yy-.008*S,u*.012*S,dark,.7)}}
     if(sp.big){c.fillStyle='rgba(244,236,214,.3)';c.beginPath();c.ellipse(U(dx*.12*S*bw),-U(.3*S+lift*.3+bob*.4),U(.022*S),U(.1*S),dx*.12,0,7);c.fill()}
-    blob(c,u,dx*.16*S*bw,.032*S+lift,.056*S*bw,.036*S,sp.socks?light:base);
+    blob(c,u,dx*.16*S*bw,.032*S+lift,.056*S*bw,.036*S,sp.socks?light:lg);
     c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(U(dx*.16*S*bw),-U(.02*S+lift),U(.045*S),U(.01*S),0,0,7);c.fill();
   }
+  if(sp.tailBush)bushTail();
 }
 
 /* Einheitliche Zeichenfunktion (Menschen und Tiere) */
