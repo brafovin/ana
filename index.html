@@ -563,7 +563,7 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
 ========================================================= */
 const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,LOCK=26;
 let VBASE=10.5; // Grundtempo; je nach Map etwas schneller (M.speedK)
-const GAP_MIN=6,GAP_MAX=9,SLOW_DIST=12; // Sekunden Laufzeit zwischen zwei Fragen
+const GAP_MIN=6,GAP_MAX=9,SLOW_DIST=4.2,HINT_DIST=11; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
 let G=null;
 const stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),panel=$('#panel');
@@ -756,7 +756,7 @@ function update(dt){
   if(!G||G.paused)return;
   const st=G.state,o=G.cur;
   if(st!=='intro'&&st!=='between'&&st!=='idle')G.tPlay+=dt;
-  G.inv=Math.max(0,G.inv-dt);G.sayT=Math.max(0,G.sayT-dt);G.nextHaz=null;
+  G.inv=Math.max(0,G.inv-dt);G.sayT=Math.max(0,G.sayT-dt);G.nextHaz=null;G.hintHaz=null;
   let target=VBASE,rate=6;
   if(st==='caught'){target=0;rate=3;G.caughtT+=dt;if(G.caughtT>1.7&&!G.over){G.over=true;gameOver()}}
   else if(st==='intro'||st==='between'){target=VBASE*.45}
@@ -767,7 +767,7 @@ function update(dt){
       if(o.state==='approach'&&o.final&&o.pos-G.D<=ASK_DIST){o.state='ask';startAsk()}
     }
     // Zeitlupe vor Zusatz-Hindernissen: du hast Zeit zum Springen, Gleiten oder Ausweichen
-    if(G.state==='run'&&assistOn()){for(const h of G.haz){const dz=h.pos-G.D;if(!h.hit&&dz>-h.depth*.5&&dz<SLOW_DIST){G.nextHaz=h;break}}if(G.nextHaz){target=VBASE*.4;rate=7}}
+    if(G.state==='run'&&assistOn()){for(const h of G.haz){const dz=h.pos-G.D;if(!h.hit&&dz>-h.depth*.5&&dz<HINT_DIST){G.hintHaz=h;if(dz<SLOW_DIST)G.nextHaz=h;break}}if(G.nextHaz){target=VBASE*.62;rate=9}}
   }else if(st==='ask'){
     G.timeLeft-=dt;
     const dz=o.pos-G.D;target=Math.max(0,dz-STOPD)/Math.max(G.timeLeft,.05);rate=5;

@@ -1162,7 +1162,7 @@ function drawHaz(hz){
   else highGantry(zf,dy);
   if(shrunk)ctx.restore();
   ctx.globalAlpha=1;
-  if(hz===G.nextHaz&&G.state==='run'&&!hz.hit){
+  if(hz===G.hintHaz&&G.state==='run'&&!hz.hit){
     const txt=hz.type==='high'?'↓ GLEITEN':hz.type==='low'?'↑ SPRINGEN':hz.type==='mixed'?'↔ AUSWEICHEN / ↑':'↔ AUSWEICHEN';
     const z=Math.max(zf,.7),X=PX(0,z),Y=PY(2.15,z)+Math.sin(tNow*6)*focal/z*.03,fs=clamp(focal/z*.3,10,30);
     ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';

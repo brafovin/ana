@@ -31,6 +31,20 @@ const SKINS=[
  H({id:'crimson',name:'Crimson',cat:'human',price:200,skin:'#d2a07a',hair:'#1a0f0c',hairHi:'#3c2a22',style:'short',top:'#c4262e',topD:'#8f1a20',topType:'hoodie',bot:'#8f1c22',botType:'pants',shoe:'#e03a42',sole:'#ffffff',pack:'#a8202a'}),
  H({id:'azure',name:'Azure',cat:'human',price:200,build:'f',h:1.42,skin:'#e8b894',hair:'#12305e',hairHi:'#3a6ab8',style:'bun',top:'#2f6fe0',topD:'#1f4fb0',topType:'jacket',bot:'#1f4fb0',botType:'leggings',shoe:'#7fb0ff',sole:'#ffffff',pack:'#2a5fc8'}),
  H({id:'sunny',name:'Sunny',cat:'human',price:250,skin:'#8a5a3a',hair:'#0f0b08',hairHi:'#2c2118',style:'buzz',top:'#f5c518',topD:'#c49a0c',topType:'tee',bot:'#e0b010',botType:'pants',shoe:'#ffe066',sole:'#ffffff'}),
+ // --- Vielfalt: weitere Menschen mit verschiedenen Hautfarben ---
+ H({id:'amara',name:'Amara',cat:'human',price:200,build:'f',h:1.41,skin:'#5a3826',hair:'#0c0806',hairHi:'#2a1d16',style:'bun',top:'#e8a21a',topD:'#b97c0c',topType:'hoodie',bot:'#2a3350',botType:'leggings',shoe:'#f4f4f4',sole:'#e8a21a',pack:'#3a2a1c'}),
+ H({id:'malik',name:'Malik',cat:'human',price:200,skin:'#6b4430',hair:'#0b0806',hairHi:'#241a14',style:'buzz',top:'#2e8f6a',topD:'#1f6a4d',topType:'jacket',bot:'#222a38',botType:'jeans',shoe:'#f2f2f2',sole:'#2e8f6a',pack:'#1f2a2a'}),
+ H({id:'zara',name:'Zara',cat:'human',price:250,build:'f',h:1.4,skin:'#8a5a3c',hair:'#150d09',hairHi:'#3a281d',style:'braid',top:'#c84b7a',topD:'#962f58',topType:'tee',bot:'#2c3a55',botType:'jeans',shoe:'#ffffff',sole:'#c84b7a'}),
+ H({id:'rohan',name:'Rohan',cat:'human',price:250,skin:'#b4764a',hair:'#14100d',hairHi:'#3b2e25',style:'short',top:'#e8e8ea',topD:'#b6b8c0',topType:'hoodie',bot:'#2a3f66',botType:'jeans',shoe:'#ee7b1f',sole:'#ffffff',pack:'#33333a'}),
+ H({id:'priya',name:'Priya',cat:'human',price:300,build:'f',h:1.4,skin:'#b9794c',hair:'#110b08',hairHi:'#33241b',style:'long',top:'#e0642c',topD:'#b04a1c',topType:'blouse',bot:'#2a2e45',botType:'skirt',shoe:'#f0d9a8',sole:'#ffffff'}),
+ H({id:'omar',name:'Omar',cat:'human',price:250,skin:'#c89a6e',hair:'#16100c',hairHi:'#3c2e24',style:'short',top:'#3b5d8a',topD:'#2a4468',topType:'jacket',bot:'#2b2f3a',botType:'pants',shoe:'#e8e8e8',sole:'#3b5d8a',pack:'#4a3d2c'}),
+ H({id:'layla',name:'Layla',cat:'human',price:300,build:'f',h:1.4,skin:'#cfa478',hair:'#1a110c',hairHi:'#46342a',style:'ponytail',top:'#2f8f8f',topD:'#206868',topType:'hoodie',bot:'#26303f',botType:'leggings',shoe:'#fafafa',sole:'#2f8f8f'}),
+ H({id:'hiro',name:'Hiro',cat:'human',price:250,skin:'#efcfa8',hair:'#0d0b0b',hairHi:'#2c2828',style:'short',top:'#c43a3a',topD:'#8f2828',topType:'tee',bot:'#1f2638',botType:'jeans',shoe:'#fefefe',sole:'#c43a3a',pack:'#222831'}),
+ H({id:'mei',name:'Mei',cat:'human',price:300,build:'f',h:1.4,skin:'#f1d3b0',hair:'#0b0a0c',hairHi:'#2a272c',style:'ponytail',top:'#f0f0f4',topD:'#c4c6d2',topType:'jacket',bot:'#c4455f',botType:'skirt',shoe:'#fefefe',sole:'#c4455f',pack:'#c4455f'}),
+ H({id:'lars',name:'Lars',cat:'human',price:200,skin:'#f3d6bc',hair:'#d9b36a',hairHi:'#f2d896',style:'short',top:'#375a7a',topD:'#264059',topType:'hoodie',bot:'#2b3342',botType:'jeans',shoe:'#e6e6e6',sole:'#ffffff',pack:'#3a4a38'}),
+ H({id:'emma',name:'Emma',cat:'human',price:250,build:'f',h:1.4,skin:'#f6dfca',hair:'#b4521f',hairHi:'#d98048',style:'long',top:'#3f7a4a',topD:'#2c5835',topType:'tee',bot:'#1f2a3d',botType:'jeans',shoe:'#f5f5f5',sole:'#3f7a4a'}),
+ H({id:'sofia',name:'Sofia',cat:'human',price:300,build:'f',h:1.41,skin:'#d9aa84',hair:'#2a160d',hairHi:'#5e3a26',style:'braid',top:'#e3c14a',topD:'#b0932c',topType:'jacket',bot:'#242c3e',botType:'leggings',shoe:'#fafafa',sole:'#e3c14a'}),
+ H({id:'diego',name:'Diego',cat:'human',price:250,skin:'#a8704a',hair:'#1b110b',hairHi:'#463226',style:'short',top:'#d6d6dc',topD:'#a2a4b0',topType:'tee',bot:'#3a2c24',botType:'pants',shoe:'#d33a3a',sole:'#ffffff',pack:'#2a3a52'}),
  // --- Superhelden (Originalfiguren) ---
  H({id:'falke',name:'Sturmfalke',cat:'hero',price:900,build:'hero',h:1.5,top:'#1f4a9c',topType:'hero',topD:'#12306a',bot:'#163a7c',botType:'hero',shoe:'#c8cbd6',sole:'#7a7e8c',skin:'#d9a67c',hair:'#2b1d12',hairHi:'#5a3f27',style:'cowl',cape:'#c8d0e0',capeD:'#8d97ad',emblem:'#e8eaf0',mask:'#14306e',belt:'#d9b13b',gloves:'#c8cbd6'}),
  H({id:'schatten',name:'Nachtwächter',cat:'hero',price:1000,build:'hero',h:1.52,top:'#202228',topType:'hero',topD:'#101116',bot:'#17181d',botType:'hero',shoe:'#0d0e12',sole:'#2a2c33',skin:'#caa07c',hair:'#0f0f12',style:'cowl',cape:'#16171d',capeD:'#08090c',emblem:'#d9b13b',mask:'#0f0f13',belt:'#b8902f',gloves:'#15161b',ears:true}),
@@ -39,12 +53,16 @@ const SKINS=[
  H({id:'aurora',name:'Aurora',cat:'hero',price:1000,build:'hero',f:true,h:1.46,top:'#f4f1e8',topType:'hero',topD:'#c9c2ae',bot:'#e9e2cf',botType:'hero',shoe:'#d9b13b',sole:'#8a6c1c',skin:'#eec3a0',hair:'#e8c36a',hairHi:'#fbe2a0',style:'long',cape:'#e2b94a',capeD:'#a8812a',emblem:'#d9b13b',mask:'#f4f1e8',belt:'#d9b13b',gloves:'#d9b13b',tiara:true}),
  H({id:'phoenix',name:'Phönix',cat:'hero',price:1100,build:'hero',f:true,h:1.46,top:'#c9381e',topType:'hero',topD:'#8a2412',bot:'#e0801f',botType:'hero',shoe:'#f2c53a',sole:'#8a5a10',skin:'#d9a67c',hair:'#5a1a0e',hairHi:'#d9571e',style:'ponytail',cape:'#e0601f',capeD:'#a63c12',emblem:'#ffd23f',mask:'#c9381e',belt:'#f2c53a',gloves:'#f2c53a'}),
  // --- Tiere ---
- A({id:'hund',name:'Golden Retriever',cat:'animal',price:500,base:'#c98d3f',dark:'#8d5d22',light:'#e8c27a',ear:'#a8702c',tail:'plume',scale:1}),
- A({id:'katze',name:'Tigerkatze',cat:'animal',price:600,base:'#c47f35',dark:'#3a2410',light:'#e8d2a8',ear:'#8a5a28',pattern:'stripes',tail:'curve',scale:.85}),
+ A({id:'hund',name:'Golden Retriever',cat:'animal',price:500,ears:'floppy',base:'#c98d3f',dark:'#8d5d22',light:'#e8c27a',ear:'#a8702c',tail:'plume',scale:1}),
+ A({id:'kitten',name:'Kätzchen',cat:'animal',body:'cat',price:250,base:'#b9824a',dark:'#5a3a1c',light:'#f0e2c8',ear:'#8a5c32',pattern:'tabby',tailRings:true,kitten:true,socks:true,tail:'curve',scale:.62}),
+ A({id:'hauskatze',name:'Hauskatze',cat:'animal',body:'cat',price:350,base:'#8f8f98',dark:'#4a4a54',light:'#e6e6ea',ear:'#6e6e78',pattern:'tabby',tailRings:true,socks:true,tail:'curve',scale:.8}),
+ A({id:'siam',name:'Siamkatze',cat:'animal',body:'cat',price:450,base:'#ecdcc0',dark:'#4a3426',light:'#f7efdf',ear:'#3a2a20',earBack:'#4a3426',tipCol:'#4a3426',tailRings:false,pattern:'none',tail:'curve',scale:.82}),
+ A({id:'katze',name:'Tiger',cat:'animal',body:'cat',price:700,base:'#d9822b',dark:'#1d1209',light:'#f4e8d0',ear:'#6a4420',earBack:'#16100a',pattern:'stripes',tailRings:true,big:1.28,tailThick:1.45,tailLen:.95,tail:'curve',scale:1.2}),
+ A({id:'schwarztiger',name:'Schwarzer Tiger',cat:'animal',body:'cat',price:1100,base:'#2b2420',dark:'#08070a',light:'#5a4c42',ear:'#1a1512',earBack:'#0a0908',pattern:'stripes',tailRings:true,big:1.28,tailThick:1.45,tailLen:.95,sheen:true,tail:'curve',scale:1.2}),
  A({id:'wolf',name:'Wolf',cat:'animal',price:800,base:'#7c7f86',dark:'#3f4249',light:'#c9ccd2',ear:'#5a5d64',tail:'bush',scale:1.1}),
  A({id:'fuchs',name:'Rotfuchs',cat:'animal',price:700,base:'#c4571f',dark:'#6a2a0e',light:'#f2e8d8',ear:'#2a1a12',tail:'bush',scale:.9}),
- A({id:'panther',name:'Schwarzer Panther',cat:'animal',price:1000,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true}),
- A({id:'gepard',name:'Gepard',cat:'animal',price:1100,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05})
+ A({id:'panther',name:'Schwarzer Panther',cat:'animal',body:'cat',price:1000,pattern:'rosette',big:1.12,tailRings:false,base:'#17181c',dark:'#07070a',light:'#33363f',ear:'#0c0c0f',tail:'curve',scale:1.05,sheen:true}),
+ A({id:'gepard',name:'Gepard',cat:'animal',body:'cat',price:1100,tailRings:true,base:'#d6a95a',dark:'#2c1d0c',light:'#f0dcae',ear:'#7a5a2a',pattern:'spots',tail:'curve',scale:1.05})
 ];
 const skinById=id=>SKINS.find(s=>s.id===id)||SKINS[0];
 
@@ -246,7 +264,8 @@ function paintAnimal(c,u,sp,o){
   /* Kopf & Ohren (lugen über die Schultern) */
   const hx0=Math.sin(tm*3)*.01*S;
   blob(c,u,hx0,.82*S+bob,.1*S,.09*S,base);
-  for(const sx of[-1,1]){c.fillStyle=shade(sp.ear,.9);c.beginPath();c.moveTo(U(sx*.04*S+hx0),-U(.86*S+bob));c.lineTo(U(sx*.1*S+hx0),-U(1.0*S+bob));c.lineTo(U(sx*.125*S+hx0),-U(.84*S+bob));c.closePath();c.fill();c.fillStyle='rgba(230,150,150,.35)';c.beginPath();c.moveTo(U(sx*.065*S+hx0),-U(.87*S+bob));c.lineTo(U(sx*.1*S+hx0),-U(.96*S+bob));c.lineTo(U(sx*.112*S+hx0),-U(.86*S+bob));c.closePath();c.fill()}
+  if(sp.ears==='floppy'){for(const sx of[-1,1]){blob(c,u,hx0+sx*.105*S,.76*S+bob,.04*S,.075*S,sp.ear,sx*.25)}}
+  else for(const sx of[-1,1]){c.fillStyle=shade(sp.ear,.9);c.beginPath();c.moveTo(U(sx*.04*S+hx0),-U(.86*S+bob));c.lineTo(U(sx*.1*S+hx0),-U(1.0*S+bob));c.lineTo(U(sx*.125*S+hx0),-U(.84*S+bob));c.closePath();c.fill();c.fillStyle='rgba(230,150,150,.35)';c.beginPath();c.moveTo(U(sx*.065*S+hx0),-U(.87*S+bob));c.lineTo(U(sx*.1*S+hx0),-U(.96*S+bob));c.lineTo(U(sx*.112*S+hx0),-U(.86*S+bob));c.closePath();c.fill()}
   /* Rücken / Schultern */
   const g1=c.createLinearGradient(-U(.2*S),0,U(.2*S),0);g1.addColorStop(0,shade(base,.55));g1.addColorStop(.4,shade(base,1.12));g1.addColorStop(1,shade(base,.5));
   c.fillStyle=g1;c.beginPath();c.ellipse(0,-U(.62*S+bob),U(.2*S),U(.18*S),0,0,7);c.fill();
@@ -275,6 +294,70 @@ function paintAnimal(c,u,sp,o){
   else{c.strokeStyle=shade(base,.8);c.lineWidth=U(.07*S);c.beginPath();c.moveTo(0,-U(.52*S+bob));c.quadraticCurveTo(U(.28*S+tw),-U(.5*S),U(.2*S+tw*2),-U(.88*S));c.stroke();c.strokeStyle=dark;c.lineWidth=U(.075*S);c.beginPath();c.moveTo(U(.22*S+tw*2),-U(.8*S));c.lineTo(U(.2*S+tw*2),-U(.88*S));c.stroke()}
 }
 
+
+/* ---------- Katzenartige (Hauskatze, Kätzchen, Tiger) von hinten ---------- */
+function paintCat(c,u,sp,o){
+  o=o||{};const ph=o.ph||0,air=!!o.air,tm=o.t||0,S=sp.scale||1,kit=sp.kitten?1:0;
+  const sw=Math.sin(ph),sw2=Math.sin(ph+Math.PI);
+  const bob=air?0:Math.abs(Math.cos(ph))*.05*S,spine=Math.sin(ph*2)*.025*S; // Rücken streckt und krümmt sich beim Galopp
+  const base=sp.base,dark=sp.dark,light=sp.light,U=x=>x*u;
+  const bw=(sp.big||1)*(kit?.9:1);           // Körperbreite (Tiger kräftiger)
+  const hs=kit?1.35:1;                        // Kätzchen: Kopf im Verhältnis größer
+  const ln=(x0,y0,x1,y1,w,col,al)=>{c.strokeStyle=col;c.globalAlpha=al==null?1:al;c.lineWidth=Math.max(.8,w);c.lineCap='round';c.beginPath();c.moveTo(U(x0),-U(y0));c.lineTo(U(x1),-U(y1));c.stroke();c.globalAlpha=1};
+  const fur=(cx,cy,rx,ry,n,seed,col,al)=>{c.strokeStyle=col;c.globalAlpha=al;c.lineWidth=Math.max(.7,u*.005);c.beginPath();for(let i=0;i<n;i++){const a=hh(seed+i)*6.28,r=Math.sqrt(hh(seed*3+i)),x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r;c.moveTo(U(x),-U(y));c.lineTo(U(x+(hh(i+seed)-.5)*.018*S),-U(y-.022*S))}c.stroke();c.globalAlpha=1};
+  /* Schwanz hinter dem Körper: lang, mit Ringen, S-förmig nach oben */
+  const tw=Math.sin(tm*4.2)*.045*S+Math.sin(ph)*.02*S;
+  const tl=sp.tailLen||1,tt=sp.tailThick||1;
+  const tp=(t)=>{ // Punkt auf der Schwanzkurve
+    const x=(Math.sin(t*3.1)*.11*t+tw*t*2)*S*tl,y=(.5+t*.62*tl+Math.sin(t*2.4)*.04)*S;return[x,y+bob]};
+  {const N=16;let pts=[];for(let i=0;i<=N;i++)pts.push(tp(i/N));
+   for(let pass=0;pass<2;pass++){c.strokeStyle=pass?base:shade(base,.55);c.lineCap='round';
+     for(let i=0;i<N;i++){const t=i/N,w=(pass?.052:.062)*S*tt*(1-.25*t)*(kit?.8:1);c.lineWidth=U(w);c.beginPath();c.moveTo(U(pts[i][0]),-U(pts[i][1]));c.lineTo(U(pts[i+1][0]),-U(pts[i+1][1]));c.stroke()}}
+   if(sp.tailRings){for(let i=2;i<N;i+=2){const p=pts[i],q=pts[i+1],X=U(p[0]),Y=-U(p[1]),dx=U(q[0])-X,dy=-U(q[1])-Y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,w=U(.034*S*tt);c.strokeStyle=dark;c.lineWidth=U(.018*S*tt);c.beginPath();c.moveTo(X-nx*w,Y-ny*w);c.lineTo(X+nx*w,Y+ny*w);c.stroke()}}
+   const e=pts[N],e2=pts[N-2];c.strokeStyle=sp.tipCol||dark;c.lineWidth=U(.05*S*tt);c.beginPath();c.moveTo(U(e2[0]),-U(e2[1]));c.lineTo(U(e[0]),-U(e[1]));c.stroke()}
+  /* Vorderbeine (hinter dem Körper, strecken sich nach vorn) */
+  for(const[dx,a]of[[-1,sw2],[1,sw]]){const lift=air?.11*S:Math.max(0,a)*.15*S;tube(c,u,dx*.1*S*bw,.36*S+bob,.085*S*bw,dx*.12*S*bw,.07*S+lift,.06*S*bw,base);blob(c,u,dx*.12*S*bw,.04*S+lift,.048*S*bw,.032*S,sp.socks?light:base)}
+  /* Kopf & Ohren: spitze, aufrechte Katzenohren */
+  const hx0=Math.sin(tm*3)*.012*S,hy=.78*S*(kit?.9:1)+bob+spine;
+  blob(c,u,hx0,hy,.088*S*hs,.078*S*hs,base);
+  for(const sx of[-1,1]){const ex=hx0+sx*.062*S*hs,ey=hy+.04*S*hs;
+    c.fillStyle=shade(sp.ear||base,.85);c.beginPath();c.moveTo(U(ex-sx*.045*S*hs),-U(ey-.02*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.115*S*hs*(kit?1.1:1)));c.lineTo(U(ex+sx*.058*S*hs),-U(ey-.02*S*hs));c.closePath();c.fill();
+    c.fillStyle='rgba(235,160,165,.45)';c.beginPath();c.moveTo(U(ex-sx*.02*S*hs),-U(ey-.01*S*hs));c.lineTo(U(ex+sx*.012*S*hs),-U(ey+.08*S*hs));c.lineTo(U(ex+sx*.04*S*hs),-U(ey-.01*S*hs));c.closePath();c.fill();
+    if(sp.earBack){c.fillStyle=sp.earBack;c.beginPath();c.ellipse(U(ex+sx*.012*S*hs),-U(ey+.045*S*hs),U(.012*S*hs),U(.018*S*hs),0,0,7);c.fill()}}
+  // Nackenfell / Kopfzeichnung
+  if(sp.pattern==='stripes'||sp.pattern==='tabby'){for(let i=-1;i<=1;i++)ln(hx0+i*.028*S*hs,hy+.06*S*hs,hx0+i*.022*S*hs,hy-.02*S*hs,u*.012*S*hs,dark,.8)}
+  /* Rumpf: schlank, Schultern schmal, Hüfte breiter, leicht gebogener Rücken */
+  const g1=c.createLinearGradient(-U(.16*S*bw),0,U(.16*S*bw),0);g1.addColorStop(0,shade(base,.55));g1.addColorStop(.42,shade(base,1.13));g1.addColorStop(1,shade(base,.5));
+  c.fillStyle=g1;c.beginPath();c.moveTo(-U(.075*S),-U(.76*S+bob+spine));c.bezierCurveTo(-U(.19*S*bw),-U(.66*S+bob),-U(.17*S*bw),-U(.5*S+bob),-U(.2*S*bw),-U(.4*S+bob));c.lineTo(U(.2*S*bw),-U(.4*S+bob));c.bezierCurveTo(U(.17*S*bw),-U(.5*S+bob),U(.19*S*bw),-U(.66*S+bob),U(.075*S),-U(.76*S+bob+spine));c.closePath();c.fill();
+  /* Hüfte / Hinterteil */
+  const g2=c.createRadialGradient(-U(.07*S),-U(.5*S+bob),U(.03*S),0,-U(.46*S+bob),U(.28*S*bw));g2.addColorStop(0,shade(base,1.2));g2.addColorStop(.6,shade(base,.88));g2.addColorStop(1,shade(base,.5));
+  c.fillStyle=g2;c.beginPath();c.ellipse(0,-U(.44*S+bob),U(.215*S*bw),U(.19*S),0,0,7);c.fill();
+  /* Muster */
+  c.save();c.beginPath();c.ellipse(0,-U(.44*S+bob),U(.216*S*bw),U(.192*S),0,0,7);c.moveTo(-U(.075*S),-U(.76*S+bob+spine));c.bezierCurveTo(-U(.19*S*bw),-U(.66*S+bob),-U(.17*S*bw),-U(.5*S+bob),-U(.2*S*bw),-U(.4*S+bob));c.lineTo(U(.2*S*bw),-U(.4*S+bob));c.bezierCurveTo(U(.17*S*bw),-U(.5*S+bob),U(.19*S*bw),-U(.66*S+bob),U(.075*S),-U(.76*S+bob+spine));c.closePath();c.clip();
+  if(sp.pattern==='stripes'){ // Tiger: spitz zulaufende, unregelmäßige Streifen quer über Rücken und Flanken
+    c.fillStyle=dark;for(let i=0;i<13;i++){const y=.74*S-i*.04*S+bob,w=(.1+Math.min(i,6)*.026)*S*bw,j=hh(i*5+3)*.02*S,k=hh(i*9+1)*.03*S;
+      for(const sx of[-1,1]){c.beginPath();c.moveTo(U(sx*(.012*S+j)),-U(y+.006*S));c.quadraticCurveTo(U(sx*w*.55),-U(y+.026*S+k),U(sx*(w+.04*S)),-U(y-.03*S-k));c.quadraticCurveTo(U(sx*w*.6),-U(y-.004*S),U(sx*(.012*S+j)),-U(y-.014*S));c.closePath();c.fill()}}}
+  else if(sp.pattern==='tabby'){ // Hauskatze: Rückenstreifen plus Querstreifen an den Flanken
+    c.strokeStyle=dark;c.lineCap='round';c.lineWidth=Math.max(1,u*.018*S);ln(0,.76*S+bob,0,.38*S+bob,u*.026*S,dark,.8);
+    for(const sx of[-1,1]){ln(sx*.045*S,.72*S+bob,sx*.04*S,.4*S+bob,u*.012*S,dark,.6);for(let i=0;i<7;i++){const y=.7*S-i*.045*S+bob;ln(sx*.07*S,y,sx*(.15+Math.min(i,4)*.012)*S*bw,y-.03*S,u*.014*S,dark,.7)}}}
+  else if(sp.pattern==='spots'){c.fillStyle=dark;for(let i=0;i<40;i++){const a=hh(i*7)*6.28,r=Math.sqrt(hh(i*13)),x=Math.cos(a)*.2*S*bw*r,y=.5*S+Math.sin(a)*.26*S*r+bob;c.beginPath();c.ellipse(U(x),-U(y),U(.014*S),U(.012*S),0,0,7);c.fill()}}
+  else if(sp.pattern==='rosette'){c.strokeStyle=sp.dark;c.lineWidth=Math.max(.8,u*.01*S);for(let i=0;i<22;i++){const a=hh(i*7)*6.28,r=Math.sqrt(hh(i*13)),x=Math.cos(a)*.2*S*bw*r,y=.52*S+Math.sin(a)*.26*S*r+bob;c.beginPath();c.ellipse(U(x),-U(y),U(.022*S),U(.017*S),hh(i)*3,0,7);c.stroke()}}
+  c.restore();
+  fur(0,.5*S+bob,.2*S*bw,.24*S,60,3,dark,.18);fur(-.04*S,.6*S+bob,.15*S*bw,.16*S,50,9,light,.2);
+  if(sp.sheen){c.fillStyle='rgba(130,150,200,.2)';c.beginPath();c.ellipse(-U(.07*S),-U(.58*S+bob),U(.04*S),U(.12*S),-.3,0,7);c.fill()}
+  // Randlicht auf dem Rücken
+  c.strokeStyle='rgba(255,255,255,.14)';c.lineWidth=Math.max(1,u*.01);c.beginPath();c.moveTo(U(.02*S),-U(.76*S+bob+spine));c.bezierCurveTo(U(.18*S*bw),-U(.64*S+bob),U(.17*S*bw),-U(.52*S+bob),U(.2*S*bw),-U(.4*S+bob));c.stroke();
+  /* Hinterbeine: kräftige Oberschenkel, Sprunggelenk, schmale Pfote */
+  for(const[dx,a]of[[-1,sw],[1,sw2]]){
+    const lift=air?(dx<0?.17:.08)*S:Math.max(0,a)*.23*S;
+    tube(c,u,dx*.145*S*bw,.42*S+bob,.15*S*bw,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,base);
+    tube(c,u,dx*.17*S*bw,.2*S+lift*.4+bob*.4,.075*S*bw,dx*.16*S*bw,.05*S+lift,.05*S*bw,base);
+    if(sp.pattern==='stripes'||sp.pattern==='tabby'){for(let k=0;k<3;k++){const yy=(.34-k*.07)*S+lift*.3;ln(dx*.17*S*bw-.04*S*bw,yy,dx*.17*S*bw+.04*S*bw,yy-.008*S,u*.012*S,dark,.7)}}
+    blob(c,u,dx*.16*S*bw,.032*S+lift,.056*S*bw,.036*S,sp.socks?light:base);
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(U(dx*.16*S*bw),-U(.02*S+lift),U(.045*S),U(.01*S),0,0,7);c.fill();
+  }
+}
+
 /* Einheitliche Zeichenfunktion (Menschen und Tiere) */
-function paintSkin(c,u,sk,o){sk.kind==='animal'?paintAnimal(c,u,sk,o):paintHuman(c,u,sk,o)}
+function paintSkin(c,u,sk,o){sk.kind==='animal'?(sk.body==='cat'?paintCat(c,u,sk,o):paintAnimal(c,u,sk,o)):paintHuman(c,u,sk,o)}
 function skinHeight(sk){return sk.kind==='animal'?.95*(sk.scale||1):sk.h}
