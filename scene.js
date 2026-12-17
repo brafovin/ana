@@ -43,51 +43,39 @@ function skyline(col,hmax,step,seed,par,dots){
     if(dots&&hh>hmax*.3){ctx.fillStyle=dots;for(let k=0;k<4;k++)ctx.fillRect(x+hsh(i*11+k+seed)*w*.8,hy-hh*(.2+hsh(i*5+k)*.7),2,2);ctx.fillStyle=col}}
 }
 
-/* ---------- Chinesische Drachen am Himmel ---------- */
-function drawDragon(d,i){
-  const N=46,len=W*(d.len||.95),R=hy*(d.r||.05),t=tNow;
-  const spd=d.spd||34,cyc=W+len*1.5,hx=(((t*spd*d.dir+d.off)%cyc)+cyc)%cyc-(d.dir>0?len*.25:0);
-  const hxx=d.dir>0?hx:W-hx+len*.25,y0=hy*d.y-camX*4;
-  const pts=[];
-  for(let k=0;k<N;k++){const u=k/(N-1),sw=Math.sin(u*(d.waves||6.2)-t*(d.wsp||2.6)+d.ph)*d.amp*hy*(.35+.65*u);pts.push([hxx-d.dir*u*len,y0+sw+u*hy*.03,R*(1-.55*u)*(.85+.15*Math.sin(u*9))])}
-  ctx.save();ctx.globalAlpha=d.alpha==null?.96:d.alpha;
-  // Leuchten
-  glow(pts[2][0],pts[2][1],R*5,d.glow,.25);
-  // Körper (von Schwanz zu Kopf)
-  for(let k=N-1;k>=0;k--){const[px,py,r]=pts[k];ctx.fillStyle=d.dark;ctx.beginPath();ctx.arc(px,py+r*.08,r,0,7);ctx.fill();ctx.fillStyle=d.body;ctx.beginPath();ctx.arc(px,py,r*.88,0,7);ctx.fill();ctx.fillStyle=d.light;ctx.globalAlpha=.45;ctx.beginPath();ctx.arc(px-r*.15,py-r*.3,r*.5,0,7);ctx.fill();ctx.globalAlpha=d.alpha==null?.96:d.alpha;
-    if(k%3===0){ctx.fillStyle=d.gold;ctx.beginPath();ctx.moveTo(px-r*.5,py-r*.92);ctx.lineTo(px,py-r*1.5);ctx.lineTo(px+r*.5,py-r*.92);ctx.closePath();ctx.fill()}   // Rückenstacheln
-    if(k%2===0){ctx.strokeStyle='rgba(255,230,140,.5)';ctx.lineWidth=Math.max(1,r*.12);ctx.beginPath();ctx.arc(px,py+r*.15,r*.6,.4,2.7);ctx.stroke()}}   // Schuppen
-  // Bauchband
-  ctx.strokeStyle=d.belly;ctx.globalAlpha=.55;ctx.lineWidth=R*.28;ctx.lineCap='round';ctx.beginPath();for(let k=2;k<N-3;k++){const[px,py,r]=pts[k];k?ctx.lineTo(px,py+r*.5):ctx.moveTo(px,py+r*.5)}ctx.stroke();ctx.globalAlpha=d.alpha==null?.96:d.alpha;
-  // Beine mit Krallen
-  for(const k of[9,13,26,30]){const[px,py,r]=pts[k];ctx.strokeStyle=d.dark;ctx.lineWidth=Math.max(1.5,r*.28);ctx.lineCap='round';const sd=Math.sin(t*3+k)*r*.3;ctx.beginPath();ctx.moveTo(px,py+r*.6);ctx.lineTo(px+sd,py+r*2.1);ctx.stroke();ctx.strokeStyle=d.gold;ctx.lineWidth=Math.max(1,r*.12);for(const cx of[-.35,0,.35]){ctx.beginPath();ctx.moveTo(px+sd,py+r*2.1);ctx.lineTo(px+sd+cx*r+d.dir*r*.3,py+r*2.7);ctx.stroke()}}
-  // Schwanzflosse
-  {const[px,py,r]=pts[N-1];ctx.fillStyle=d.gold;ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(px-d.dir*R*1.6,py-R*1.2,px-d.dir*R*2.6,py-R*.3);ctx.quadraticCurveTo(px-d.dir*R*1.4,py,px-d.dir*R*2.4,py+R*1.1);ctx.quadraticCurveTo(px-d.dir*R*1.0,py+R*.5,px,py);ctx.fill()}
-  // Kopf
-  {const[hx2,hy2,r]=pts[0],q=d.dir,L=R*1.5;
-    // Mähne
-    ctx.fillStyle=d.mane;for(let k=0;k<9;k++){const a=-1.2-k*.33,bx=hx2-q*r*.2,by=hy2-r*.2;ctx.beginPath();ctx.moveTo(bx+Math.cos(a)*r*.6*q*-1,by+Math.sin(a)*r*.6);ctx.quadraticCurveTo(bx-q*r*(1.4+k*.18),by-r*(1.4-k*.1)+Math.sin(t*5+k)*r*.2,bx-q*r*(2.4+k*.25),by-r*(.2+k*.2)+Math.sin(t*4+k)*r*.3);ctx.quadraticCurveTo(bx-q*r*1.2,by-r*.3,bx+Math.cos(a)*r*.6*q*-1,by+Math.sin(a)*r*.6+r*.3);ctx.fill()}
-    ctx.fillStyle=d.body;
-    ctx.beginPath();ctx.ellipse(hx2,hy2,r*1.25,r*1.05,0,0,7);ctx.fill();
-    // Schnauze und Maul
-    ctx.beginPath();ctx.ellipse(hx2+q*r*1.15,hy2+r*.35,r*1.1,r*.62,q*.12,0,7);ctx.fill();ctx.fillStyle='#2a0a0a';ctx.beginPath();ctx.ellipse(hx2+q*r*1.25,hy2+r*.75,r*.8,r*.2,q*.1,0,7);ctx.fill();
-    ctx.fillStyle='#fff';for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(hx2+q*(r*.6+k*r*.3),hy2+r*.62);ctx.lineTo(hx2+q*(r*.68+k*r*.3),hy2+r*.95);ctx.lineTo(hx2+q*(r*.76+k*r*.3),hy2+r*.62);ctx.fill()}
-    ctx.fillStyle='#2a1a10';for(const dx of[.95,1.25])ctx.fillRect(hx2+q*r*1.75-(q>0?0:3),hy2+r*(.12+dx*.0),3,3);ctx.beginPath();ctx.arc(hx2+q*r*1.9,hy2+r*.3,r*.07,0,7);ctx.fill();
-    // Auge
-    ctx.fillStyle='#fff7d0';ctx.beginPath();ctx.ellipse(hx2+q*r*.5,hy2-r*.25,r*.3,r*.22,0,0,7);ctx.fill();ctx.fillStyle='#c4201a';ctx.beginPath();ctx.arc(hx2+q*r*.58,hy2-r*.25,r*.14,0,7);ctx.fill();ctx.fillStyle='#000';ctx.beginPath();ctx.arc(hx2+q*r*.6,hy2-r*.25,r*.06,0,7);ctx.fill();
-    // Hörner
-    ctx.strokeStyle=d.gold;ctx.lineWidth=Math.max(2,r*.22);ctx.lineCap='round';for(const o of[-.05,.35]){ctx.beginPath();ctx.moveTo(hx2+q*r*o,hy2-r*.85);ctx.quadraticCurveTo(hx2-q*r*(.4-o),hy2-r*1.9,hx2-q*r*(1.3-o),hy2-r*1.7);ctx.stroke()}
-    // Schnurrhaare
-    ctx.strokeStyle=d.gold;ctx.lineWidth=Math.max(1,r*.09);for(const o of[-1,1]){ctx.beginPath();ctx.moveTo(hx2+q*r*1.9,hy2+r*.45);for(let k=1;k<=10;k++)ctx.lineTo(hx2+q*r*(1.9+k*.28),hy2+r*(.45+o*.28*k*.35)+Math.sin(t*4+k*.8+o)*r*.28);ctx.stroke()}
-    // Perle
-    glow(hx2+q*r*2.7,hy2+r*.55,r*1.1,[255,230,120],.5);ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(hx2+q*r*2.7,hy2+r*.55,r*.3,0,7);ctx.fill();
-  }
-  ctx.restore();
+/* ---------- Drachen: fliegen geradeaus über die Straße, von hinten über dich hinweg in die Ferne ---------- */
+const DRAGON_PAL={
+  red:{body:'#e02a2a',dark:'#7a0f14',light:'#ff7a5a',gold:'#ffd23f',mane:'#ffb02e',belly:'#ffe9a0'},
+  jade:{body:'#1fb88a',dark:'#0a5a4a',light:'#7affd0',gold:'#ffe066',mane:'#38e0ff',belly:'#d8fff0'},
+  blue:{body:'#2a6ad8',dark:'#10286a',light:'#8ab8ff',gold:'#ffe9a0',mane:'#ffffff',belly:'#e8f2ff'},
+  white:{body:'#f2f0ea',dark:'#9a96a0',light:'#ffffff',gold:'#ffd23f',mane:'#ff8ab0',belly:'#fff8e8'}
+};
+function drawDragons(){
+  const pals=M.dragons===true?['red','jade']:M.dragons,t=tNow,spd=12,cyc=112; // Kopf läuft von z=-26 bis z=86
+  pals.forEach((name,di)=>{
+    const c=DRAGON_PAL[name],head=((((t*spd+di*cyc/pals.length)%cyc)+cyc)%cyc)-26,lat=(di%2?1:-1)*.7,y0=3.1+di*.4,R=.62-di*.07,N=44,ds=.55,seg=[];
+    for(let k=0;k<N;k++){const z=head-k*ds;if(z<1.15||z>90)continue;const u=k/(N-1),ph=k*.3-t*2.6+di*2;
+      seg.push({z,x:lat+Math.sin(ph)*.75*(.4+.6*u),y:y0+Math.cos(ph*.8)*.35*(.4+.6*u),r:R*(1-.5*u)*(.9+.1*Math.sin(k*.9)),k})}
+    if(!seg.length)return;
+    ctx.save();
+    for(const q of seg){ // von fern nach nah: nähere Teile überdecken fernere
+      const s=focal/q.z,X=PX(q.x,q.z),Y=PY(q.y,q.z),r=q.r*s;
+      ctx.globalAlpha=clamp(1.2-(q.z-30)/50,.35,1);
+      if(q.k===0){ // Kopf von hinten: Mähne, Hörner, Ohren
+        ctx.fillStyle=c.mane;for(let m=0;m<9;m++){const a=Math.PI+m*Math.PI/8;ctx.beginPath();ctx.moveTo(X+Math.cos(a)*r*.8,Y+Math.sin(a)*r*.8);ctx.lineTo(X+Math.cos(a)*r*(1.9+.3*Math.sin(t*5+m)),Y+Math.sin(a)*r*(1.9+.3*Math.sin(t*5+m)));ctx.lineTo(X+Math.cos(a+.25)*r*.8,Y+Math.sin(a+.25)*r*.8);ctx.fill()}
+        ctx.fillStyle=c.dark;ctx.beginPath();ctx.arc(X,Y+r*.06,r*1.15,0,7);ctx.fill();ctx.fillStyle=c.body;ctx.beginPath();ctx.arc(X,Y,r*1.05,0,7);ctx.fill();
+        ctx.strokeStyle=c.gold;ctx.lineWidth=Math.max(1.5,r*.2);ctx.lineCap='round';for(const sx of[-1,1]){ctx.beginPath();ctx.moveTo(X+sx*r*.5,Y-r*.7);ctx.quadraticCurveTo(X+sx*r*1.1,Y-r*1.7,X+sx*r*.6,Y-r*2.2);ctx.stroke()}
+        ctx.fillStyle=c.light;ctx.globalAlpha*=.5;ctx.beginPath();ctx.arc(X-r*.3,Y-r*.4,r*.5,0,7);ctx.fill();continue}
+      ctx.fillStyle=c.dark;ctx.beginPath();ctx.arc(X,Y+r*.07,r,0,7);ctx.fill();
+      ctx.fillStyle=c.body;ctx.beginPath();ctx.arc(X,Y,r*.9,0,7);ctx.fill();
+      ctx.fillStyle=c.belly;ctx.globalAlpha*=.55;ctx.beginPath();ctx.ellipse(X,Y+r*.55,r*.55,r*.3,0,0,7);ctx.fill();ctx.globalAlpha=clamp(1.2-(q.z-30)/50,.35,1);
+      ctx.fillStyle=c.light;ctx.globalAlpha*=.4;ctx.beginPath();ctx.arc(X-r*.2,Y-r*.35,r*.45,0,7);ctx.fill();ctx.globalAlpha=clamp(1.2-(q.z-30)/50,.35,1);
+      if(q.k%3===0){ctx.fillStyle=c.gold;ctx.beginPath();ctx.moveTo(X-r*.4,Y-r*.85);ctx.lineTo(X,Y-r*1.5);ctx.lineTo(X+r*.4,Y-r*.85);ctx.closePath();ctx.fill()}
+      if(q.k===N-1||q===seg[seg.length-1]&&q.k>N-4){ctx.fillStyle=c.gold;ctx.beginPath();ctx.moveTo(X,Y);ctx.quadraticCurveTo(X-r*3,Y-r*1.2,X-r*4.5,Y-r*.2);ctx.quadraticCurveTo(X-r*2.6,Y+r*.2,X-r*4,Y+r*1.4);ctx.quadraticCurveTo(X-r*1.6,Y+r*.7,X,Y);ctx.fill()}
+    }
+    ctx.restore();
+  });
 }
-const DRAGONS=[
-  {y:.46,amp:.07,r:.12,len:.9,spd:36,dir:1,off:0,ph:0,waves:6.2,wsp:2.6,body:'#e02a2a',dark:'#7a0f14',light:'#ff7a5a',gold:'#ffd23f',mane:'#ffb02e',belly:'#ffe9a0',glow:[255,120,80]},
-  {y:.24,amp:.05,r:.085,len:.75,spd:26,dir:-1,off:W0=>0,ph:2,waves:5.4,wsp:2.2,body:'#1fb88a',dark:'#0a5a4a',light:'#7affd0',gold:'#ffe066',mane:'#38e0ff',belly:'#d8fff0',glow:[80,255,210],alpha:.9}
-];
 function drawSky(){
   const g=ctx.createLinearGradient(0,0,0,hy+4);g.addColorStop(0,M.sky[0]);g.addColorStop(.5,M.sky[1]);g.addColorStop(1,M.sky[2]);
   ctx.fillStyle=g;ctx.fillRect(-30,-30,W+60,hy+34);
@@ -1594,7 +1582,7 @@ function render(){
   ctx.save();
   if(G.shake>0)ctx.translate(rnd(-1,1)*G.shake*14,rnd(-1,1)*G.shake*14);
   drawSky();drawGround();drawBuildings();
-  if(M.dragons)DRAGONS.forEach((d,i)=>{if(typeof d.off==='function')d.off=W*.6;drawDragon(d,i)}); // Drachen fliegen vor der Skyline über der Straße
+  if(M.dragons)drawDragons(); // Drachen fliegen geradeaus über die Straße
   const far=[],near=[];
   G.obs.forEach(o=>(PZ+o.pos-G.D>PZ?far:near).push(o));
   G.haz.forEach(o=>(PZ+o.pos-G.D>PZ?far:near).push(o));
