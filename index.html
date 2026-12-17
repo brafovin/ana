@@ -186,8 +186,7 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
 .kbd{display:inline-block;min-width:28px;padding:1px 9px;margin:0 2px;border-radius:8px;background:#fff;color:#1c1340;box-shadow:0 3px 0 #9a96b8;font-weight:700}
 .ctl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;text-align:left;margin:6px 0 10px;font-size:14px;align-items:center}
 </style>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="beast3d.js"></script>
+<script src="beast3d.js" defer></script>
 </head>
 <body>
 
@@ -196,6 +195,7 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
  <div class="wrap">
   <div id="topbar"><button id="btnShop" class="btn ghost sm">🛍️ Shop</button><span class="pill" id="coinPill">🪙 0</span><button id="btnPro" class="btn blue sm">⭐ Pro holen</button></div>
   <div id="planLine" class="note"></div>
+  <div id="d3status" class="note" style="opacity:.55;font-size:11px"></div>
   <button id="btnDev" class="btn ghost sm" style="width:100%;margin:6px 0">🛠️ Dev: +500 Coins</button>
   <div id="devBar" class="hidden"><button id="btnDevPro" class="btn ghost sm">🛠️ Pro: aus</button><button id="btnDevOff" class="btn ghost sm">Dev aus</button></div>
   <div class="logo">
@@ -615,13 +615,13 @@ function spawnObstacle(){
   const o={type:t,target:G.lane,final:!move,vis:move?0:1,pos:G.D+rnd(GAP_MIN,GAP_MAX)*VBASE+ASK_DIST,depth:move?4.5:.5,state:'approach',smashed:0,acted:false,hit:false,q:null};
   G.obs.push(o);G.cur=o;
   genCoins(G.D+18,o.pos-ASK_DIST-10);
-  const hEnd=genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
-  genHazards(Math.max(hEnd,o.pos-ASK_DIST-LOCK-2),o.pos-ASK_DIST-13,true); // auch kurz vor der Frage ist die Straße nicht leer
+  const hEnd=M.hazCount?genHazards(G.D+22,o.pos-ASK_DIST-14,false,o.pos-ASK_DIST-LOCK-2):genHazards(G.D+22,o.pos-ASK_DIST-LOCK-2);
+  if(!M.hazCount)genHazards(Math.max(hEnd,o.pos-ASK_DIST-LOCK-2),o.pos-ASK_DIST-13,true); // auch kurz vor der Frage ist die Straße nicht leer
   G.coins=G.coins.filter(c=>!G.haz.some(h=>c.pos>h.pos-7&&c.pos<h.pos+h.depth+3));
   if(G.lives<G.maxLives&&G.maxLives>1&&Math.random()<.85){const hp=G.D+(o.pos-G.D)*.45;if(!G.haz.some(h=>hp>h.pos-6&&hp<h.pos+h.depth+3))G.coins.push({pos:hp,lane:Math.floor(Math.random()*3),t:false,kind:'heart'})}
 }
 /* Zusatz-Hindernisse ohne Frage: ausweichen, springen oder gleiten */
-function genHazards(from,to,safe){
+function genHazards(from,to,safe,ls){
   let pos=from;
   const one=()=>{
     if(safe)return Math.random()<.55?{type:'low',lanes:[0,1,2]}:{type:'high',lanes:[0,1,2]}; // in der gesperrten Zone nur Springen/Gleiten, kein Spurwechsel nötig
@@ -635,6 +635,11 @@ function genHazards(from,to,safe){
   };
   const dp=M.hazDouble!=null?M.hazDouble:.4,tp=M.hazTriple||0,gk=M.hazGap||1,pk=M.hazPair||1; // je Map: Anteil Doppel-/Dreifach-Hindernisse und Abstand
   const add=(h)=>G.haz.push(Object.assign({pos,depth:(h.type==='block'||h.type==='mixed')?3.2:.5,hit:false},h));
+  if(M.hazCount&&!safe){ // feste Anzahl, gleichmäßig über die Strecke verteilt (z. B. Las Vegas: 2 bis 3 pro Abschnitt)
+    const n=M.hazCount[0]+Math.floor(Math.random()*(M.hazCount[1]-M.hazCount[0]+1)),span=to-from;
+    for(let i=0;i<n;i++){pos=from+(i+.5+(Math.random()-.5)*.3)*span/n;add(ls!=null&&pos>ls?{type:Math.random()<.55?'low':'high',lanes:[0,1,2]}:one())}
+    return to;
+  }
   while(pos<to){
     let h=one();add(h);
     // weitere Hindernisse direkt hintereinander (z. B. springen, dann ausweichen)

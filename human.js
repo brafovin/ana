@@ -456,7 +456,7 @@ function paintBeast(c,u,sp,o){
     c.closePath()};
   /* Schwanz (hinter dem Körper) */
   const tw=Math.sin(tm*4)*.05*S+Math.sin(ph)*.02*S;
-  if(K==='lion'){c.lineCap='round';c.strokeStyle=shade(base,.7);c.lineWidth=U(.035*S);c.beginPath();c.moveTo(...P(0,F.hy-.02));c.bezierCurveTo(U(.16*S+tw),-U(.5*S+bob),U(-.1*S+tw),-U(.78*S+bob),U(.06*S+tw*2),-U(.98*S+bob));c.stroke();blob(c,u,.06*S+tw*2,.98*S+bob,.03*S,.06*S,sp.tuft||'#3a2210')}
+  if(K==='lion'){c.lineCap='round';c.strokeStyle=shade(base,.7);c.lineWidth=U(.035*S);c.beginPath();c.moveTo(...P(0,F.hy-.02));c.bezierCurveTo(U(.14*S+tw),-U(.4*S+bob),U(-.08*S+tw),-U(.5*S+bob),U(.05*S+tw*2),-U(.62*S+bob));c.stroke();blob(c,u,.05*S+tw*2,.64*S+bob,.03*S,.055*S,sp.tuft||'#3a2210')}
   else if(K==='zebra'){c.lineCap='round';c.strokeStyle=shade(base,.7);c.lineWidth=U(.028*S);c.beginPath();c.moveTo(...P(0,F.hy-.01));c.quadraticCurveTo(U((.04*S+tw)),-U(.52*S+bob),U(.03*S+tw*2),-U(.36*S+bob));c.stroke();blob(c,u,.03*S+tw*2,.34*S+bob,.035*S,.11*S,'#16161a')}
   else if(K==='elephant'){c.lineCap='round';c.strokeStyle=shade(base,.7);c.lineWidth=U(.03*S);c.beginPath();c.moveTo(...P(0,F.hy-.04));c.quadraticCurveTo(U(.03*S+tw),-U(.34*S+bob),U(.02*S+tw*2),-U(.26*S+bob));c.stroke();blob(c,u,.02*S+tw*2,.25*S+bob,.018*S,.04*S,'#3a3d44')}
   else{blob(c,u,0,F.hy-.03,.05*S/S*S,.045*S,base)}

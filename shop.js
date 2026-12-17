@@ -221,3 +221,6 @@ $('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;s
 let logoTaps=0,logoT=0;
 document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;const on=!devOn();setDev(on);if(on){P.pro=Date.now()+365*864e5;P.proDev=true}else if(P.proDev){P.pro=0;P.proDev=false}saveProfile();devSync();refreshTop();applyCaps();modal({e:on?'⭐':'🔒',t:on?'Pro aktiv (Entwickler)':'Entwicklermodus aus',p:on?'Du hast jetzt Pro ohne Bezahlung: keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.':'Pro ist wieder aus.',btns:[{b:'OK'}]})}};
 renderChips();refreshTop();applyCaps();devSync();
+
+/* Statusanzeige für die 3D-Tiere (hilft bei der Fehlersuche) */
+setInterval(()=>{const e=document.getElementById('d3status');if(!e)return;const B=window.Beast3D;e.textContent='3D-Figuren: '+(B&&B.status?B.status():'Modul nicht geladen')},1500);
