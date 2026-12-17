@@ -132,7 +132,7 @@ function renderShop(){
     SKINS.filter(sk=>sk.cat===skinCat).forEach(sk=>{
       const card=el('div','scard'+(P.skin===sk.id?' on':''));
       const cv=document.createElement('canvas');cv.width=160;cv.height=200;cv.className='prev';
-      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,98);paintSkin(c,sk.kind==='animal'?74:(sk.cat==='hero'||sk.cat==='villain'?56:58),sk,{ph:.9,t:1,noload:true});
+      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,98);paintSkin(c,sk.kind==='animal'?74:(sk.cat==='hero'||sk.cat==='villain'?56:58),sk,{ph:.9,t:1});
       const owned=P.skins.includes(sk.id);
       card.append(cv,el('div','nm',sk.name));
       const b=el('button','btn'+(owned?' ghost':''),P.skin===sk.id?'✓ Ausgerüstet':owned?'Ausrüsten':'🪙 '+sk.price);
@@ -221,6 +221,3 @@ $('#btnDevOff').onclick=()=>{setDev(false);if(P.proDev){P.pro=0;P.proDev=false;s
 let logoTaps=0,logoT=0;
 document.querySelector('#menu .logo .emo').onclick=()=>{const n=Date.now();logoTaps=n-logoT<1500?logoTaps+1:1;logoT=n;if(logoTaps>=7){logoTaps=0;const on=!devOn();setDev(on);if(on){P.pro=Date.now()+365*864e5;P.proDev=true}else if(P.proDev){P.pro=0;P.proDev=false}saveProfile();devSync();refreshTop();applyCaps();modal({e:on?'⭐':'🔒',t:on?'Pro aktiv (Entwickler)':'Entwicklermodus aus',p:on?'Du hast jetzt Pro ohne Bezahlung: keine Werbung, 45 Fragen, unbegrenzt Läufe und Themen.':'Pro ist wieder aus.',btns:[{b:'OK'}]})}};
 renderChips();refreshTop();applyCaps();devSync();
-
-/* Statusanzeige für die 3D-Tiere (hilft bei der Fehlersuche) */
-setInterval(()=>{const e=document.getElementById('d3status');if(!e)return;const B=window.Beast3D;e.textContent='3D-Figuren: '+(B&&B.status?B.status():'Modul nicht geladen')},1500);

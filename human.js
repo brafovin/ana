@@ -24,18 +24,6 @@ const SKINS=[
  H({id:'kunoichi',name:'Kunoichi',cat:'human',price:400,build:'f',h:1.42,top:'#3a2b4f',topType:'jacket',topD:'#231a33',bot:'#16121f',botType:'leggings',shoe:'#12101a',sole:'#2b2638',skin:'#efc9a8',hair:'#120d17',hairHi:'#3c2f54',style:'braid',mask:'#b83a52'}),
  H({id:'astro',name:'Astronaut',cat:'human',price:600,space:true,top:'#f2f3f7',topType:'astro',topD:'#c3c6d4',bot:'#eceef4',botType:'astro',shoe:'#8d92a6',sole:'#d4d7e2',style:'helmet',pack:'#d9dce8',trim:'#d4492a'}),
  H({id:'astrof',name:'Astronautin',cat:'human',price:600,space:true,build:'f',h:1.4,top:'#f5f2f8',topType:'astro',topD:'#c9c3d8',bot:'#eeeaf4',botType:'astro',shoe:'#938da8',sole:'#d6d2e2',style:'helmet',pack:'#dcd7e8',trim:'#d0407a',hair:'#d9a441',hairHi:'#f0cd7a',tail:true}),
- // --- 3D-Menschen (echte Modelle, siehe beast3d.js) ---
- H({id:'jogger',name:'Jogger Tom',cat:'human',price:300,build:'m',h:1.7,skin:'#d9a67c',hair:'#4a3020',style:'short',top:'#d8d8dc',topType:'tee',bot:'#2a2a30',botType:'shorts',shoe:'#4aa8e8',sole:'#fff',glb:{url:'models/jogger.b64.txt',yaw:Math.PI,h3:1.7,mirror:true,bob:.8}}),
- H({id:'joggerin',name:'Joggerin Lea',cat:'human',price:300,build:'f',h:1.62,skin:'#e8b894',hair:'#1c1410',style:'ponytail',top:'#f07a6a',topType:'tank',bot:'#1c1c22',botType:'leggings',shoe:'#f4f4f4',sole:'#fff',glb:{url:'models/joggerin.b64.txt',yaw:Math.PI,h3:1.62,mirror:true,bob:.8}}),
- H({id:'sprinter',name:'Sprinter Ben',cat:'human',price:350,build:'m',h:1.75,skin:'#d2a07a',hair:'#2a1c12',style:'short',top:'#2a7ad8',topType:'tee',bot:'#16161c',botType:'shorts',shoe:'#e8501c',sole:'#fff',glb:{url:'models/sprinter.b64.txt',yaw:Math.PI,h3:1.75,mirror:true,bob:.8}}),
- H({id:'zopf',name:'Anna',cat:'human',price:300,build:'f',h:1.62,skin:'#e8bd98',hair:'#6a4028',style:'ponytail',top:'#b8bcc4',topType:'hoodie',bot:'#1c1c22',botType:'leggings',shoe:'#f4f4f4',sole:'#fff',glb:{url:'models/zopf.b64.txt',yaw:Math.PI,h3:1.62,mirror:true,bob:.8}}),
- H({id:'sana',name:'Sana',cat:'human',price:300,build:'f',h:1.6,skin:'#d0a07c',hair:'#14100f',style:'hood',top:'#1f9a8a',topType:'hoodie',bot:'#16161c',botType:'leggings',shoe:'#f4f4f4',sole:'#fff',glb:{url:'models/sana.b64.txt',yaw:Math.PI,h3:1.6,mirror:true,bob:.8}}),
- H({id:'kicker',name:'Kicker Leo',cat:'human',price:350,build:'m',h:1.76,skin:'#e0b090',hair:'#2a1c12',style:'short',top:'#d82a2a',topType:'tee',bot:'#f2f2f2',botType:'shorts',shoe:'#16161c',sole:'#fff',glb:{url:'models/kicker.b64.txt',yaw:Math.PI,h3:1.75,mirror:true,bob:.8}}),
- H({id:'futsal',name:'Futsal Ali',cat:'human',price:350,build:'m',h:1.74,skin:'#b98258',hair:'#14100f',style:'short',top:'#d82a2a',topType:'tee',bot:'#16161c',botType:'shorts',shoe:'#16161c',sole:'#fff',glb:{url:'models/futsal.b64.txt',yaw:Math.PI,h3:1.74,mirror:true,bob:.8}}),
- H({id:'briefbote',name:'Briefträger',cat:'human',price:300,build:'m',h:1.74,skin:'#e0b090',hair:'#2a1c12',style:'cap',top:'#7aa8d8',topType:'tee',bot:'#2a2f3a',botType:'shorts',shoe:'#3a3a40',sole:'#222',glb:{url:'models/briefbote.b64.txt',yaw:Math.PI,h3:1.74,mirror:true,bob:.8}}),
- H({id:'hockey',name:'Hockey-Spieler',cat:'human',price:350,build:'m',h:1.74,skin:'#e0b090',hair:'#2a1c12',style:'short',top:'#2a6ad8',topType:'tee',bot:'#e8eaee',botType:'shorts',shoe:'#2a3fa0',sole:'#fff',glb:{url:'models/hockey.b64.txt',yaw:Math.PI,h3:1.74,mirror:true,bob:.8}}),
- H({id:'rugby',name:'Rugby Eva',cat:'human',price:350,build:'f',h:1.66,skin:'#e8bd98',hair:'#4a3020',style:'ponytail',top:'#1f4a9c',topType:'tee',bot:'#16161c',botType:'shorts',shoe:'#16161c',sole:'#fff',glb:{url:'models/rugby.b64.txt',yaw:Math.PI,h3:1.66,mirror:true,bob:.8}}),
- H({id:'footballer',name:'Football-Läufer',cat:'human',price:400,build:'m',h:1.8,skin:'#d9a67c',hair:'#2a1c12',style:'helmet',top:'#f2f2f4',topType:'tee',bot:'#16161c',botType:'pants',shoe:'#16161c',sole:'#222',glb:{url:'models/footballer.b64.txt',yaw:Math.PI,h3:1.8,mirror:true,bob:.8}}),
  // --- Einfarbige Looks ---
  H({id:'pinky',name:'Pinky',cat:'human',price:150,build:'f',h:1.42,skin:'#f0c8a8',hair:'#ff4d9a',hairHi:'#ff9ccd',style:'long',top:'#ff5fa8',topD:'#d63c85',topType:'hoodie',bot:'#ff7fbb',botType:'leggings',shoe:'#ff9ccd',sole:'#ffffff',pack:'#ff8fc0'}),
  H({id:'shadow',name:'Shadow',cat:'human',price:150,skin:'#caa07c',hair:'#0b0b0d',hairHi:'#26262c',style:'short',top:'#17181c',topD:'#0c0d10',topType:'hoodie',bot:'#101114',botType:'pants',shoe:'#1c1d22',sole:'#08080a',pack:'#1a1b20'}),
@@ -539,17 +527,6 @@ function paintApe(c,u,sp,o){
   for(const sx of[-1,1]){const rg=c.createRadialGradient(U(sx*.22*S),-U(.98*S+bob),0,U(sx*.22*S),-U(.98*S+bob),U(.14*S));rg.addColorStop(0,'rgba(255,255,255,.16)');rg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=rg;c.beginPath();c.ellipse(U(sx*.22*S),-U(.98*S+bob),U(.14*S),U(.13*S),0,0,7);c.fill()}
 }
 
-/* ---------- 3D-Tiere (echte GLB-Modelle, siehe beast3d.js); solange sie laden oder wenn WebGL fehlt: 2D-Version ---------- */
-function glbUnits(sk){const B=window.Beast3D,inf=B&&B.info&&B.info(sk.id);return (inf?inf.size/inf.h:1.4)*sk.glb.h3}
-function paintGLB(c,u,sk,o){
-  const B=window.Beast3D;if(!B)return false;
-  if(!B.has(sk.id)){if(!(o&&o.noload))B.load(sk.id,{url:sk.glb.url,yaw:sk.glb.yaw,tint:sk.glb.tint,fit:sk.glb.fit,bob:sk.glb.bob,mirror:sk.glb.mirror});return false}
-  if(!B.ok())return false;
-  const inf=B.info(sk.id),f=B.frame(sk.id,{ph:(o&&o.ph)||0,air:!!(o&&o.air),t:(o&&o.t)||0});if(!f||!inf)return false;
-  const px=inf.size/inf.h*sk.glb.h3*u;
-  c.drawImage(f,-px/2,-px*.95,px,px);
-  return true;
-}
 /* Einheitliche Zeichenfunktion (Menschen und Tiere) */
-function paintSkin(c,u,sk,o){if(sk.glb&&paintGLB(c,u,sk,o))return;sk.kind==='animal'?(sk.body==='beast'?paintBeast(c,u,sk,o):sk.body==='ape'?paintApe(c,u,sk,o):sk.body==='cat'?paintCat(c,u,sk,o):paintAnimal(c,u,sk,o)):paintHuman(c,u,sk,o)}
-function skinHeight(sk){if(sk.glb&&window.Beast3D&&window.Beast3D.has&&window.Beast3D.has(sk.id))return glbUnits(sk);return sk.kind==='animal'?(sk.body==='ape'?1.3:sk.body==='beast'?1.1:.95)*(sk.scale||1):sk.h}
+function paintSkin(c,u,sk,o){sk.kind==='animal'?(sk.body==='beast'?paintBeast(c,u,sk,o):sk.body==='ape'?paintApe(c,u,sk,o):sk.body==='cat'?paintCat(c,u,sk,o):paintAnimal(c,u,sk,o)):paintHuman(c,u,sk,o)}
+function skinHeight(sk){return sk.kind==='animal'?(sk.body==='ape'?1.3:sk.body==='beast'?1.1:.95)*(sk.scale||1):sk.h}
