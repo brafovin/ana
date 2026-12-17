@@ -121,7 +121,7 @@ $('#nB').oninput=e=>{const cap=maxQ();if(+e.target.value+ +$('#nA').value>cap)$(
 
 /* ---------- Shop ---------- */
 let shopTab='skins',skinCat='human';
-const CATS=[['human','🧑 Menschen'],['hero','🦸 Helden'],['animal','🐾 Tiere']];
+const CATS=[['human','🧑 Menschen'],['hero','🦸 Helden'],['villain','🦹 Bösewichte'],['animal','🐾 Tiere']];
 function openShop(tab){if(tab)shopTab=tab;show('shop');renderShop();$('#shop').scrollTop=0}
 function needCoins(price){modal({e:'🪙',t:'Zu wenig Coins',p:'Dir fehlen '+(price-P.coins)+' Coins. Sammle sie beim Rennen: Wechsle die Spur mit ← → (Wischen oder Tippen links/rechts).',btns:[{b:'OK'}]})}
 function renderShop(){
@@ -132,7 +132,7 @@ function renderShop(){
     SKINS.filter(sk=>sk.cat===skinCat).forEach(sk=>{
       const card=el('div','scard'+(P.skin===sk.id?' on':''));
       const cv=document.createElement('canvas');cv.width=160;cv.height=200;cv.className='prev';
-      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,98);paintSkin(c,sk.kind==='animal'?74:(sk.cat==='hero'?56:58),sk,{ph:.9,t:1});
+      const c=cv.getContext('2d');c.scale(2,2);c.translate(40,98);paintSkin(c,sk.kind==='animal'?74:(sk.cat==='hero'||sk.cat==='villain'?56:58),sk,{ph:.9,t:1});
       const owned=P.skins.includes(sk.id);
       card.append(cv,el('div','nm',sk.name));
       const b=el('button','btn'+(owned?' ghost':''),P.skin===sk.id?'✓ Ausgerüstet':owned?'Ausrüsten':'🪙 '+sk.price);
