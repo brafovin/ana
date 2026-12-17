@@ -650,7 +650,8 @@ function genHazards(from,to,safe,ls){
 function loseLife(){
   if(G.inv>0||G.lives<=0)return false;
   G.lives--;G.inv=1.8;sfx.crash();G.shake=.55;G.flash=.5;G.flashCol='255,77,109';
-  G.say=G.chaserLines[Math.floor(Math.random()*G.chaserLines.length)];G.sayT=2.6;
+  {const n=G.chaserLines.length,lvl=Math.min(3,G.heat+1),base=G.lives<=0?n-2:Math.min(n-3,(lvl-1)*2);G.say=G.chaserLines[Math.min(n-1,base+Math.floor(Math.random()*(G.lives<=0?2:3)))]} // je mehr Fehler, desto böser
+  G.sayT=2.6;
   G.heat+=1;G.skill=Math.max(-2,G.skill-3);G.lunge=1;toast(G.lives>0?'🏃 '+G.chaserName+' greift nach dir!':'🚨 Erwischt!','bad');updateHUD(true);return true;
 }
 function startCaught(){G.state='caught';G.caughtT=0;G.over=false;panel.replaceChildren();const w=el('div','pin runhint');w.append(el('div','big','🚨 Erwischt!'),el('div','sub',G.chaserName+' hat dich eingeholt …'));panel.append(w)}

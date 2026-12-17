@@ -1476,8 +1476,10 @@ function drawChaser(){
   /* Wie bei Subway Surfers: Der Verfolger läuft klein am unteren Bildrand hinter dem Läufer und hält Abstand.
      Mit jedem Fehler wird er etwas größer (= näher). Erst beim Erwischtwerden greift er zu. */
   const psk=skinById(G.skinId),hT=Math.max(1.3,skinHeight(psk)),uSame=pu*hT/sp.h; // gleiche Größe wie der Läufer
-  const topY=Hc*[.86,.81,.77][lvl-1]; // Oberkante des Kopfes: nur Kopf und Oberkörper sind sichtbar, Abstand zum Läufer bleibt
-  let u=uSame,gy=topY+sp.h*u+(1-clamp(G.chA==null?1:G.chA,0,1))*Hc*.2-G.lunge*Hc*.025;
+  // Ganzer Körper sichtbar: Der Verfolger steht kleiner unten im Bild, Füße knapp über dem Bildrand; mit jedem Fehler wird er etwas größer
+  const feetY=Hc-6,room=feetY-playerGy+pu*.1,uFull=Math.min(uSame*[.5,.56,.62][lvl-1],room/sp.h);
+  let u=uFull,gy=feetY+(1-clamp(G.chA==null?1:G.chA,0,1))*Hc*.2-G.lunge*Hc*.03;
+  const topY=gy-sp.h*u;
   if(caught){const k=clamp(G.caughtT/1.2,0,1);u=u+(pu*1.02-u)*k;gy=gy+(playerGy+3-gy)*k}
   let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.03;if(caught)wx=(G.laneX-1)*LANE;
   wx=clamp(wx,-1.45,1.45);
@@ -1487,11 +1489,11 @@ function drawChaser(){
   sprite(X,gy,u,sp.h+.2,sx=>{if(G.lunge>0){sx.rotate(-.1*G.lunge);sx.scale(1+.06*G.lunge,1)}paintHuman(sx,u,sp,{ph:G.chPh+(G.lunge>0?1.5:0),t:tNow,air:G.lunge>.5})},0);
   ctx.globalAlpha=1;
   if(G.sayT>0&&G.say){
-    const fs=clamp(Hc*.03,11,17),a=clamp(G.sayT/.4,0,1);
+    const fs=clamp(Hc*.034,12,18),a=clamp(G.sayT/.4,0,1);
     ctx.globalAlpha=a;ctx.font='700 '+fs+'px Fredoka,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    const tw=ctx.measureText(G.say).width+fs*1.2,bx=clamp(X+(X<W/2?tw*.45:-tw*.45),tw/2+6,W-tw/2-6),by=Math.max(fs*3.2,topY-fs*1.6);
+    const tw=ctx.measureText(G.say).width+fs*1.2,bx=clamp(X+(X<W/2?1:-1)*(u*.55+tw/2),tw/2+6,W-tw/2-6),by=clamp(topY+sp.h*u*.35,fs*2,Hc-fs*2);
     ctx.fillStyle='rgba(255,255,255,.96)';rr(bx-tw/2,by-fs*.9,tw,fs*1.8,fs*.5);ctx.fill();
-    ctx.beginPath();ctx.moveTo(X-fs*.3,by+fs*.9);ctx.lineTo(X+fs*.3,by+fs*.9);ctx.lineTo(X,by+fs*1.5);ctx.fill();
+    {const dir=bx>X?1:-1,ex=bx-dir*tw/2;ctx.beginPath();ctx.moveTo(ex,by-fs*.3);ctx.lineTo(ex,by+fs*.4);ctx.lineTo(ex-dir*fs*.8,by+fs*.15);ctx.fill()}
     ctx.fillStyle='#1b1030';ctx.fillText(G.say,bx,by+1);ctx.globalAlpha=1;
   }
 }
