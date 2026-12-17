@@ -1477,11 +1477,11 @@ function drawChaser(){
      Mit jedem Fehler wird er etwas größer (= näher). Erst beim Erwischtwerden greift er zu. */
   const psk=skinById(G.skinId),hT=Math.max(1.3,skinHeight(psk)),uSame=pu*hT/sp.h; // gleiche Größe wie der Läufer
   // Ganzer Körper sichtbar: Der Verfolger steht kleiner unten im Bild, Füße knapp über dem Bildrand; mit jedem Fehler wird er etwas größer
-  const feetY=Hc-6,room=feetY-playerGy+pu*.1,uFull=Math.min(uSame*[.5,.56,.62][lvl-1],room/sp.h);
+  const feetY=Hc-4,uFull=uSame*[.85,.92,1][lvl-1]; // normale Menschengröße, nur etwas kleiner/gleich groß wie der Läufer
   let u=uFull,gy=feetY+(1-clamp(G.chA==null?1:G.chA,0,1))*Hc*.2-G.lunge*Hc*.03;
   const topY=gy-sp.h*u;
   if(caught){const k=clamp(G.caughtT/1.2,0,1);u=u+(pu*1.02-u)*k;gy=gy+(playerGy+3-gy)*k}
-  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.03;if(caught)wx=(G.laneX-1)*LANE;
+  let wx=(G.chX-1)*LANE+Math.sin(tNow*2.2)*.03+(G.lane<1?.3:-.3)*(1-clamp(G.caughtT/.8,0,1)*(caught?1:0));if(caught)wx=(G.laneX-1)*LANE; // leicht versetzt, damit man ihn neben dem Läufer sieht
   wx=clamp(wx,-1.45,1.45);
   const X=W/2+(wx-camX)*pu;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(X,gy,.38*u,.09*u,0,0,7);ctx.fill();
