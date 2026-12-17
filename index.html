@@ -629,11 +629,14 @@ function genHazards(from,to){
     if(r<.78){const b=others[Math.floor(Math.random()*2)],l=others.find(x=>x!==b);return{type:'mixed',blockL:[b],lowL:[l],lanes:[b,l]}} // eine Spur Fahrzeug, eine Spur Absperrung, eine frei
     return{type:'high',lanes:[0,1,2]};
   };
+  const dp=M.hazDouble!=null?M.hazDouble:.4,tp=M.hazTriple||0,gk=M.hazGap||1,pk=M.hazPair||1; // je Map: Anteil Doppel-/Dreifach-Hindernisse und Abstand
+  const add=(h)=>G.haz.push(Object.assign({pos,depth:(h.type==='block'||h.type==='mixed')?3.2:.5,hit:false},h));
   while(pos<to){
-    const h=one();G.haz.push(Object.assign({pos,depth:(h.type==='block'||h.type==='mixed')?3.2:.5,hit:false},h));
-    // 2 Hindernisse direkt hintereinander (z. B. springen, dann ausweichen)
-    if(Math.random()<.4&&pos+rnd(.85,1.05)*VBASE+4<to){pos+=rnd(.85,1.05)*VBASE+(h.depth||0);const h2=one();G.haz.push(Object.assign({pos,depth:(h2.type==='block'||h2.type==='mixed')?3.2:.5,hit:false},h2))}
-    pos+=rnd(.95,1.6)*VBASE;
+    let h=one();add(h);
+    // weitere Hindernisse direkt hintereinander (z. B. springen, dann ausweichen)
+    if(Math.random()<dp&&pos+rnd(.85,1.05)*VBASE*pk+4<to){pos+=rnd(.85,1.05)*VBASE*pk+(h.depth||0);h=one();add(h);
+      if(Math.random()<tp&&pos+rnd(.85,1.05)*VBASE*pk+4<to){pos+=rnd(.85,1.05)*VBASE*pk+(h.depth||0);h=one();add(h)}}
+    pos+=rnd(.95,1.6)*VBASE*gk;
   }
 }
 function loseLife(){
