@@ -266,7 +266,7 @@ select{border-radius:12px;border:2px solid #4a3a9c;background:#150d36;color:#fff
    <summary>📖 So funktioniert's</summary>
    <ul>
     <li>Du rennst automatisch. Alle <b>2–5 Sekunden</b> kommt ein Hindernis: Springen, Gleiten, links oder rechts ausweichen.</li>
-    <li>Vor dem Hindernis läuft alles in <b>Zeitlupe</b>. Oben tickt der Timer: <b>30 s</b> bei leichten, <b>60 s</b> bei schweren Fragen.</li>
+    <li>Vor dem Hindernis läuft alles in <b>Zeitlupe</b>. Oben tickt der Timer: du hast nur <b>5 Sekunden</b> pro Frage. Keine Antwort zählt als falsch.</li>
     <li>Tippe unten die richtige Antwort. <b>Richtig</b> → dein Läufer meistert das Hindernis. <b>Falsch oder Zeit um</b> → Crash, die richtige Antwort wird gezeigt, und die Frage kommt später nochmal.</li>
     <li>Das Spiel endet, wenn du <b>alle Fragen richtig</b> beantwortet hast. Zum Schluss wartet die <b>Prüfungsrunde</b> mit Fragen, die im echten Test vorkommen könnten.</li>
     <li>Tasten: <code>1–4</code> oder <code>A–D</code> antworten, <code>Enter</code> weiter, <code>Esc</code> Pause.</li>
@@ -441,7 +441,7 @@ TEIL 2 – kind "exam": genau ${nB} Fragen als Probetest. Überlege, was im echt
 Regeln:
 - Jede Frage muss ohne die Bilder verständlich sein (kein „siehe Abbildung“; beschreibe nötige Skizzen/Tabellen kurz im Fragetext oder lass die Frage weg).
 - "options": 4 kurze, plausible Antworten (max. 70 Zeichen), genau eine ist richtig; falsche Antworten = typische Schülerfehler. Bei Wahr/Falsch-Fragen genau 2 Optionen. "answer" = Index (0–3) der richtigen Option; die richtige Antwort steht an wechselnden Positionen.
-- "difficulty": "easy" (Wissen/Einschritt-Aufgabe, in 30 Sekunden lösbar) oder "hard" (mehrere Schritte, Rechnen, Anwenden; bis 60 Sekunden). ${x.mix||'Etwa 60 % easy, 40 % hard.'}
+- "difficulty": "easy" (Wissen/Einschritt-Aufgabe) oder "hard" (Anwenden, Transfer). WICHTIG: Der Spieler hat nur 5 Sekunden pro Frage. Formuliere deshalb jede Frage kurz (höchstens etwa 15 Wörter), mit kurzen Antworten, ohne lange Rechnungen oder Texte, sodass sie in 5 Sekunden lesbar und beantwortbar ist. ${x.mix||'Etwa 60 % easy, 40 % hard.'}
 - "explanation": ein kurzer Satz (max. 140 Zeichen) mit Lösungsweg oder Begründung.
 - Fragen max. 200 Zeichen. Kein LaTeX, nutze Unicode (², ³, √, ½, π, ·, →).
 - Erfinde nichts, was dem Material widerspricht. Sind die Bilder unlesbar oder ohne lernbaren Inhalt: {"error":"kurze Erklärung"}.
@@ -563,7 +563,7 @@ $('#btnMute').onclick=()=>{muted=!muted;$('#btnMute').textContent=muted?'🔇':'
 /* =========================================================
    Spiel-Zustand
 ========================================================= */
-const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,LOCK=26;
+const CAMH=1.6,PZ=3.2,LANE=1.0,ASK_DIST=9.5,STOPD=1.6,LOCK=26,ANSWER_SECS=5; // Zeit zum Antworten in Sekunden
 let VBASE=10.5; // Grundtempo; je nach Map etwas schneller (M.speedK)
 const GAP_MIN=6,GAP_MAX=9,SLOW_DIST=4.2,HINT_DIST=11; // Sekunden Laufzeit zwischen zwei Fragen
 const ACT={jump:'↑ SPRINGEN',slide:'↓ GLEITEN',left:'← LINKS',right:'→ RECHTS'};
@@ -724,7 +724,7 @@ function steer(d){
 function exitGame(){$('#tut').classList.add('hidden');if(G&&G.coinN){P.coins+=G.coinN;saveProfile()}G=null;show('menu');refreshTop()}
 function startAsk(){
   const o=G.cur,q=G.pending.shift();
-  G.curQ=q;G.state='ask';G.limit=q.diff==='hard'?60:30;G.timeLeft=G.limit;G.lastSec=-1;
+  G.curQ=q;G.state='ask';G.limit=ANSWER_SECS;G.timeLeft=G.limit;G.lastSec=-1;
   G.shuffled=shuffle([q.correct,...q.wrong]);G.correctIdx=G.shuffled.indexOf(q.correct);
   renderQuestion();sfx.slow();
 }
@@ -742,7 +742,7 @@ function answer(idx){
   }else{
     q.missed=true;G.streak=0;G.state='reveal';
     G.pending.splice(Math.min(G.pending.length,2+Math.floor(Math.random()*3)),0,q);
-    sfx.bad();toast(idx<0?'⏰ Zeit ist um!':'✗ Falsch','bad');
+    sfx.bad();toast(idx<0?'⏰ Nicht beantwortet – zählt als falsch':'✗ Falsch','bad');
     renderQuestion(idx<0?-1:idx,true);
   }
   updateHUD(true);
@@ -883,7 +883,7 @@ function renderQuestion(sel,reveal){
   const w=el('div','pin'+(sel!==undefined?' still':''));
   const top=el('div','qtop');
   top.append(el('span','chip act',ACT[o.type]+' bei richtiger Antwort'),
-    el('span','chip '+q.diff,q.diff==='hard'?'schwer · 60 s':'leicht · 30 s'));
+    el('span','chip '+q.diff,q.diff==='hard'?'schwer · 5 s':'leicht · 5 s'));
   if(G.phases[G.pi].exam)top.append(el('span','chip exam','📝 Prüfung'));
   if(q.tries>(sel!==undefined?1:0))top.append(el('span','chip again','↻ Wiederholung'));
   w.append(top);
