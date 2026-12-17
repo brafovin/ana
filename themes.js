@@ -159,7 +159,7 @@ MAPS.italy={name:'Italien',sub:'Pizza & Spaghetti',emoji:'🍕',price:800,
   styles:['med','med','med','haussmann'],medStyle:'italy',shutter:'#4a7a4a',bc:[[232,184,120],[222,150,96],[240,214,160],[214,120,84],[236,200,140],[226,170,110],[200,136,90],[244,224,176]],
   win:[255,220,150],lit:.35,hmin:4,hmax:8,lamp:{col:[255,222,160],ornate:true},tree:'cypress',treeCols:[[28,72,44],[38,92,56],[22,60,38]],props:['vespa'],propDensity:.3,sparseProps:{3:['pizzeria',-1],9:['trattoria',1]},
   veh:[[240,240,236],[200,50,50],[60,110,170],[240,200,70]],vehKind:'car',land:['colosseum','pisa'],lm:'rgba(140,100,90,.75)',lmLit:'rgba(255,220,160,.9)',sunDisc:{x:.6,y:.5,r:.09,col:'255,244,214'},sunny:true,birds:true};
-MAPS.spain={name:'Spanien',sub:'Día de Muertos – Fest der Toten',emoji:'💀',price:800,night:true,speedK:1.3,
+MAPS.spain={name:'Spanien',sub:'Día de Muertos – Fest der Toten',emoji:'💀',price:800,night:true,speedK:1.7,
   sky:['#241a52','#9a3c7a','#ff9a5a'],fog:[255,196,150],fogD:86,glow:'255,190,130',clouds:'255,170,150',
   road:'road',asphalt:['rgb(190,150,150)','rgb(98,80,100)','rgb(70,56,76)'],g:['rgb(240,190,150)','rgb(170,120,100)','rgb(124,86,78)'],sidewalk:[226,196,170],lineCol:'rgba(255,214,120,.9)',curb:'rgba(255,120,60,.95)',
   styles:['med','med','haussmann'],medStyle:'spain',shutter:'#d8366a',bc:[[240,120,170],[250,170,60],[90,200,200],[170,120,220],[250,220,90],[240,100,90],[120,200,130],[250,236,214]],

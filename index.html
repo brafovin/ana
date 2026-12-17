@@ -782,7 +782,7 @@ function update(dt){
   G.D+=G.speed*dt;
   if(st!=='crashing'||!o||!o.hit){for(const c of G.coins){const d=c.pos-G.D;if(!c.t&&d<.7&&d>-.7&&Math.abs(c.lane-G.laneX)<.6){c.t=true;if(c.kind==='heart'){if(G.lives<G.maxLives){G.lives++;toast('❤️ +1 Leben','ok');sfx.good();updateHUD(true)}else G.coinN+=10;continue}G.coinN++;G.combo=G.comboT>0?G.combo+1:1;G.comboT=.7;sfx.coin(G.combo);confetti(5,['#ffd23f','#fff1a8']);{const e=$('#hCoins');e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}}}
   G.coins=G.coins.filter(c=>!c.t&&c.pos-G.D>-3);
-  G.run+=dt*(2+14*clamp(G.speed/VBASE,.12,1));
+  G.run+=dt*(2+14*clamp(G.speed/VBASE,.12,1))*(1+((M.speedK||1)-1)*.5); // schnellere Maps: auch schnellere Lauf-Animation
 
   if(o){
     const dz=o.pos-G.D;
