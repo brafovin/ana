@@ -666,6 +666,26 @@ function orchidFlower(x,cx,cy,sz,c1,c2){
   x.restore();
 }
 const BIGSHOP=k=>k==='teahouse'||k==='pizzeria'||k==='trattoria'||k==='taberna'||k==='conv'||k==='chicken'||k==='cafeparis'||k==='boulangerie';
+
+/* Zwei Gäste sitzen auf Stühlen an einem Tisch (links und rechts), mit Beinen und Schuhen */
+function seatedPair(x,gu){
+  const wood='#7a4e2a',dark='#3a2412',R=(cx,d,a,b,y0,h,col)=>{x.fillStyle=col;const x0=cx+d*a,x1=cx+d*b;x.fillRect(Math.min(x0,x1),y0,Math.abs(x1-x0),h)};
+  [[284,0],[366,1]].forEach(([cx,gi])=>{
+    const d=gi?-1:1,g=gu[gi];
+    // Stuhl: Lehne und hintere Beine (hinter dem Gast)
+    R(cx,d,-19,-15,152,60,dark);R(cx,d,-19,-12,152,5,wood);R(cx,d,-19,-12,170,4,wood);
+    R(cx,d,-18,-14,193,19,dark);
+    // Gast (Oberkörper sitzend)
+    x.save();x.translate(cx,212);x.scale(d,1);paintHuman(x,52,g,{sit:true,ph:0,t:0,air:false});x.restore();
+    // Sitzfläche und Beine des Gastes
+    R(cx,d,-17,16,189,6,wood);R(cx,d,-17,16,194,2,dark);
+    const pant=g.bot||'#2a2f3a';
+    R(cx,d,-6,16,186,12,pant);R(cx,d,10,21,188,22,pant);   // Oberschenkel nach vorn, Unterschenkel nach unten
+    x.fillStyle=g.shoe||'#222';x.beginPath();x.ellipse(cx+d*20,212,9,4,0,0,7);x.fill();
+    // vorderes Stuhlbein
+    R(cx,d,12,15,196,16,dark);
+  });
+}
 function buildProp(kind){
   let animal=false;const big=BIGSHOP(kind),c=document.createElement('canvas');animal=['giraffe','elephant','zebra','lion','rhino','springbok','meerkat'].includes(kind);c.width=big?390:animal?260:170;c.height=big?230:animal?270:210;const x=c.getContext('2d'),R=i=>hsh(kind.length*131+i);
   const leaf=(cx,cy,len,a,col)=>{x.save();x.translate(cx,cy);x.rotate(a);x.fillStyle=col;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.3,-len*.25,len,0);x.quadraticCurveTo(len*.3,len*.25,0,0);x.fill();x.restore()};
@@ -752,7 +772,7 @@ function buildProp(kind){
         x.fillStyle='rgba(200,60,80,.85)';x.beginPath();x.moveTo(tx+20,142);x.lineTo(tx+30,142);x.lineTo(tx+28,160);x.lineTo(tx+22,160);x.closePath();x.fill()}
       else{for(const px of[tx-22,tx+16]){x.fillStyle='#f6f2ea';x.beginPath();x.ellipse(px,160,15,5,0,0,7);x.fill();x.fillStyle='#d8362a';x.beginPath();x.ellipse(px,159,10,3,0,0,7);x.fill();x.strokeStyle='#f3cf62';x.lineWidth=1.5;for(let k=0;k<5;k++){x.beginPath();x.arc(px,158,2.4+k*1.3,k,k+2);x.stroke()}x.fillStyle='#8a4a2a';x.beginPath();x.arc(px-3,156,3,0,7);x.arc(px+4,157,3,0,7);x.fill()}
         x.fillStyle='rgba(180,30,50,.85)';x.beginPath();x.moveTo(tx-2,142);x.lineTo(tx+6,142);x.lineTo(tx+5,160);x.lineTo(tx-1,160);x.closePath();x.fill()}
-      const gu=[SUMMER_PEDS[0],SUMMER_PEDS[1]];[[284,0],[366,1]].forEach(([cx,gi])=>{x.save();x.translate(cx,212);x.scale(gi?-1:1,1);paintHuman(x,52,gu[gi],{sit:true,ph:0,t:0,air:false});x.restore()});
+      const gu=[SUMMER_PEDS[0],SUMMER_PEDS[1]];seatedPair(x,gu);
     }
     // Blumenkübel
     for(const px of[86]){x.fillStyle='#b8744a';x.fillRect(px-8,198,16,14);x.fillStyle='#3f8a46';x.beginPath();x.arc(px,194,11,0,7);x.fill();x.fillStyle='#e63946';for(let k=0;k<5;k++){x.beginPath();x.arc(px-6+k*3,192+(k%2)*3,2,0,7);x.fill()}}
@@ -776,7 +796,7 @@ function buildProp(kind){
       x.fillStyle='#fffaf0';x.beginPath();x.ellipse(tx,164,50,12,0,0,7);x.fill();for(let i=0;i<9;i++){x.fillStyle=(i%2)?'#ff9a1f':'#c0286a';x.beginPath();x.ellipse(tx-44+i*11,170+(i%2),5.5,2.6,0,0,7);x.fill()}
       x.fillStyle='#3a3a40';x.beginPath();x.ellipse(tx-8,160,24,7,0,0,7);x.fill();x.fillStyle='#f6d96a';x.beginPath();x.ellipse(tx-8,159,20,5,0,0,7);x.fill();x.fillStyle='#d8362a';for(let k=0;k<6;k++){x.fillRect(tx-22+k*6,158,3,1.6)}x.fillStyle='#f08a5a';for(let k=0;k<3;k++){x.beginPath();x.ellipse(tx-16+k*8,159,3,1.8,0,0,7);x.fill()}
       x.fillStyle='rgba(190,30,60,.88)';x.beginPath();x.moveTo(tx+22,142);x.lineTo(tx+34,142);x.lineTo(tx+32,160);x.lineTo(tx+24,160);x.closePath();x.fill();x.fillStyle='#ffb02e';x.beginPath();x.arc(tx+34,142,5,0,7);x.fill();
-      const gu=[MUERTOS_PEDS[1],MUERTOS_PEDS[0]];[[284,0],[366,1]].forEach(([cx,gi])=>{x.save();x.translate(cx,212);x.scale(gi?-1:1,1);paintHuman(x,52,gu[gi],{sit:true,ph:0,t:0,air:false});x.restore()});
+      const gu=[MUERTOS_PEDS[1],MUERTOS_PEDS[0]];seatedPair(x,gu);
     }
   }else if(kind==='phonebox'){ // Rote britische Telefonzelle
     x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(85,206,40,6,0,0,7);x.fill();
@@ -836,7 +856,7 @@ function buildProp(kind){
     // Tisch draußen mit Baguette, Croissant und Café
     x.fillStyle='#3a2a1c';x.beginPath();x.ellipse(325,168,38,8,0,0,7);x.fill();x.fillRect(323,168,4,40);x.beginPath();x.ellipse(325,208,16,4,0,0,7);x.fill();
     x.fillStyle='#d9a058';x.save();x.translate(310,158);x.rotate(-.1);rrcP(x,-24,-5,48,10,5);x.restore();x.fillStyle='#e0a050';x.beginPath();x.ellipse(338,160,10,6,.2,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(325,164,7,3,0,0,7);x.fill();x.fillStyle='#6a3a1c';x.beginPath();x.ellipse(325,163,5,2,0,0,7);x.fill();
-    const gu=[PARIS_PEDS[0],PARIS_PEDS[1]];[[284,0],[366,1]].forEach(([cx,gi])=>{x.save();x.translate(cx,212);x.scale(gi?-1:1,1);paintHuman(x,52,gu[gi],{sit:true,ph:0,t:0,air:false});x.restore()});
+    const gu=[PARIS_PEDS[0],PARIS_PEDS[1]];seatedPair(x,gu);
   }else if(kind==='shishi'){ // Chinesischer Wächterlöwe aus Stein
     x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(85,206,52,6,0,0,7);x.fill();
     const sg=x.createLinearGradient(40,0,130,0);sg.addColorStop(0,'#8a8680');sg.addColorStop(.4,'#d4d0c8');sg.addColorStop(1,'#7a766f');
@@ -858,7 +878,7 @@ function buildProp(kind){
     // Tisch draußen mit Teekanne und Tassen
     x.fillStyle='#6a3a1a';x.beginPath();x.ellipse(325,168,38,8,0,0,7);x.fill();x.fillRect(323,168,4,40);x.beginPath();x.ellipse(325,208,16,4,0,0,7);x.fill();
     x.fillStyle='#e8e0d0';x.beginPath();x.ellipse(325,158,13,9,0,0,7);x.fill();x.fillRect(313,150,24,4);x.fillStyle='#2a8a5a';x.beginPath();x.arc(325,148,6,Math.PI,0);x.fill();x.fillStyle='#fff';for(const cx of[300,350]){x.beginPath();x.ellipse(cx,163,6,3,0,0,7);x.fill();x.fillStyle='#c4852a';x.beginPath();x.ellipse(cx,162,4,1.6,0,0,7);x.fill();x.fillStyle='#fff'}
-    const gu=[CN_PEDS[1],CN_PEDS[0]];[[284,0],[366,1]].forEach(([cx,gi])=>{x.save();x.translate(cx,212);x.scale(gi?-1:1,1);paintHuman(x,52,gu[gi],{sit:true,ph:0,t:0,air:false});x.restore()});
+    const gu=[CN_PEDS[1],CN_PEDS[0]];seatedPair(x,gu);
   }else if(kind==='conv'){ // Koreanischer Convenience-Store (eigene Gestaltung: 24-Stunden-Laden mit dreifarbigem Streifen)
     x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(130,226,125,6,0,0,7);x.fill();
     x.fillStyle='#f3f4f6';x.fillRect(10,40,240,172);
