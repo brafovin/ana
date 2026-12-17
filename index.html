@@ -928,9 +928,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.paus
 /* =========================================================
    Rendering
 ========================================================= */
+/* Automatische Qualität: läuft das Spiel zu ruckelig, sinken Auflösung und Effekte stufenweise */
+const QCAP=[2,1.5,1.25,1];let QUAL=0,LOWFX=false;try{QUAL=Math.min(3,Math.max(0,+localStorage.getItem('lernlauf.q')||0));LOWFX=QUAL>=1}catch(e){}
+let emaDt=16,slowN=0,qCool=0;
+function govern(raw){
+  if(raw>250||raw<=0){slowN=0;return}
+  emaDt=emaDt*.92+raw*.08;qCool-=raw;
+  if(emaDt>27&&qCool<=0&&QUAL<3){if(++slowN>40){QUAL++;LOWFX=true;slowN=0;qCool=2500;emaDt=18;try{localStorage.setItem('lernlauf.q',String(QUAL))}catch(e){}resize()}}else if(emaDt<=27)slowN=0;
+}
 function resize(){
   const r=stage.getBoundingClientRect();if(!r.width)return;
-  DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;Hc=r.height;
+  DPR=Math.min(window.devicePixelRatio||1,QCAP[QUAL]);W=r.width;Hc=r.height;
   cv.width=Math.round(W*DPR);cv.height=Math.round(Hc*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
   baseFocal=Math.min(1.04*Hc,.98*W);focal=baseFocal;hy=.73*Hc-CAMH*focal/PZ;
 }
@@ -939,8 +947,8 @@ if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
 
 let last=0;
 function frame(t){
-  const dt=Math.min(.04,(t-last)/1000||0);last=t;
-  if(G&&!$('#game').classList.contains('hidden')){if(!W)resize();update(dt);if(G)render()}
+  const raw=t-last,dt=Math.min(.04,raw/1000||0);last=t;
+  if(G&&!$('#game').classList.contains('hidden')){if(!W)resize();govern(raw);update(dt);if(G)render()}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
