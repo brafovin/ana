@@ -469,6 +469,19 @@ function paintBeast(c,u,sp,o){
   // Oberschenkel-Muskeln
   c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=Math.max(1,u*.012);for(const sx of[-1,1]){c.beginPath();c.moveTo(...P(sx*F.hw*.18,F.hy+.02));c.quadraticCurveTo(...P(sx*F.hw*.72,F.hy-.0),...P(sx*F.hw*.9,F.hy-.12));c.stroke()}
   c.strokeStyle='rgba(255,255,255,.13)';c.lineWidth=Math.max(1,u*.01);c.beginPath();c.moveTo(...P(-F.nw*.2,F.sy+.04));c.bezierCurveTo(...P(F.hw*.9,F.sy),...P(F.hw*.95,F.hy+.06),...P(F.hw,F.hy));c.stroke();
+  /* Hinterbacken: kräftige Oberschenkel gehen weich in die Beine über */
+  for(const sx of[-1,1]){
+    const cx=sx*F.hw*.64*S,cy=(F.hy-.065)*S,rx=F.hw*.5*S,ry=(K==='elephant'?.21:K==='zebra'?.15:.17)*S;
+    const gh=c.createRadialGradient(U(cx-sx*rx*.25),-U(cy+ry*.4+bob),U(rx*.08),U(cx),-U(cy+bob),U(Math.max(rx,ry)*1.05));
+    gh.addColorStop(0,shade(base,1.25));gh.addColorStop(.55,shade(base,.95));gh.addColorStop(1,shade(base,.48));
+    c.save();c.fillStyle=gh;c.beginPath();c.ellipse(U(cx),-U(cy+bob),U(rx),U(ry),sx*.14,0,7);c.fill();
+    c.clip();
+    if(sp.pattern==='stripes'){c.strokeStyle='#14141a';c.lineCap='round';for(let i=0;i<6;i++){c.lineWidth=U((.017+(i%2)*.012)*S);c.beginPath();c.moveTo(U((cx-sx*rx*1.1)),-U(cy+(.12-i*.05)*S+bob));c.quadraticCurveTo(U(cx+sx*rx*.1),-U(cy+(.19-i*.05)*S+bob),U(cx+sx*rx*1.1),-U(cy+(.1-i*.05)*S+bob));c.stroke()}}
+    if(K==='elephant'){c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=Math.max(.8,u*.006);for(let i=0;i<7;i++){c.beginPath();c.moveTo(U(cx-rx),-U(cy+(.14-i*.045)*S+bob));c.quadraticCurveTo(U(cx),-U(cy+(.12-i*.045)*S+bob),U(cx+rx),-U(cy+(.15-i*.045)*S+bob));c.stroke()}}
+    c.strokeStyle=dark;c.globalAlpha=.2;c.lineWidth=Math.max(.7,u*.005);c.beginPath();for(let i=0;i<60;i++){const a=hh(i*5+sx)*6.28,r=Math.sqrt(hh(i*3+7)),x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r;c.moveTo(x,-U(y+bob));c.lineTo(x,-U(y+bob)+U(.03*S))}c.stroke();c.globalAlpha=1;
+    c.restore();
+  }
+  bodyPath();c.strokeStyle='rgba(0,0,0,.28)';c.lineWidth=Math.max(1,u*.01);c.stroke();
   /* Hinterbeine */
   legs(false);
   if(sp.legCol&&K==='panda'){/* Panda: dunkle Beine sind schon über legC */}
@@ -479,7 +492,7 @@ function paintBeast(c,u,sp,o){
     c.beginPath();c.ellipse(0,-U((F.sy+.01)*S+bob),U((F.sw+.035)*S),U(.15*S),0,0,7);c.fill();
     c.fillStyle=shade(mc,.5);for(let i=0;i<46;i++){const a=hh(i*5)*6.28,rx=(.2+hh(i)*.04)*S,x=mx+Math.cos(a)*rx,y=my-.07*S+bob+Math.sin(a)*.2*S;c.beginPath();c.moveTo(U(x-.012*S),-U(y));c.lineTo(U(x+Math.cos(a)*.035*S),-U(y+Math.sin(a)*.035*S));c.lineTo(U(x+.012*S),-U(y));c.closePath();c.fill()}
     c.strokeStyle=shade(mc,.45);c.globalAlpha=.55;c.lineWidth=Math.max(.8,u*.006);c.beginPath();for(let i=0;i<110;i++){const a=hh(i*3)*6.28,r=Math.sqrt(hh(i*7+1)),x=mx+Math.cos(a)*.19*S*r,y=my-.07*S+bob+Math.sin(a)*.19*S*r;c.moveTo(U(x),-U(y));c.lineTo(U(x+Math.cos(a)*.03*S),-U(y+Math.sin(a)*.03*S-.015*S))}c.stroke();c.globalAlpha=1;
-    c.fillStyle=shade(mc,.7);c.globalAlpha=.5;c.beginPath();c.moveTo(U(-.07*S),-U((F.sy+.02)*S+bob));c.quadraticCurveTo(U(-.1*S),-U(.55*S+bob),0,-U(.44*S+bob));c.quadraticCurveTo(U(.1*S),-U(.55*S+bob),U(.07*S),-U((F.sy+.02)*S+bob));c.closePath();c.fill();c.globalAlpha=1;
+    c.lineCap='round';for(let i=0;i<46;i++){const x0=(hh(i*3)-.5)*.34*S,y0=my+bob-.02*S+hh(i*7)*.12*S,len=(.16+hh(i*11)*.2)*S,sw2=(hh(i*13)-.5)*.08*S;c.strokeStyle=i%3?shade(mc,.62):shade(mc,1.1);c.globalAlpha=.75;c.lineWidth=Math.max(1,u*(.006+hh(i)*.006));c.beginPath();c.moveTo(U(mx+x0),-U(y0));c.quadraticCurveTo(U(mx+x0+sw2),-U(y0-len*.55),U(mx+x0*1.25+sw2*1.6),-U(y0-len));c.stroke()}c.globalAlpha=1;
     for(const sx of[-1,1])blob(c,u,mx+sx*.075*S,my+.115*S+bob,.032*S,.032*S,sp.ear)}
   c.strokeStyle='rgba(0,0,0,.001)';
 }
