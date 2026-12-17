@@ -171,7 +171,7 @@ MAPS.safrica={name:'Südafrika',sub:'Safari – nur Tiere & Natur',emoji:'🦒',
   sky:['#2a78d8','#86c4ee','#ffe2a8'],fog:[255,232,190],fogD:95,glow:'255,226,170',clouds:'255,248,236',
   road:'dirt',g:['rgb(236,214,146)','rgb(176,156,84)','rgb(126,110,58)'],sidewalk:null,curb:'rgba(0,0,0,0)',lineCol:'rgba(0,0,0,0)',
   styles:['med'],medStyle:'cape',bc:[[240,120,150]],win:[255,236,180],lit:0,hmin:3.5,hmax:7,lamp:null,
-  tree:'acacia',treeCols:[[118,152,62],[146,172,72],[96,134,52],[170,184,84]],props:['zebra','giraffe','elephant','springbok','lion','rhino','meerkat'],propDensity:.62,birds:true,sunny:true,
+  tree:'acacia',treeCols:[[118,152,62],[146,172,72],[96,134,52],[170,184,84]],props:['zebra','springbok','elephant','lion','rhino','meerkat'],propDensity:.16,sparseProps:{3:['giraffe',-1],9:['giraffe',1]},birds:true,sunny:true,
   veh:[[250,200,60]],vehKind:'car',land:['tablemtn'],lm:'rgba(100,120,150,.7)',lmLit:'rgba(255,236,190,.9)',sunDisc:{x:.68,y:.4,r:.11,col:'255,246,214'}};
 const MAP_ORDER=['city','shanghai','seoul','paris','vegas','newyork','london','synth','moon','spring','summer','autumn','winter','japan','italy','spain','safrica'];
 
